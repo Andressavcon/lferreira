@@ -4,11 +4,6 @@
 		"height": 1590,
 		"blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoLAAwAA4BaJaQAAtz8lmY1iAAA/vaRx3aRkg3AxRAbAM/f6XKlLdJ1xnzBKoKw7O/KEqJjWaYn5vMmXEKzFAAA"
 	},
-	"/media/about.jpg": {
-		"width": 1920,
-		"height": 1080,
-		"blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoMAAcAA4BaJaQAAuQ34v4AAP75yHd9JzGV6SjcQR1akc1nOR0vUC+AAAA="
-	},
 	"/media/convidados/2.jpg": {
 		"width": 2560,
 		"height": 1707,
@@ -213,11 +208,6 @@
 		"width": 300,
 		"height": 300,
 		"blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoMAAwAA4BaJZACdAEQ/eiXsFbxgAD+813Q8+lWAE5jd3iHmh1PMi1TmsrYe4RyR1894Wkbf8BeyFLtYlrnPlGmAAA="
-	},
-	"/media/sets/KJ-240.jpg": {
-		"width": 2560,
-		"height": 1707,
-		"blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoMAAgAA4BaJaQAAu0cDdyK4AD+7Fuwiy0IXZTRXJ493IyfrZSJSA36BIvOAAAA"
 	},
 	"/media/sets/set03.jpg": {
 		"width": 1919,

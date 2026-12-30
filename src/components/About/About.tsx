@@ -1,49 +1,92 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-
+import page from "@/components/ui/page.module.css";
+import ui from "@/components/ui/ui.module.css";
 import { artist } from "@/content/artist";
-import Container from "../layout/Container";
-import BackgroundImage from "../layout/BackgroundImage";
+import media from "@/content/media.json";
+import Link from "@/components/ui/PageLink";
+import styles from "./About.module.css";
+
+const PORTRAIT = "/media/about-portrait.jpg";
+const YEARS = ["2016", "2018", "2019", "2022", "2024"] as const;
+const CHARTS = ["dimensions", "backing"] as const;
 
 export default function About() {
 	const t = useTranslations("about");
-	const bgImage = "/media/about.jpg";
+	const alt = useTranslations("home.about")("portrait");
+	const { width, height, blurDataURL } = media[PORTRAIT];
 
 	return (
-		<main className="relative min-h-svh">
-			<BackgroundImage
-				src={bgImage}
-				imageOpacity={0.9}
-				overlayOpacity={0.1}
-				objectPosition="60% center"
-				priority={true}
-			/>
-			<Container
-				title={t("title")}
-				paddingTop={true}
-				className="pb-20"
-			>
-				<div className="relative z-10 flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
-					<div className="max-w-3xl space-y-6 md:space-y-10">
-						<div className="space-y-6 md:space-y-8 text-base md:text-lg leading-relaxed text-zinc-300">
-							<p>{t("p1")}</p>
-							<p>{t("p2")}</p>
-							<p>{t("p3")}</p>
-							<p>{t("p4")}</p>
-						</div>
+		<main data-page>
+			<section data-tone="dark" className={`${page.page} ${styles.intro}`}>
+				<h1 className={ui.title}>{t("title")}</h1>
+				<Image
+					src={PORTRAIT}
+					alt={alt}
+					width={width}
+					height={height}
+					priority
+					sizes="(max-width: 899px) 100vw, 45vw"
+					style={{ backgroundImage: `url(${blurDataURL})` }}
+				/>
+				<div className={styles.lead}>
+					<p>{t("lead")}</p>
+					<p>{t("more")}</p>
+					<Link href="/presskit" className={ui.ghost}>
+						{t("presskit")}
+					</Link>
+				</div>
+			</section>
 
-						<div className="pt-2">
-							<a
-								href={artist.pressKit}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-block font-semibold text-xs md:text-sm tracking-[0.25em] text-white border border-white/60 px-8 py-4 transition hover:bg-white hover:text-black uppercase"
-							>
-								{t("presskit")}
-							</a>
+			<section data-tone="light" className={`${styles.section} ${styles.light}`}>
+				<h2 className={styles.heading}>{t("yearsTitle")}</h2>
+				<dl className={styles.years}>
+					{YEARS.map((year) => (
+						<div key={year}>
+							<dt>{year}</dt>
+							<dd>{t(`years.${year}`)}</dd>
 						</div>
+					))}
+				</dl>
+			</section>
+
+			<section data-tone="dark" className={styles.section}>
+				<h2 className={styles.heading}>{t("stage")}</h2>
+				<ul className={styles.names}>
+					{artist.stage.map((name) => (
+						<li key={name}>{name}</li>
+					))}
+				</ul>
+				<p className={styles.aside}>{t("stageNote")}</p>
+
+				<div className={styles.rest}>
+					<div>
+						<h2 className={styles.heading}>{t("radio")}</h2>
+						<p>{t("radioText")}</p>
+						<ul>
+							{artist.radios.map(({ name, country }) => (
+								<li key={name}>
+									{name}, {t(`countries.${country}`)}
+								</li>
+							))}
+						</ul>
+					</div>
+					<div>
+						<h2 className={styles.heading}>{t("charts")}</h2>
+						{CHARTS.map((chart) => (
+							<p key={chart}>{t(`chartsText.${chart}`)}</p>
+						))}
+					</div>
+					<div>
+						<h2 className={styles.heading}>{t("labels")}</h2>
+						<ul>
+							{artist.labels.map((label) => (
+								<li key={label}>{label}</li>
+							))}
+						</ul>
 					</div>
 				</div>
-			</Container>
+			</section>
 		</main>
 	);
 }

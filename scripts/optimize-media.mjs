@@ -6,11 +6,16 @@ import sharp from "sharp";
 const ORIGINALS = "media-originals";
 const OUT = "public/media";
 const MANIFEST = "src/content/media.json";
+const PRESS_MANIFEST = "src/content/press.json";
 const PHOTO_MAX = 2560;
 const COVER_MAX = 1200;
 const FULLSCREEN_KB = 340;
+const PRESS_MAX = 3600;
 // A 9 fica de fora: é quase o mesmo clique de gallery/13.
 const PARTY = [2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15];
+const SETS = ["set03", "set04"];
+// Fotos do press kit, na ordem em que aparecem em src/content/press.ts.
+const PRESS = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "13.jpg", "15.jpeg", "18.jpg"];
 const force = process.argv.includes("--force");
 
 const inFolder = async (folder, max) =>
@@ -33,14 +38,17 @@ async function portraitFromSvg(file) {
 const aboutSvg = path.join(ORIGINALS, "about.svg");
 const jobs = [
 	...(await inFolder("gallery", PHOTO_MAX)),
-	...(await inFolder("sets", PHOTO_MAX)),
+	...SETS.map((name) => ({
+		from: path.join(ORIGINALS, `sets/${name}.png`),
+		to: `sets/${name}.jpg`,
+		max: PHOTO_MAX,
+	})),
 	...(await inFolder("music", COVER_MAX)),
 	...PARTY.map((id) => ({
 		from: path.join(ORIGINALS, `lfereconvidados/${id}.jpg`),
 		to: `convidados/${id}.jpg`,
 		max: PHOTO_MAX,
 	})),
-	{ from: aboutSvg, to: "about.jpg", max: 1920 },
 	{ from: aboutSvg, to: "about-portrait.jpg", max: PHOTO_MAX, read: portraitFromSvg },
 ];
 
@@ -52,6 +60,18 @@ const fullscreen = [
 ];
 const PORTRAIT_RATIO = 3 / 4;
 const PORTRAIT_HEIGHT = 2400;
+
+const press = [
+	...PRESS.map((file) => ({
+		from: path.join(ORIGINALS, "gallery", file),
+		to: `press/lferreira-${path.parse(file).name}.jpg`,
+	})),
+	{ from: aboutSvg, to: "press/lferreira-retrato.jpg", read: portraitFromSvg },
+];
+
+const LOGOS = { logo: "lferreira.svg", simbolo: "lferreira-a.svg" };
+const LOGO_COLORS = { claro: "#FFF2F2", escuro: "#0B0B0C" };
+const LOGO_WIDTH = { logo: 3000, simbolo: 1500 };
 
 const modified = (file) => stat(file).then((s) => s.mtimeMs, () => 0);
 
@@ -109,10 +129,44 @@ async function runFullscreen({ from, to, center }) {
 	];
 }
 
+async function runPress({ from, to, read }) {
+	const target = path.join(OUT, to);
+	if (force || (await modified(target)) < (await modified(from))) {
+		await mkdir(path.dirname(target), { recursive: true });
+		await sharp(read ? await read(from) : from)
+			.rotate()
+			.resize({ width: PRESS_MAX, height: PRESS_MAX, fit: "inside", withoutEnlargement: true })
+			.jpeg({ quality: 90, mozjpeg: true })
+			.toFile(target);
+	}
+	const { width, height } = await sharp(target).metadata();
+	return [`/media/${to}`, { width, height, bytes: (await stat(target)).size }];
+}
+
+async function runLogos() {
+	for (const [name, file] of Object.entries(LOGOS)) {
+		const source = path.join("public/img/logo", file);
+		const svg = await readFile(source, "utf8");
+		for (const [tone, color] of Object.entries(LOGO_COLORS)) {
+			const target = path.join(OUT, "press", `lferreira-${name}-${tone}`);
+			if (!force && (await modified(`${target}.png`)) >= (await modified(source))) continue;
+			const painted = svg.replaceAll(LOGO_COLORS.claro, color);
+			await writeFile(`${target}.svg`, painted);
+			await sharp(Buffer.from(painted), { density: 1200 })
+				.resize({ width: LOGO_WIDTH[name] })
+				.png({ compressionLevel: 9 })
+				.toFile(`${target}.png`);
+		}
+	}
+}
+
 const entries = await Promise.all(fullscreen.map(runFullscreen));
 for (let i = 0; i < jobs.length; i += 4) {
 	entries.push(...(await Promise.all(jobs.slice(i, i + 4).map(run))));
 }
+const pressEntries = await Promise.all(press.map(runPress));
+await runLogos();
 entries.sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }));
 await writeFile(MANIFEST, `${JSON.stringify(Object.fromEntries(entries), null, "\t")}\n`);
-console.log(`${entries.length} imagens prontas em ${OUT}`);
+await writeFile(PRESS_MANIFEST, `${JSON.stringify(Object.fromEntries(pressEntries), null, "\t")}\n`);
+console.log(`${entries.length + pressEntries.length} imagens prontas em ${OUT}`);
