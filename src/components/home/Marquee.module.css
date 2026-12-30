@@ -5,7 +5,7 @@
 }
 
 .marquee div {
-	width: 420vw;
+	width: 563.2vw;
 	height: 19vw;
 	background: var(--ink);
 	mask: url(/img/logo/lferreira.svg) 0 50% / auto 100% space no-repeat;
