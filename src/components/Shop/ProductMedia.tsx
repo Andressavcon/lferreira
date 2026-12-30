@@ -9,9 +9,14 @@ import { useReducedMotion } from "@/lib/motion";
 interface ProductMediaProps {
 	product: Product;
 	className?: string;
+	priority?: boolean;
 }
 
-export default function ProductMedia({ product, className }: ProductMediaProps) {
+export default function ProductMedia({
+	product,
+	className,
+	priority = false,
+}: ProductMediaProps) {
 	const locale = useLocale() as keyof Product["name"];
 	const video = useRef<HTMLVideoElement>(null);
 	const reduced = useReducedMotion();
@@ -48,7 +53,7 @@ export default function ProductMedia({ product, className }: ProductMediaProps) 
 					playsInline
 				/>
 			) : (
-				<Image src={media.image} alt={name[locale]} width={900} height={1125} />
+				<Image src={media.image} alt={name[locale]} width={900} height={1125} priority={priority} />
 			)}
 		</div>
 	);

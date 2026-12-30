@@ -38,10 +38,11 @@
 }
 
 .content {
+	line-height: 1.45;
 	padding: clamp(24px, 4vw, 48px);
 }
 
-.content h3 {
+.content :is(h1, h3) {
 	font-size: clamp(30px, 3.6vw, 50px);
 	font-weight: 800;
 	font-stretch: 120%;

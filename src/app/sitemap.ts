@@ -1,13 +1,21 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/content/artist";
-import { alternateLanguages, PAGES, type PageKey } from "@/lib/seo";
+import { products } from "@/content/products";
+import { alternateLanguages, HIDDEN, PAGES, type PageKey } from "@/lib/seo";
 import { routing } from "@/navigation";
 
+const paths = [
+	...(Object.keys(PAGES) as PageKey[])
+		.filter((page) => !HIDDEN.includes(page))
+		.map((page) => PAGES[page]),
+	...products.map(({ slug }) => `/shop/${slug}`),
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-	return (Object.keys(PAGES) as PageKey[]).flatMap((page) =>
+	return paths.flatMap((path) =>
 		routing.locales.map((locale) => ({
-			url: `${SITE_URL}/${locale}${PAGES[page]}`,
-			alternates: { languages: alternateLanguages(page, SITE_URL) },
+			url: `${SITE_URL}/${locale}${path}`,
+			alternates: { languages: alternateLanguages(path, SITE_URL) },
 		}))
 	);
 }

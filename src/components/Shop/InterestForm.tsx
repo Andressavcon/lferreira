@@ -4,8 +4,8 @@ import { useState } from "react";
 import axios from "axios";
 import { useTranslations } from "next-intl";
 import ui from "@/components/ui/ui.module.css";
-import { formatInstagram, formatPhone } from "@/lib/utils";
-import styles from "./ProductDialog.module.css";
+import { EMAIL_PATTERN, formatInstagram, formatPhone } from "@/lib/utils";
+import styles from "./Offer.module.css";
 
 const TYPES = ["whatsapp", "email", "instagram"] as const;
 type ContactType = (typeof TYPES)[number];
@@ -100,11 +100,7 @@ export default function InterestForm({ product, sizes }: InterestFormProps) {
 						value={contact}
 						maxLength={{ email: 254, whatsapp: 15, instagram: 31 }[contactType]}
 						placeholder={t(`example.${contactType}`)}
-						pattern={
-							contactType === "email"
-								? "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
-								: undefined
-						}
+						pattern={contactType === "email" ? EMAIL_PATTERN : undefined}
 						title={contactType === "email" ? t("emailHint") : undefined}
 						onChange={(event) => setContact(FORMAT[contactType](event.target.value))}
 					/>

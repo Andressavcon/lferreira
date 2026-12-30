@@ -1,0 +1,89 @@
+.single,
+.list {
+	list-style: none;
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+.single li {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: 28px clamp(28px, 5vw, 84px);
+	align-items: start;
+}
+
+.list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(280px, 30vw, 480px)), 1fr));
+	gap: clamp(40px, 5vw, 72px) clamp(16px, 2vw, 32px);
+}
+
+.media {
+	display: block;
+	overflow: clip;
+	background: #101011;
+}
+
+.media :is(img, video) {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.single .media :is(img, video) {
+	aspect-ratio: auto;
+	height: clamp(420px, 78vh, 860px);
+}
+
+.info h2 {
+	margin-bottom: 14px;
+	font-size: clamp(24px, 2.4vw, 38px);
+	font-weight: 800;
+	font-stretch: 125%;
+	line-height: 0.98;
+	letter-spacing: -0.03em;
+	overflow-wrap: break-word;
+}
+
+.list .info h2 {
+	margin-top: 18px;
+}
+
+.single .info {
+	font-size: clamp(18px, 1.6vw, 23px);
+}
+
+.single .info h2 {
+	font-size: clamp(34px, 4.2vw, 68px);
+}
+
+.info h2 a {
+	text-decoration-thickness: 2px;
+	text-underline-offset: 5px;
+}
+
+.info h2 a:hover {
+	text-decoration-line: underline;
+}
+
+.info h2 a:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+}
+
+.info > a {
+	margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+	.single li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.single .media :is(img, video) {
+		height: auto;
+		aspect-ratio: 1;
+		object-position: 50% 40%;
+	}
+}
