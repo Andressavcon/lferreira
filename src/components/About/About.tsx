@@ -35,7 +35,7 @@ export default function About() {
 								href="https://drive.google.com/drive/folders/1PsU0gZPESvIgQ5VxxvhtV1N9w4L5LZnn?usp=sharing"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-block font-bogle text-xs md:text-sm tracking-[0.25em] text-white border border-white/60 px-8 py-4 transition hover:bg-white hover:text-black uppercase"
+								className="inline-block font-semibold text-xs md:text-sm tracking-[0.25em] text-white border border-white/60 px-8 py-4 transition hover:bg-white hover:text-black uppercase"
 							>
 								{t("presskit")}
 							</a>

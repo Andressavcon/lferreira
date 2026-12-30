@@ -19,7 +19,7 @@ export default function LanguageSwitcher() {
 			className="flex items-center gap-1 min-h-9 text-sm font-medium"
 		>
 			<Globe className="size-4" aria-hidden="true" />
-			<span className="font-bogle">{locale.toUpperCase()}</span>
+			<span>{locale.toUpperCase()}</span>
 		</Link>
 	);
 }

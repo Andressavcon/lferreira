@@ -7,7 +7,13 @@ module.exports = {
 	theme: {
 		extend: {
 			fontFamily: {
-				bogle: ['"BBH Bogle"', "sans-serif"],
+				sans: ["var(--font-archivo)", "Arial", "sans-serif"],
+			},
+			colors: {
+				paper: "var(--paper)",
+				ink: "var(--ink)",
+				mid: "var(--mid)",
+				sand: "var(--sand)",
 			},
 		},
 	},

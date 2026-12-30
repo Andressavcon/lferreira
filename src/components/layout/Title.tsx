@@ -25,7 +25,7 @@ export default function Title({
 				className
 			)}
 		>
-			<Heading className="font-bogle text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight">
+			<Heading className="font-title text-3xl sm:text-5xl md:text-6xl text-white leading-tight">
 				{title}
 			</Heading>
 

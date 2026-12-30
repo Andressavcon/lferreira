@@ -2,14 +2,15 @@ import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { Archivo } from "next/font/google";
 import ClientLayout from "./ClientLayout";
 import "../globals.css";
 
-export const roboto = Roboto({
+// Variável nos eixos de peso e largura; o Next baixa e serve do próprio site.
+const archivo = Archivo({
 	subsets: ["latin"],
-	weight: ["400", "500", "700"],
-	variable: "--font-roboto",
+	axes: ["wdth"],
+	variable: "--font-archivo",
 	display: "swap",
 });
 
@@ -51,7 +52,7 @@ export default async function LocaleLayout({
 
 	return (
 		<html lang={locale}>
-			<body className={`${roboto.variable} font-sans`}>
+			<body className={`${archivo.variable} font-sans`}>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<ClientLayout>{children}</ClientLayout>
 				</NextIntlClientProvider>

@@ -52,7 +52,7 @@ export default function Nav() {
 							aria-current={isActive ? "page" : undefined}
 							className={`${styles.link} ${isActive ? styles.active : ""} ${
 								highlight ? styles.pulse : ""
-							} font-bogle relative px-2`}
+							} font-semibold relative px-2`}
 						>
 							{t(key)}
 							{highlight && (
@@ -89,7 +89,7 @@ export default function Nav() {
 										href={href}
 										onClick={() => handleClick(href)}
 										aria-current={isActive ? "page" : undefined}
-										className={`py-4 text-left text-xl font-bogle uppercase tracking-[0.2em] border-b border-white/5 transition-colors flex items-center justify-between ${
+										className={`py-4 text-left text-xl font-semibold uppercase tracking-[0.2em] border-b border-white/5 transition-colors flex items-center justify-between ${
 											isActive ? "text-cyan-400" : "text-white/60"
 										}`}
 									>

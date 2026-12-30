@@ -1,10 +1,10 @@
 {
 	"header": {
-		"home": "Inicio",
+		"home": "Início",
 		"about": "Sobre",
-		"music": "Musica",
+		"music": "Música",
 		"gallery": "Galeria",
-		"videos": "Videos",
+		"videos": "Vídeos",
 		"shop": "Loja",
 		"contact": "Contato",
 		"menu": "Menu",
@@ -25,7 +25,7 @@
 		"presskit": "Press Kit"
 	},
 	"music": {
-		"title": "MUSICA",
+		"title": "MÚSICA",
 		"viewMore": "OUVIR MAIS",
 		"newRelease": "Último Lançamento",
 		"descriptionNew": "LFERREIRA & Madcash unem forças para entregar um remix renovado de “Kiss of Life”, o clássico icônico dos anos 1990 de Sade. A faixa é reimaginada com elementos melódicos ricos, uma linha de baixo pulsante e uma abordagem de produção contemporânea, alinhada ao som que vem repercutindo no cenário global da música eletrônica. Em apenas alguns dias após o lançamento, o remix já acumulou milhares de streams no Spotify, sinalizando forte engajamento inicial e excelente recepção do público.",
@@ -90,7 +90,7 @@
 		}
 	},
 	"videos": {
-		"title": "VIDEOS",
+		"title": "VÍDEOS",
 		"month": {
 			"january": "Janeiro",
 			"february": "Fevereiro",
@@ -113,7 +113,7 @@
 	"contact": {
 		"title": "CONTATO",
 		"name": "Nome",
-		"email": "Email",
+		"email": "E-mail",
 		"options": {
 			"title": "Eu sou um(a)",
 			"fan": "Fã",
@@ -132,6 +132,6 @@
 		"subtitle": "404",
 		"message1": "Essa página não existe.",
 		"message2": "Ou talvez nunca tenha existido.",
-		"message3": "Voltar para o inicio"
+		"message3": "Voltar para o início"
 	}
 }

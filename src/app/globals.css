@@ -11,14 +11,21 @@
 	box-sizing: border-box;
 }
 
+:root {
+	--paper: #e9e6e2;
+	--ink: #0b0b0c;
+	--mid: #a7a19b; /* só sobre fundo escuro */
+	--sand: #d6d1cb;
+}
+
 html {
 	color-scheme: dark;
 }
 
 body {
-	background: #000;
-	color: #fff;
-	font-family: var(--font-roboto), sans-serif;
+	background: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-archivo), Arial, sans-serif;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 	overflow-x: clip;
@@ -39,27 +46,24 @@ select:-webkit-autofill {
 
 /* ===== TIPOGRAFIA ===== */
 
-@font-face {
-	font-family: "BBH Bogle";
-	src: url("/fonts/BBHBogle-Regular.woff2") format("woff2");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
 h1,
 h2,
 h3,
 h4 {
-	font-family: var(--font-space), sans-serif;
 	font-weight: 300;
 	letter-spacing: 0.02em;
 }
 
 p {
-	font-size: 0.95rem;
+	font-size: 1rem;
 	line-height: 1.6;
 	opacity: 0.85;
+}
+
+.font-title {
+	font-weight: 800;
+	font-stretch: 125%;
+	letter-spacing: -0.02em;
 }
 
 .container {
