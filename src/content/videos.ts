@@ -8,6 +8,7 @@ export interface Video {
 }
 
 // TODO: data exata do Closing Summer 2026 (set de Carnaval).
+// TODO: local e dia de The journey of a thousand miles #01.
 export const videos: Video[] = [
 	{
 		id: "Q76gwsxDUvE",
@@ -47,12 +48,28 @@ export const videos: Video[] = [
 	},
 ];
 
-export function formatVideoDate(date: string, locale: string) {
+function formatVideoDate(date: string, locale: string, full = false) {
 	if (date.length === 4) return date;
 
-	return new Intl.DateTimeFormat(locale, {
+	return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
+		day: full && date.length > 7 ? "numeric" : undefined,
 		month: "long",
 		year: "numeric",
 		timeZone: "UTC",
 	}).format(new Date(date));
 }
+
+export const videoItem = (video: Video, locale: string, fullDate = false) => ({
+	id: video.id,
+	title: video.title,
+	cover: video.cover,
+	info: [
+		video.detail?.[locale as "pt" | "en"],
+		video.place,
+		formatVideoDate(video.date, locale, fullDate),
+	]
+		.filter(Boolean)
+		.join(", "),
+});
+
+export type VideoItem = ReturnType<typeof videoItem>;

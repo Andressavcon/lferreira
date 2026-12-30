@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from "react";
 
 const FIELDS = "input, select, textarea";
-const CONTROLS = `main :is(a, button, ${FIELDS}, p, h3, dt)`;
+const CONTROLS = `main :is(a, button, ${FIELDS}, p, h2, h3, dt)`;
 const EVERY = 120;
 const RETURN_AFTER = 350;
 

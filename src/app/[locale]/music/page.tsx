@@ -1,7 +1,9 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";
-import Music from "@/components/Music/Music";
-import { SITE_URL } from "@/content/artist";
+import TrackRows from "@/components/Music/TrackRows";
+import page from "@/components/ui/page.module.css";
+import ui from "@/components/ui/ui.module.css";
+import { artist, SITE_URL } from "@/content/artist";
 import { releases, trackUrl } from "@/content/releases";
 import { pageMetadata, type PageProps } from "@/lib/seo";
 
@@ -20,11 +22,21 @@ const recordings = {
 
 export default async function MusicPage({ params }: PageProps) {
 	setRequestLocale((await params).locale);
+	const t = await getTranslations("music");
 
 	return (
-		<>
+		<main data-page data-tone="dark" className={page.page}>
 			<JsonLd data={recordings} />
-			<Music />
-		</>
+			<h1 className={ui.title}>{t("title")}</h1>
+			<TrackRows />
+			<a
+				href={artist.links.spotify}
+				target="_blank"
+				rel="noopener noreferrer"
+				className={`${ui.ghost} ${page.more}`}
+			>
+				{t("more")}
+			</a>
+		</main>
 	);
 }

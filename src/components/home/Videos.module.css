@@ -12,6 +12,10 @@
 	list-style: none;
 }
 
+.grid[data-columns="2"] {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .grid li:first-child {
 	grid-column: 1 / -1;
 }
@@ -131,7 +135,8 @@
 }
 
 @media (max-width: 700px) {
-	.grid {
+	.grid,
+	.grid[data-columns="2"] {
 		grid-template-columns: minmax(0, 1fr);
 	}
 

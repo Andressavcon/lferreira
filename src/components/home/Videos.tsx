@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { formatVideoDate, videos } from "@/content/videos";
+import { videoItem, videos } from "@/content/videos";
 import { Link } from "@/navigation";
 import ui from "@/components/ui/ui.module.css";
 import VideoGrid from "./VideoGrid";
@@ -10,14 +10,7 @@ const ON_HOME = 4;
 export default function Videos() {
 	const t = useTranslations("home.videos");
 	const locale = useLocale();
-	const items = videos.slice(0, ON_HOME).map(({ id, title, place, date, detail, cover }) => ({
-		id,
-		title,
-		cover,
-		info: [detail?.[locale as "pt" | "en"], place, formatVideoDate(date, locale)]
-			.filter(Boolean)
-			.join(", "),
-	}));
+	const items = videos.slice(0, ON_HOME).map((video) => videoItem(video, locale));
 
 	return (
 		<section id="videos" data-tone="light" className={styles.videos}>

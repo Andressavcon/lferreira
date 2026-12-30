@@ -4,19 +4,19 @@ import { useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { usePlayer } from "@/components/player/PlayerProvider";
+import type { VideoItem } from "@/content/videos";
 import { smooth, useScene } from "@/lib/motion";
 import ui from "@/components/ui/ui.module.css";
 import styles from "./Videos.module.css";
 
-interface VideoItem {
-	id: string;
-	title: string;
-	info: string;
-	cover: string;
+interface VideoGridProps {
+	items: VideoItem[];
+	columns?: 2 | 3;
+	priority?: boolean;
 }
 
-export default function VideoGrid({ items }: { items: VideoItem[] }) {
-	const t = useTranslations("home.videos");
+export default function VideoGrid({ items, columns = 3, priority }: VideoGridProps) {
+	const t = useTranslations("videos");
 	const { pause } = usePlayer();
 	const featured = useRef<HTMLDivElement>(null);
 	const dialog = useRef<HTMLDialogElement>(null);
@@ -40,7 +40,7 @@ export default function VideoGrid({ items }: { items: VideoItem[] }) {
 
 	return (
 		<>
-			<ul className={styles.grid}>
+			<ul className={styles.grid} data-columns={columns}>
 				{items.map((item, index) => (
 					<li key={item.id}>
 						<a
@@ -55,7 +55,8 @@ export default function VideoGrid({ items }: { items: VideoItem[] }) {
 									src={item.cover}
 									alt=""
 									fill
-									sizes={index === 0 ? "100vw" : "(max-width: 700px) 100vw, 33vw"}
+									priority={priority && index === 0}
+									sizes={index === 0 ? "100vw" : `(max-width: 700px) 100vw, ${columns === 2 ? 50 : 33}vw`}
 								/>
 								<span className={styles.watch}>
 									<svg viewBox="0 0 20 20" aria-hidden="true">
