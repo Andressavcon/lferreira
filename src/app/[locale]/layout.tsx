@@ -39,7 +39,7 @@ export default async function LocaleLayout({
 	setRequestLocale(locale);
 
 	return (
-		<html lang={locale === "pt" ? "pt-BR" : locale}>
+		<html lang={locale === "pt" ? "pt-BR" : locale} suppressHydrationWarning>
 			<body className={`${archivo.variable} font-sans`}>
 				<NextIntlClientProvider>
 					<ClientLayout>{children}</ClientLayout>

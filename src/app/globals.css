@@ -16,10 +16,14 @@
 	--ink: #0b0b0c;
 	--mid: #a7a19b; /* só sobre fundo escuro */
 	--sand: #d6d1cb;
+	--soft: #5c5751; /* texto secundário sobre fundo claro */
+	--gutter: clamp(24px, 3.6vw, 56px);
+	--header: 64px;
 }
 
 html {
 	color-scheme: dark;
+	scroll-padding-top: var(--header);
 }
 
 body {
@@ -46,15 +50,13 @@ select:-webkit-autofill {
 
 /* ===== TIPOGRAFIA ===== */
 
-h1,
-h2,
-h3,
-h4 {
+/* Só nas páginas internas, até elas ganharem o visual novo. */
+:where(main:not([data-home])) :is(h1, h2, h3, h4) {
 	font-weight: 300;
 	letter-spacing: 0.02em;
 }
 
-p {
+:where(main:not([data-home])) p {
 	font-size: 1rem;
 	line-height: 1.6;
 	opacity: 0.85;
@@ -136,22 +138,14 @@ p {
 	animation: fade-in-up 0.8s ease forwards;
 }
 
-/* --- CUSTOM SHEET TRANSITIONS --- */
-
-[data-slot="sheet-overlay"] {
-  backdrop-filter: blur(4px);
-  background-color: rgba(0, 0, 0, 0.7) !important;
-  transition: all 0.5s ease-in-out;
+/* Ligado e desligado por components/home/FirstPaint. */
+html[data-first] main[data-home] > :not([data-opening]) {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 900px;
 }
 
-[data-slot="sheet-content"] {
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-in-out !important;
-}
-
-[data-state="closed"][data-slot="sheet-content"] {
-  animation-duration: 500ms !important;
-}
-
-[data-state="open"][data-slot="sheet-content"] {
-  animation-duration: 500ms !important;
+/* A página não rola por trás de uma janela aberta. */
+html:has(dialog[open]) {
+	overflow: hidden;
+	scrollbar-gutter: stable;
 }

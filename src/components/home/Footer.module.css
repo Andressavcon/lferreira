@@ -1,0 +1,43 @@
+/* O espaço embaixo é do disco: no fim da página ele não cobre nenhum link. */
+.footer {
+	position: relative;
+	padding: 24px var(--gutter) 200px;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 17px;
+}
+
+.footer ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 28px;
+	padding-top: 20px;
+	border-top: 1.5px solid currentColor;
+	list-style: none;
+}
+
+.footer a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+.footer a:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+}
+
+.footer p {
+	margin-top: 14px;
+	color: var(--soft);
+	line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+	.footer {
+		padding-bottom: 124px;
+	}
+}

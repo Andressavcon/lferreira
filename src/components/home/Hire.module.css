@@ -1,0 +1,170 @@
+.hire {
+	position: relative;
+}
+
+/* 270 menos 112: o fim da abertura, com o começo do formulário à vista. */
+.anchor {
+	position: absolute;
+	top: 158vh;
+	top: 158svh;
+}
+
+/* Fica preso até o fim da seção, e o formulário sobe por cima da foto. */
+.pin {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	padding: calc(var(--header) + clamp(32px, 5vw, 84px)) var(--gutter) 0;
+	overflow: hidden;
+	background: var(--ink);
+}
+
+.room {
+	height: 170vh;
+	height: 170svh;
+}
+
+.rings {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--paper);
+}
+
+.photo,
+.photo > * {
+	position: absolute;
+	inset: 0;
+}
+
+.photo > * {
+	will-change: transform;
+}
+
+.phrase {
+	position: relative;
+	max-width: 16ch;
+	font-size: clamp(42px, 7vw, 122px);
+	font-weight: 800;
+	font-stretch: 125%;
+	line-height: 0.92;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+.phrase span > span {
+	display: inline-block;
+	margin-bottom: -0.12em;
+	padding-bottom: 0.12em;
+	overflow: clip;
+	overflow-clip-margin: 0.08em;
+	white-space: pre;
+}
+
+.phrase i {
+	display: inline-block;
+	font-style: normal;
+}
+
+.form {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	gap: 40px clamp(30px, 7vw, 120px);
+	padding: clamp(50px, 7vw, 110px) var(--gutter);
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 17px;
+}
+
+.lead {
+	max-width: 27ch;
+	font-size: clamp(20px, 2.1vw, 31px);
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.fields {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 14px;
+}
+
+.fields label:first-child {
+	grid-column: 1 / -1;
+}
+
+.preview {
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+.message {
+	margin-bottom: 18px;
+	padding: 16px 18px;
+	border-radius: 18px 18px 18px 3px;
+	background: var(--sand);
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.send {
+	width: 100%;
+	min-height: 64px;
+	font-size: clamp(18px, 1.5vw, 21px);
+}
+
+.other {
+	margin-top: 22px;
+	line-height: 1.9;
+}
+
+.other a {
+	text-decoration: underline;
+	text-underline-offset: 5px;
+	overflow-wrap: anywhere;
+}
+
+.other a:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+	.form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 420px) {
+	.fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pin {
+		position: relative;
+	}
+
+	.room,
+	.rings {
+		display: none;
+	}
+
+	.anchor {
+		top: 0;
+	}
+
+	.photo {
+		clip-path: none !important;
+	}
+
+	.photo > *,
+	.phrase i {
+		transform: none !important;
+	}
+}

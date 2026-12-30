@@ -31,7 +31,7 @@ async function logoTexture() {
 	return canvas;
 }
 
-function compile(gl: WebGL2RenderingContext) {
+async function compile(gl: WebGL2RenderingContext) {
 	const program = gl.createProgram();
 	for (const [type, source] of [
 		[gl.VERTEX_SHADER, VERTEX],
@@ -44,6 +44,17 @@ function compile(gl: WebGL2RenderingContext) {
 		gl.deleteShader(shader);
 	}
 	gl.linkProgram(program);
+
+	// Com a extensão, a placa compila sem travar a página enquanto isso.
+	const parallel = gl.getExtension("KHR_parallel_shader_compile");
+	while (
+		parallel &&
+		!gl.isContextLost() &&
+		!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)
+	) {
+		await new Promise((resolve) => setTimeout(resolve, 16));
+	}
+
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
 		throw new Error(gl.getProgramInfoLog(program) ?? "O shader não compilou");
 	}
@@ -63,7 +74,7 @@ export async function createRenderer(host: HTMLElement): Promise<Renderer | null
 	});
 	if (!gl) return null;
 
-	const program = compile(gl);
+	const program = await compile(gl);
 	const texture = gl.createTexture();
 	gl.useProgram(program);
 	gl.bindTexture(gl.TEXTURE_2D, texture);

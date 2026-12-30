@@ -1,10 +1,21 @@
-import Image from "next/image";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";
+import About from "@/components/home/About";
+import Bars from "@/components/home/Bars";
+import Dive from "@/components/home/Dive";
+import FirstPaint from "@/components/home/FirstPaint";
+import Footer from "@/components/home/Footer";
+import Hire from "@/components/home/Hire";
+import Marquee from "@/components/home/Marquee";
+import Music from "@/components/home/Music";
+import OnTheFloor from "@/components/home/OnTheFloor";
+import Shop from "@/components/home/Shop";
+import Videos from "@/components/home/Videos";
+import Opening from "@/components/opening/Opening";
 import { artist, SITE_URL } from "@/content/artist";
+import { logoDataUri } from "@/lib/logo";
+import { screenPhotoBlur } from "@/lib/screenPhoto";
 import { pageMetadata, type PageProps } from "@/lib/seo";
-import { Link } from "@/navigation";
-import styles from "./page.module.css";
 
 export const generateMetadata = pageMetadata("home");
 
@@ -22,46 +33,22 @@ const musicGroup = {
 
 export default async function Home({ params }: PageProps) {
 	setRequestLocale((await params).locale);
-	const t = await getTranslations("home");
 
 	return (
-		<main className={styles.hero}>
+		<main data-home>
+			<FirstPaint />
 			<JsonLd data={musicGroup} />
-			<video
-				className={styles.media}
-				autoPlay
-				muted
-				loop
-				playsInline
-				poster="/media/home-poster.jpg"
-				aria-hidden="true"
-			>
-				<source
-					src="/media/home-mobile.mp4"
-					type="video/mp4"
-					media="(max-width: 767px)"
-				/>
-				<source src="/media/home-desktop.mp4" type="video/mp4" />
-			</video>
-			<div className={styles.overlay} />
-
-			<div className={styles.content}>
-				<h1>
-					<Image
-						src="/img/logo/lferreira.svg"
-						alt="LFERREIRA"
-						width={320}
-						height={80}
-						priority
-					/>
-				</h1>
-
-				<p className={styles.subtitle}>{t("subtitle")}</p>
-
-				<Link href="/contact" className={styles.cta}>
-					{t("contact")}
-				</Link>
-			</div>
+			<Opening blur={screenPhotoBlur("travessia")} logo={logoDataUri()} />
+			<Music />
+			<OnTheFloor />
+			<Bars />
+			<Videos />
+			<Marquee />
+			<Shop />
+			<Dive />
+			<About />
+			<Hire />
+			<Footer />
 		</main>
 	);
 }

@@ -1,0 +1,17 @@
+.photo {
+	position: absolute;
+	inset: 0;
+	background: var(--landscape) center / cover;
+}
+
+.photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+@media (orientation: portrait) {
+	.photo {
+		background-image: var(--portrait);
+	}
+}

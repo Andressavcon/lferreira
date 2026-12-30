@@ -1,0 +1,158 @@
+.shop {
+	overflow-x: clip;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.head {
+	padding: 0 var(--gutter) 40px;
+}
+
+.arrows {
+	display: flex;
+	gap: 8px;
+}
+
+.arrows button {
+	width: 52px;
+	height: 52px;
+	background: var(--ink);
+	color: var(--paper);
+	font-size: 20px;
+}
+
+.shop ul {
+	will-change: transform;
+	list-style: none;
+}
+
+.media {
+	background: #101011;
+}
+
+.media > * {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.info h3 {
+	font-weight: 800;
+	font-stretch: 125%;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+}
+
+.info button {
+	margin-top: 28px;
+}
+
+.shop button:focus-visible,
+.all:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.all {
+	display: none;
+}
+
+/* Um produto: metade imagem, metade nome, de borda a borda. */
+
+.single {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.single li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+}
+
+.single .media {
+	height: clamp(460px, 86vh, 900px);
+}
+
+.single .info {
+	padding: clamp(40px, 5vw, 80px) var(--gutter);
+	font-size: clamp(18px, 1.6vw, 23px);
+	line-height: 1.4;
+}
+
+.single h3 {
+	margin-bottom: 24px;
+	font-size: clamp(36px, 5vw, 82px);
+	overflow-wrap: break-word;
+}
+
+.single .all {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin: 12px 0 0 24px;
+	text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+/* Dois ou mais: prateleira que corre para o lado. */
+
+.shelf {
+	display: flex;
+	gap: 18px;
+	padding: 0 var(--gutter);
+	scroll-padding: 0 var(--gutter);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.shelf li {
+	flex: 0 0 clamp(270px, 36vw, 560px);
+	scroll-snap-align: start;
+	line-height: 1.35;
+}
+
+.shelf li:first-child {
+	flex-basis: clamp(290px, 52vw, 820px);
+}
+
+.shelf .media {
+	height: clamp(340px, 58vh, 640px);
+}
+
+.shelf h3 {
+	margin: 16px 0 6px;
+	font-size: clamp(22px, 2.3vw, 36px);
+}
+
+.shelf .info button {
+	margin: 18px 0 6px;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.shelf p {
+	color: var(--soft);
+}
+
+@media (max-width: 767px) {
+	.single li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.single .media {
+		height: auto;
+		aspect-ratio: 1;
+	}
+
+	.single .info {
+		padding-top: 28px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shop ul {
+		transform: none !important;
+	}
+}

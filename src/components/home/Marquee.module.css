@@ -1,0 +1,14 @@
+.marquee {
+	padding-bottom: clamp(70px, 10vw, 150px);
+	overflow: hidden;
+	background: var(--paper);
+}
+
+.marquee div {
+	width: 420vw;
+	height: 19vw;
+	background: var(--ink);
+	mask: url(/img/logo/lferreira.svg) 0 50% / auto 100% space no-repeat;
+	transform: translateX(3.6vw);
+	will-change: transform;
+}

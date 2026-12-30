@@ -1,0 +1,87 @@
+/* Sobe por cima do fim do mergulho, sem deixar uma tela preta vazia. */
+.about {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	align-items: end;
+	gap: 40px clamp(30px, 6vw, 100px);
+	margin-top: -70vh;
+	margin-top: -70svh;
+	padding: clamp(80px, 12vw, 180px) var(--gutter);
+}
+
+.portrait {
+	background-size: 100% 100%;
+	width: 100%;
+	height: auto;
+}
+
+.name span {
+	display: block;
+}
+
+.name {
+	font-size: clamp(42px, 7vw, 116px);
+}
+
+.text p {
+	max-width: 40ch;
+	margin-top: 24px;
+	font-size: clamp(19px, 1.9vw, 27px);
+	line-height: 1.38;
+}
+
+.text a {
+	margin-top: 32px;
+}
+
+.facts {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 30px;
+	margin-top: clamp(20px, 5vw, 80px);
+}
+
+.facts div {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+}
+
+.facts dt {
+	margin-top: 8px;
+	color: var(--mid);
+	font-size: 17px;
+	line-height: 1.35;
+}
+
+.facts dd {
+	font-size: clamp(32px, 4.2vw, 70px);
+	font-weight: 800;
+	font-stretch: 125%;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+}
+
+@media (max-width: 899px) {
+	.about {
+		margin-top: -62vh;
+		margin-top: -62svh;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.about {
+		margin-top: 0;
+	}
+
+	.name {
+		font-stretch: 125% !important;
+	}
+}

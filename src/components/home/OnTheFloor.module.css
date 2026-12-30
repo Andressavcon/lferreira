@@ -1,0 +1,29 @@
+.strip {
+	padding-bottom: clamp(80px, 12vw, 180px);
+	overflow: hidden;
+}
+
+.head {
+	padding: 0 var(--gutter) 40px;
+}
+
+.film {
+	display: flex;
+	gap: 14px;
+	width: max-content;
+	margin-bottom: 14px;
+	/* Sem JavaScript e com movimento reduzido, as fileiras ficam paradas aqui. */
+	transform: translateX(-20%);
+	will-change: transform;
+}
+
+.film:nth-child(even) {
+	transform: translateX(-35%);
+}
+
+.film img {
+	background-size: 100% 100%;
+	width: auto;
+	max-width: none;
+	height: clamp(190px, 27vw, 430px);
+}

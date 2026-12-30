@@ -1,0 +1,147 @@
+.videos {
+	padding: clamp(80px, 12vw, 180px) var(--gutter);
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 36px 20px;
+	margin-top: 44px;
+	list-style: none;
+}
+
+.grid li:first-child {
+	grid-column: 1 / -1;
+}
+
+.grid a {
+	display: block;
+}
+
+.frame {
+	position: relative;
+	overflow: clip;
+	aspect-ratio: 16 / 9;
+	background: var(--sand);
+}
+
+.grid li:first-child .frame {
+	aspect-ratio: 21 / 9;
+}
+
+.frame img {
+	object-fit: cover;
+}
+
+.grid li:not(:first-child) img {
+	transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.grid li:not(:first-child) a:hover img {
+	transform: scale(1.045);
+}
+
+.watch {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 18px 0 0;
+	background: var(--paper);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.watch svg {
+	width: 14px;
+	height: 14px;
+	fill: currentColor;
+}
+
+.grid b {
+	display: block;
+	margin-top: 12px;
+	font-size: clamp(20px, 2vw, 30px);
+	font-weight: 700;
+	font-stretch: 110%;
+	line-height: 1.1;
+}
+
+.grid li:first-child b {
+	font-size: clamp(26px, 4vw, 60px);
+}
+
+.grid a:hover b {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 5px;
+}
+
+.grid a > span {
+	display: block;
+	margin-top: 6px;
+	color: var(--soft);
+	font-size: 17px;
+	line-height: 1.35;
+}
+
+.grid a:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 5px;
+}
+
+.dialog {
+	width: 100%;
+	max-width: none;
+	height: 100vh;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0 0 16px;
+	border: 0;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.dialog[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 16px var(--gutter);
+	font-size: 20px;
+	line-height: 1.2;
+}
+
+.dialog iframe {
+	width: min(100%, calc((100vh - 120px) * 16 / 9));
+	margin: auto;
+	aspect-ratio: 16 / 9;
+	border: 0;
+}
+
+@media (max-width: 700px) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.grid li:first-child .frame {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.grid img {
+		transition: none !important;
+	}
+}

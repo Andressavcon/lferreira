@@ -1,0 +1,27 @@
+.bars {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 64vh;
+	height: 64svh;
+}
+
+.bars i {
+	flex: 1;
+	margin-bottom: -1px;
+	background: var(--paper);
+	transform: scaleY(0);
+	transform-origin: 50% 100%;
+}
+
+/* Marca a partir de onde o menu fica claro. */
+.tone {
+	position: absolute;
+	inset: 30% 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bars {
+		display: none;
+	}
+}

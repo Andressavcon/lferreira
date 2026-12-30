@@ -1,21 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePlayer } from "@/components/player/PlayerProvider";
+import ScreenPhoto, { type ScreenPhotoBlur } from "@/components/ui/ScreenPhoto";
+import { clamp, onScrollFrame, smooth, useReducedMotion } from "@/lib/motion";
 import type { Renderer } from "./renderer";
 import { createQualityGuard } from "./quality";
 import styles from "./Opening.module.css";
 
-const REDUCED = "(prefers-reduced-motion: reduce)";
-const CROWD = "/media/travessia.jpg";
-
-const clamp = (x: number) => Math.max(0, Math.min(1, x));
-const smooth = (from: number, to: number, x: number) => {
-	const t = clamp((x - from) / (to - from));
-	return t * t * (3 - 2 * t);
-};
+/** Ponto da rolagem em que a foto da travessia começa a baixar. */
+const LOAD_CROWD_AT = 0.3;
 
 const STILL = {
 	uTime: 0,
@@ -32,25 +27,21 @@ const STILL = {
 	pointer: [-999, -999] as [number, number],
 };
 
-function subscribeReduced(onChange: () => void) {
-	const query = matchMedia(REDUCED);
-	query.addEventListener("change", onChange);
-	return () => query.removeEventListener("change", onChange);
+interface OpeningProps {
+	/** Vêm do servidor para não pesar no JavaScript. */
+	blur: ScreenPhotoBlur;
+	logo: string;
 }
 
-/** `blur` vem do servidor para o JSON de mídia não ir para o navegador. */
-export default function Opening({ blur }: { blur: string }) {
+export default function Opening({ blur, logo }: OpeningProps) {
 	const t = useTranslations("opening");
 	const { signal, setCrossed } = usePlayer();
 	const stage = useRef<HTMLElement>(null);
 	const host = useRef<HTMLDivElement>(null);
 	const crowd = useRef<HTMLDivElement>(null);
 	const stats = useRef<HTMLParagraphElement>(null);
-	const reduced = useSyncExternalStore(
-		subscribeReduced,
-		() => matchMedia(REDUCED).matches,
-		() => false
-	);
+	const [nearCrowd, setNearCrowd] = useState(false);
+	const reduced = useReducedMotion();
 
 	useEffect(() => {
 		const stageEl = stage.current!;
@@ -75,17 +66,18 @@ export default function Opening({ blur }: { blur: string }) {
 		// Sem o canvas não há túnel: a página vira logo e foto, um abaixo do outro.
 		const flow = (mode: "still" | "fallback") => {
 			stageEl.dataset.mode = mode;
+			setNearCrowd(true);
 			crowdEl.style.visibility = "";
 			crowdEl.style.transform = "";
-			const observer = new IntersectionObserver(
-				([entry]) => cross(entry.isIntersecting || entry.boundingClientRect.top < 0),
-				{ threshold: 0.3 }
+			cleanups.push(
+				onScrollFrame(() =>
+					cross(crowdEl.getBoundingClientRect().top < window.innerHeight * 0.7)
+				)
 			);
-			observer.observe(crowdEl);
-			cleanups.push(() => observer.disconnect());
 		};
 
 		const animate = (gl: Renderer) => {
+			let near = false;
 			const guard = createQualityGuard(gl.setQuality);
 			const pointer = { x: -999, y: -999, toX: -999, toY: -999, push: 0, over: false };
 			let time = 0;
@@ -110,6 +102,10 @@ export default function Opening({ blur }: { blur: string }) {
 				crowdEl.style.transform = `scale(${1.3 - 0.3 * fly})`;
 				gl.canvas.style.visibility = drawing ? "visible" : "hidden";
 				cross(p > 0.7);
+				if (!near && p > LOAD_CROWD_AT) {
+					near = true;
+					setNearCrowd(true);
+				}
 				if (!drawing) return;
 
 				const { playing, position, at, bpm } = signal.current;
@@ -163,6 +159,8 @@ export default function Opening({ blur }: { blur: string }) {
 
 			const observer = new IntersectionObserver(([entry]) => {
 				visible = entry.isIntersecting;
+				// Quem chega por um link direto a outra seção já passou da travessia.
+				if (!visible && entry.boundingClientRect.top < 0) cross(true);
 				update();
 			});
 			observer.observe(stageEl);
@@ -202,6 +200,8 @@ export default function Opening({ blur }: { blur: string }) {
 				if (cancelled) return created?.dispose();
 				if (!created) {
 					if (!reduced) flow("fallback");
+					// A página encurtou: volta para a seção pedida no link.
+					document.getElementById(location.hash.slice(1))?.scrollIntoView();
 					return;
 				}
 				renderer = created;
@@ -243,23 +243,14 @@ export default function Opening({ blur }: { blur: string }) {
 				<h1 className="sr-only">LFERREIRA</h1>
 				{/* eslint-disable-next-line @next/next/no-img-element */}
 				<img
-					src="/img/logo/lferreira.svg"
+					src={logo}
 					alt=""
 					width={1043}
 					height={147}
-					fetchPriority="high"
 					className={styles.logo}
 				/>
 				<div ref={crowd} className={styles.crowd}>
-					<Image
-						src={CROWD}
-						alt={t("crowd")}
-						fill
-						sizes="100vw"
-						className="object-cover"
-						placeholder="blur"
-						blurDataURL={blur}
-					/>
+					<ScreenPhoto name="travessia" alt={t("crowd")} blur={blur} load={nearCrowd} />
 				</div>
 				<div ref={host} className={styles.canvas} aria-hidden="true" />
 			</div>
