@@ -150,5 +150,25 @@
 			"title": "Contact and bookings | LFERREIRA",
 			"description": "Book LFERREIRA for clubs, festivals and events. Send a message with the city, date and type of event."
 		}
+	},
+	"opening": {
+		"crowd": "Packed dance floor, red light and smoke, with LFERREIRA on stage",
+		"tracks": "Music"
+	},
+	"player": {
+		"region": "Music player",
+		"play": "Play",
+		"pause": "Pause",
+		"previous": "Previous track",
+		"next": "Next track",
+		"openSpotify": "Open in Spotify",
+		"collapse": "Collapse",
+		"more": "Show controls",
+		"less": "Hide controls",
+		"listen": "Listen here",
+		"loading": "Loading",
+		"onSpotify": "On Spotify",
+		"blocked": "Press play to listen",
+		"error": "Spotify did not load"
 	}
 }

@@ -21,7 +21,7 @@ export function ScrollToTop() {
 			type="button"
 			onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
 			aria-label={t("backToTop")}
-			className={`fixed bottom-8 right-8 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white backdrop-blur-md hover:bg-white/10 transition-all duration-500 ${
+			className={`[body:has([data-player])_&]:hidden fixed bottom-8 right-8 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white backdrop-blur-md hover:bg-white/10 transition-all duration-500 ${
 				isVisible ? "opacity-100" : "invisible opacity-0 translate-y-10"
 			}`}
 		>

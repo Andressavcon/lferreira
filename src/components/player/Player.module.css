@@ -1,0 +1,333 @@
+.player {
+	--disc: 132px;
+	--edge: clamp(12px, 2.4vw, 32px);
+	position: fixed;
+	right: var(--edge);
+	bottom: var(--edge);
+	z-index: 40;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	color: var(--paper);
+	font-size: 16px;
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+	/* O vão entre as peças não pode roubar o clique da página. */
+	pointer-events: none;
+}
+
+.player svg {
+	fill: currentColor;
+}
+
+.room {
+	display: none;
+}
+
+/* Disco */
+
+.disc {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: var(--disc);
+	height: var(--disc);
+	border-radius: 50%;
+	background: var(--ink);
+	box-shadow: 0 0 0 1px rgb(233 230 226 / 0.2), 0 10px 26px rgb(0 0 0 / 0.45);
+	pointer-events: auto;
+}
+
+.ring {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	animation: spin 16s linear infinite;
+}
+
+.ring[data-spinning="true"] {
+	animation-duration: 7s;
+}
+
+.ring text {
+	font-size: 11.5px;
+	font-weight: 650;
+}
+
+.cover,
+.symbol {
+	width: 59%;
+	height: 59%;
+	border-radius: 50%;
+	background: #1b1b1d;
+	animation: spin 9s linear infinite paused;
+}
+
+.cover {
+	object-fit: cover;
+}
+
+.symbol {
+	object-fit: contain;
+	padding: 14%;
+}
+
+.cover[data-spinning="true"],
+.symbol[data-spinning="true"] {
+	animation-play-state: running;
+}
+
+/* Na borda, para o A e a capa ficarem à vista. */
+.icon {
+	position: absolute;
+	right: 4%;
+	bottom: 4%;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.disc[aria-busy="true"] .icon {
+	opacity: 0.5;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Cápsula */
+
+.capsule {
+	display: flex;
+	align-items: center;
+	height: 64px;
+	margin-right: -34px;
+	padding: 0 48px 0 24px;
+	border-radius: 32px;
+	background: var(--ink);
+	clip-path: inset(0 0 0 100% round 32px);
+	visibility: hidden;
+	transition: clip-path 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.5s;
+	pointer-events: auto;
+}
+
+.player[data-started="true"][data-expanded="true"] .capsule {
+	clip-path: inset(0 round 32px);
+	visibility: visible;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+	.player:hover .capsule,
+	.player:focus-within .capsule {
+		clip-path: inset(0 round 32px);
+		visibility: visible;
+	}
+}
+
+.capsule > button:not(.name) {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+}
+
+.capsule > button svg {
+	width: 16px;
+	height: 16px;
+}
+
+.name {
+	max-width: 210px;
+	min-height: 44px;
+	margin-right: 8px;
+	text-align: left;
+	line-height: 1.25;
+}
+
+.name b,
+.name span {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.name span {
+	color: var(--mid);
+	font-size: 14px;
+}
+
+.spotify {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-left: 6px;
+	white-space: nowrap;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+/* Cartão com o embed oficial */
+
+.card {
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + 12px);
+	width: min(360px, calc(100vw - 24px));
+	padding: 0 12px 12px;
+	background: var(--ink);
+	box-shadow: 0 10px 26px rgb(0 0 0 / 0.45);
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(12px);
+	transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+	pointer-events: none;
+}
+
+.card[data-open="true"] {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+
+.cardBar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.cardBar .spotify {
+	margin-left: 0;
+}
+
+.cardBar button {
+	min-height: 44px;
+	padding-left: 16px;
+}
+
+.embed {
+	height: 352px;
+	/* Sem isto, o fundo do iframe fica branco nos cantos. */
+	color-scheme: normal;
+}
+
+.more {
+	display: none;
+}
+
+.player :focus-visible {
+	outline: 3px solid var(--paper);
+	outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+	.player {
+		--disc: 84px;
+		--edge: 12px;
+	}
+
+	/* Espaço para o fim da página poder rolar para cima do disco. */
+	.room {
+		display: block;
+		height: 108px;
+	}
+
+	.player[data-tucked="true"] {
+		transform: translateX(68px);
+	}
+
+	.player[data-started="true"][data-expanded="true"],
+	.player:focus-within:has(:focus-visible) {
+		transform: none;
+	}
+
+	.icon {
+		width: 30px;
+		height: 30px;
+	}
+
+	/* Título em cima, link embaixo e os botões ao lado, sem passar da tela. */
+	.capsule {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 44px 44px;
+		grid-template-rows: 46px 40px;
+		width: calc(100vw - 2 * var(--edge) - var(--disc) + 28px);
+		max-width: 340px;
+		height: auto;
+		margin-right: -28px;
+		padding: 2px 34px 2px 18px;
+		border-radius: 28px;
+	}
+
+	.capsule > button:not(.name) {
+		grid-row: 1 / 3;
+		align-self: center;
+	}
+
+	.name {
+		grid-area: 1 / 1;
+		max-width: none;
+		margin-right: 0;
+	}
+
+	.capsule .spotify {
+		grid-area: 2 / 1;
+		min-height: 40px;
+		margin-left: 0;
+	}
+
+	.embed {
+		height: 152px;
+	}
+
+	/* Sem hover no toque, um botão abre e fecha a cápsula. */
+	.player[data-started="true"] .more {
+		position: absolute;
+		z-index: 2;
+		right: calc(var(--disc) - 26px);
+		bottom: calc(var(--disc) - 26px);
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		pointer-events: auto;
+	}
+
+	.more svg {
+		box-sizing: content-box;
+		width: 10px;
+		height: 10px;
+		padding: 7px;
+		border-radius: 50%;
+		background: var(--paper);
+		color: var(--ink);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.player,
+	.capsule,
+	.card {
+		transition: none;
+	}
+
+	.ring,
+	.cover,
+	.symbol {
+		animation: none;
+	}
+}

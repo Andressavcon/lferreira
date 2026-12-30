@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
-import SpotifyLab from "@/components/player/SpotifyLab";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import TrackList from "@/components/player/TrackList";
 import type { PageProps } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -10,6 +10,14 @@ export const metadata: Metadata = {
 
 export default async function LabPage({ params }: PageProps) {
 	setRequestLocale((await params).locale);
+	const t = await getTranslations("opening");
 
-	return <SpotifyLab />;
+	return (
+		<main>
+			<section className="mx-auto max-w-3xl px-4 py-24">
+				<h2 className="font-title text-4xl">{t("tracks")}</h2>
+				<TrackList />
+			</section>
+		</main>
+	);
 }

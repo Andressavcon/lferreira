@@ -150,5 +150,25 @@
 			"title": "Contato e contratação | LFERREIRA",
 			"description": "Contrate o LFERREIRA para clubs, festivais e eventos. Envie uma mensagem com cidade, data e tipo de evento."
 		}
+	},
+	"opening": {
+		"crowd": "Pista cheia, luz vermelha e fumaça, com LFERREIRA no palco",
+		"tracks": "Músicas"
+	},
+	"player": {
+		"region": "Player de música",
+		"play": "Tocar",
+		"pause": "Pausar",
+		"previous": "Faixa anterior",
+		"next": "Próxima faixa",
+		"openSpotify": "Abrir no Spotify",
+		"collapse": "Recolher",
+		"more": "Mostrar controles",
+		"less": "Esconder controles",
+		"listen": "Ouvir no site",
+		"loading": "Carregando",
+		"onSpotify": "No Spotify",
+		"blocked": "Toque no play para ouvir",
+		"error": "O Spotify não carregou"
 	}
 }
