@@ -6,6 +6,9 @@ export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
+export const EMAIL_PATTERN =
+	"^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$";
+
 export function formatPhone(value: string) {
 	const digits = value.replace(/\D/g, "").slice(0, 11);
 

@@ -12,12 +12,70 @@
 		"close": "Close"
 	},
 	"about": {
-		"title": "BIOGRAPHY",
+		"title": "Biography",
+		"lead": "LFERREIRA is the project of DJ and producer Lucas Ferreira, from Rio Grande do Sul, in southern Brazil. It started in 2016 and has passed 1 million streams.",
+		"more": "Lucas is the founder of Núcleo Label and of the annual event LFERREIRA & Convidados.",
+		"yearsTitle": "Year by year",
+		"years": {
+			"2016": "Lucas starts LFERREIRA in Rio Grande do Sul.",
+			"2018": "Official remix of “Ouriço”, by Juliano Holanda. The original version was the theme of a Globo TV miniseries.",
+			"2019": "First EP, “Story”, and the single “Oe, Oe”, supported by Chemical Surf.",
+			"2022": "Official rework of “Like A Fool”, by Robin Gibb of the Bee Gees.",
+			"2024": "Official remix of “Quem Não Quer Sou Eu”, by Seu Jorge."
+		},
+		"stage": "Shared the stage with",
+		"stageNote": "With Vintage Culture, on the DNA Art Car.",
+		"radio": "On the radio",
+		"radioText": "He took part in ATL DJ Weekend, on Rádio Atlântida, and in radio in Pelotas. Outside Brazil, his music has played on:",
+		"countries": {
+			"italy": "Italy",
+			"greece": "Greece",
+			"spain": "Spain",
+			"turkey": "Turkey"
+		},
+		"charts": "On the charts",
+		"chartsText": {
+			"dimensions": "“Dimensions” reached the Beatport Deep House Top 09.",
+			"backing": "“Backing Ground”, released on an Irish compilation, ranked 12th among the best-selling Progressive House tracks."
+		},
+		"labels": "Labels",
+		"presskit": "Open the press kit",
 		"p1": "LFERREIRA is the project of DJ and music producer Lucas Ferreira, established in 2016 in Southern Brazil. With a sonic identity focused on progressive and melodic house, the artist has already surpassed 1 million streams across digital platforms.",
 		"p2": "Throughout his career, LFERREIRA has shared the stage with major names in the national and international electronic scene. His productions have been featured on specialized radio stations and programs in Brazil, Italy, Greece, Spain, Turkey, and beyond.",
 		"p3": "His career is highlighted by releases on European labels, original EPs and singles, as well as official remixes and reworks for artists such as Juliano Holanda, Robin Gibb (Bee Gees), and most recently, an official remix for Seu Jorge.",
-		"p4": "In addition to his artistic performance, Lucas is the founder of Núcleo Label and the annual event 'LFERREIRA & Convidados', an initiative that connects established artists and new talents within the electronic music industry.",
-		"presskit": "Press Kit"
+		"p4": "In addition to his artistic performance, Lucas is the founder of Núcleo Label and the annual event 'LFERREIRA & Convidados', an initiative that connects established artists and new talents within the electronic music industry."
+	},
+	"presskit": {
+		"title": "Press kit",
+		"lead": "Bio, photos and logo to promote LFERREIRA. The photos are free to download and use, no credit needed.",
+		"short": "Short bio",
+		"long": "Full bio",
+		"copy": "Copy text",
+		"copied": "Text copied",
+		"copyError": "It couldn't be copied. Please select the text.",
+		"shortText": "LFERREIRA is the project of DJ and producer Lucas Ferreira, from Rio Grande do Sul, in southern Brazil. Started in 2016, it has passed 1 million streams. He has made official remixes and reworks for Seu Jorge, Robin Gibb (Bee Gees) and Juliano Holanda, and reached the Beatport Deep House Top 09 with “Dimensions”.",
+		"longText": {
+			"p1": "LFERREIRA is the project of DJ and producer Lucas Ferreira, from Rio Grande do Sul, in southern Brazil. Started in 2016, it has passed 1 million streams across platforms.",
+			"p2": "In 2018 he made the official remix of “Ouriço”, by Juliano Holanda, a song whose original version was the theme of a Globo TV miniseries. In 2019 he released his first EP, “Story”, and the single “Oe, Oe”, supported by Chemical Surf. In 2022 came the official rework of “Like A Fool”, by Robin Gibb (Bee Gees). In 2024, the official remix of “Quem Não Quer Sou Eu”, by Seu Jorge.",
+			"p3": "“Dimensions” reached the Beatport Deep House Top 09. “Backing Ground”, released on an Irish compilation, ranked 12th among the best-selling Progressive House tracks. He has releases on Ensis Records, House Of Hustle and Exx Muzik (USA).",
+			"p4": "He took part in ATL DJ Weekend, on Rádio Atlântida, and in radio in Pelotas. Outside Brazil, his music has played on Radio Castelluccio (Italy), Super 90.4 (Greece), Radio Marchena (Spain) and Mio Radio (Turkey).",
+			"p5": "He has shared the stage with Vintage Culture (on the DNA Art Car), Bruno Be, Chemical Surf, Dozzie, Dubdogz, Illusionize, Kiko Franco, Ownboss, Sesto Sento and Vegas.",
+			"p6": "He is the founder of Núcleo Label and of the annual event LFERREIRA & Convidados."
+		},
+		"photos": "Photos",
+		"photosNote": "Tap a photo to download it in high resolution.",
+		"download": "Download photo: {description}",
+		"size": "JPG, {width} × {height}, {mb, number} MB",
+		"logo": "Logo",
+		"logoNote": "Transparent background. Use the light version on dark backgrounds and the dark version on light ones.",
+		"logoNames": {
+			"logo-claro": "Light logo",
+			"logo-escuro": "Dark logo",
+			"simbolo-claro": "Light symbol",
+			"simbolo-escuro": "Dark symbol"
+		},
+		"downloadLogo": "Download {name} as {format}",
+		"contact": "Need anything else? Write to <mail></mail>. The material is also in a <drive>Google Drive folder</drive>."
 	},
 	"music": {
 		"title": "Music",
@@ -80,10 +138,8 @@
 		}
 	},
 	"shop": {
-		"title": "SHOP",
-		"badge": "COMING SOON",
-		"productDescription": "Limited edition. Sign up to be notified at launch.",
-		"ctaButton": "I'M INTERESTED",
+		"title": "Shop",
+		"back": "Back to the shop",
 		"modal": {
 			"close": "Close",
 			"description": "Leave your contact and we'll let you know at launch.",
@@ -129,7 +185,10 @@
 			"available": "I want to buy",
 			"soldOut": "Sold out"
 		},
-		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?"
+		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?",
+		"badge": "COMING SOON",
+		"productDescription": "Limited edition. Sign up to be notified at launch.",
+		"ctaButton": "I'M INTERESTED"
 	},
 	"videos": {
 		"title": "Video sets",
@@ -138,11 +197,21 @@
 		"close": "Close"
 	},
 	"contact": {
-		"title": "CONTACT",
+		"title": "Contact",
+		"lead": "Bookings, press, partnerships or just a note. Write here and the reply goes to your email.",
+		"booking": "Looking to book? You can <hire>check availability on WhatsApp</hire>.",
+		"base": "Santa Catarina, Brazil",
 		"name": "Name",
 		"email": "Email",
+		"emailExample": "name@domain.com",
+		"whatsapp": "WhatsApp (optional)",
+		"errors": {
+			"required": "Please fill in this field.",
+			"invalidEmail": "Use a full email address, like name@domain.com."
+		},
 		"options": {
-			"title": "I am a",
+			"title": "Who is writing",
+			"choose": "Choose an option",
 			"fan": "Fan",
 			"musician": "Musician / Professional",
 			"booking": "Booking Agent / Club Owner / Promoter",
@@ -150,12 +219,18 @@
 			"other": "Other"
 		},
 		"message": "Message",
-		"messageSuccess": "Message sent successfully.",
-		"messageError": "Something went wrong. Please try again.",
-		"sending": "SENDING...",
-		"send": "SEND MESSAGE"
+		"messageSuccess": "Message sent.",
+		"successDetail": "The reply goes to the email address you gave.",
+		"again": "Write another message",
+		"messageError": "It couldn't be sent, but your message is still here. Try again or write to <mail></mail>.",
+		"sending": "Sending",
+		"send": "Send message"
 	},
 	"notFound": {
+		"title": "This page doesn't exist.",
+		"text": "The link may be wrong, or the page may have moved.",
+		"home": "Back to home",
+		"music": "Listen to the music",
 		"subtitle": "404",
 		"message1": "This page doesn't exist.",
 		"message2": "Or maybe it never did.",
@@ -189,6 +264,10 @@
 		"contact": {
 			"title": "Contact and bookings | LFERREIRA",
 			"description": "Book LFERREIRA for clubs, festivals and events. Send a message with the city, date and type of event."
+		},
+		"presskit": {
+			"title": "Press kit | LFERREIRA",
+			"description": "Bio, high-resolution photos and logo of LFERREIRA for press and promotion."
 		}
 	},
 	"opening": {

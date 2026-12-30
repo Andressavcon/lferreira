@@ -12,12 +12,70 @@
 		"close": "Fechar"
 	},
 	"about": {
-		"title": "BIOGRAFIA",
+		"title": "Biografia",
+		"lead": "LFERREIRA é o projeto do DJ e produtor Lucas Ferreira, natural do Rio Grande do Sul. Começou em 2016 e soma mais de 1 milhão de streams.",
+		"more": "Lucas é idealizador da Núcleo Label e do evento anual LFERREIRA & Convidados.",
+		"yearsTitle": "Ano a ano",
+		"years": {
+			"2016": "Lucas cria o LFERREIRA no Rio Grande do Sul.",
+			"2018": "Remix oficial de “Ouriço”, de Juliano Holanda. A versão original foi tema de minissérie da Globo.",
+			"2019": "Primeiro EP, “Story”, e o single “Oe, Oe”, com suporte de Chemical Surf.",
+			"2022": "Rework oficial de “Like A Fool”, de Robin Gibb, dos Bee Gees.",
+			"2024": "Remix oficial de “Quem Não Quer Sou Eu”, de Seu Jorge."
+		},
+		"stage": "Dividiu o palco com",
+		"stageNote": "Com Vintage Culture, no DNA Art Car.",
+		"radio": "No rádio",
+		"radioText": "Participou do ATL DJ Weekend, da Rádio Atlântida, e de rádios de Pelotas. Fora do Brasil, suas músicas tocaram em:",
+		"countries": {
+			"italy": "Itália",
+			"greece": "Grécia",
+			"spain": "Espanha",
+			"turkey": "Turquia"
+		},
+		"charts": "Nas paradas",
+		"chartsText": {
+			"dimensions": "“Dimensions” chegou ao Top 09 do Beatport, em Deep House.",
+			"backing": "“Backing Ground”, lançada em coletânea irlandesa, ficou em 12º lugar entre os Progressive House mais vendidos."
+		},
+		"labels": "Selos",
+		"presskit": "Abrir o press kit",
 		"p1": "LFERREIRA é o projeto do DJ e produtor musical Lucas Ferreira, criado em 2016 no Rio Grande do Sul. Com identidade sonora voltada ao progressive e melodic house, o artista soma hoje mais de 1 milhão de streams nas plataformas digitais.",
 		"p2": "Ao longo da trajetória, LFERREIRA dividiu o palco com nomes relevantes da cena eletrônica nacional e internacional, além de ter suas produções executadas em rádios e programas especializados no Brasil, Itália, Grécia, Espanha, Turquia e outros países.",
 		"p3": "Sua carreira é marcada por lançamentos em selos europeus, EPs e singles autorais, além de remixes e reworks oficiais para artistas como Juliano Holanda, Robin Gibb (Bee Gees) e, mais recentemente, um remix oficial para Seu Jorge.",
-		"p4": "Além da atuação artística, Lucas é idealizador da Núcleo Label e do evento anual “LFERREIRA & Convidados”, iniciativa que conecta artistas consolidados e novos talentos dentro da música eletrônica.",
-		"presskit": "Press Kit"
+		"p4": "Além da atuação artística, Lucas é idealizador da Núcleo Label e do evento anual “LFERREIRA & Convidados”, iniciativa que conecta artistas consolidados e novos talentos dentro da música eletrônica."
+	},
+	"presskit": {
+		"title": "Press kit",
+		"lead": "Bio, fotos e logo para divulgar o LFERREIRA. As fotos têm uso e download liberados, sem crédito.",
+		"short": "Bio curta",
+		"long": "Bio completa",
+		"copy": "Copiar texto",
+		"copied": "Texto copiado",
+		"copyError": "Não deu para copiar. Selecione o texto.",
+		"shortText": "LFERREIRA é o projeto do DJ e produtor Lucas Ferreira, natural do Rio Grande do Sul. Criado em 2016, soma mais de 1 milhão de streams. Assina remixes e reworks oficiais para Seu Jorge, Robin Gibb (Bee Gees) e Juliano Holanda, e chegou ao Top 09 de Deep House no Beatport com “Dimensions”.",
+		"longText": {
+			"p1": "LFERREIRA é o projeto do DJ e produtor Lucas Ferreira, natural do Rio Grande do Sul. Criado em 2016, soma mais de 1 milhão de streams nas plataformas.",
+			"p2": "Em 2018, assinou o remix oficial de “Ouriço”, de Juliano Holanda, música que na versão original foi tema de minissérie da Globo. Em 2019, lançou o primeiro EP, “Story”, e o single “Oe, Oe”, com suporte de Chemical Surf. Em 2022 veio o rework oficial de “Like A Fool”, de Robin Gibb (Bee Gees). Em 2024, o remix oficial de “Quem Não Quer Sou Eu”, de Seu Jorge.",
+			"p3": "“Dimensions” chegou ao Top 09 do Beatport, em Deep House. “Backing Ground”, lançada em coletânea irlandesa, ficou em 12º lugar entre os Progressive House mais vendidos. Tem lançamentos por Ensis Records, House Of Hustle e Exx Muzik (EUA).",
+			"p4": "Participou do ATL DJ Weekend, da Rádio Atlântida, e de rádios de Pelotas. Fora do Brasil, suas músicas tocaram na Radio Castelluccio (Itália), na Super 90.4 (Grécia), na Radio Marchena (Espanha) e na Mio Radio (Turquia).",
+			"p5": "Já dividiu o palco com Vintage Culture (no DNA Art Car), Bruno Be, Chemical Surf, Dozzie, Dubdogz, Illusionize, Kiko Franco, Ownboss, Sesto Sento e Vegas.",
+			"p6": "É idealizador da Núcleo Label e do evento anual LFERREIRA & Convidados."
+		},
+		"photos": "Fotos",
+		"photosNote": "Toque na foto para baixar em alta.",
+		"download": "Baixar foto: {description}",
+		"size": "JPG, {width} × {height}, {mb, number} MB",
+		"logo": "Logo",
+		"logoNote": "Fundo transparente. Use a versão clara sobre fundo escuro e a escura sobre fundo claro.",
+		"logoNames": {
+			"logo-claro": "Logo claro",
+			"logo-escuro": "Logo escuro",
+			"simbolo-claro": "Símbolo claro",
+			"simbolo-escuro": "Símbolo escuro"
+		},
+		"downloadLogo": "Baixar {name} em {format}",
+		"contact": "Precisa de outra coisa? Escreva para <mail></mail>. O material também está em uma <drive>pasta no Google Drive</drive>."
 	},
 	"music": {
 		"title": "Músicas",
@@ -80,10 +138,8 @@
 		}
 	},
 	"shop": {
-		"title": "LOJA",
-		"badge": "EM BREVE",
-		"productDescription": "Edição limitada. Cadastre-se para ser avisado no lançamento.",
-		"ctaButton": "TENHO INTERESSE",
+		"title": "Loja",
+		"back": "Voltar para a loja",
 		"modal": {
 			"close": "Fechar",
 			"description": "Deixe seu contato e avisamos no lançamento.",
@@ -129,7 +185,10 @@
 			"available": "Quero comprar",
 			"soldOut": "Esgotado"
 		},
-		"buyMessage": "Olá! Quero comprar {type, select, quantity {{option} x {name} (R$ {price} cada)} other {{name}, {option} (R$ {price})}}. Como faço?"
+		"buyMessage": "Olá! Quero comprar {type, select, quantity {{option} x {name} (R$ {price} cada)} other {{name}, {option} (R$ {price})}}. Como faço?",
+		"badge": "EM BREVE",
+		"productDescription": "Edição limitada. Cadastre-se para ser avisado no lançamento.",
+		"ctaButton": "TENHO INTERESSE"
 	},
 	"videos": {
 		"title": "Sets em vídeo",
@@ -138,11 +197,21 @@
 		"close": "Fechar"
 	},
 	"contact": {
-		"title": "CONTATO",
+		"title": "Contato",
+		"lead": "Contratação, imprensa, parceria ou um recado. Escreva por aqui e a resposta vai para o seu e-mail.",
+		"booking": "Quer contratar? Dá para <hire>consultar a disponibilidade pelo WhatsApp</hire>.",
+		"base": "Santa Catarina, Brasil",
 		"name": "Nome",
 		"email": "E-mail",
+		"emailExample": "nome@dominio.com",
+		"whatsapp": "WhatsApp (opcional)",
+		"errors": {
+			"required": "Preencha este campo.",
+			"invalidEmail": "Use um e-mail completo, como nome@dominio.com."
+		},
 		"options": {
-			"title": "Eu sou um(a)",
+			"title": "Quem escreve",
+			"choose": "Escolha uma opção",
 			"fan": "Fã",
 			"musician": "Músico / Profissional",
 			"booking": "Contratante / Club Owner / Promoter",
@@ -150,12 +219,18 @@
 			"other": "Outros"
 		},
 		"message": "Mensagem",
-		"messageSuccess": "Mensagem enviada com sucesso.",
-		"messageError": "Algo deu errado. Por favor, tente novamente.",
-		"sending": "ENVIANDO...",
-		"send": "ENVIAR MENSAGEM"
+		"messageSuccess": "Mensagem enviada.",
+		"successDetail": "A resposta vai para o e-mail que você informou.",
+		"again": "Escrever outra mensagem",
+		"messageError": "Não deu para enviar, e o que você escreveu continua aqui. Tente de novo ou escreva para <mail></mail>.",
+		"sending": "Enviando",
+		"send": "Enviar mensagem"
 	},
 	"notFound": {
+		"title": "Essa página não existe.",
+		"text": "O link pode estar errado ou a página pode ter mudado de lugar.",
+		"home": "Voltar para o início",
+		"music": "Ouvir as músicas",
 		"subtitle": "404",
 		"message1": "Essa página não existe.",
 		"message2": "Ou talvez nunca tenha existido.",
@@ -189,6 +264,10 @@
 		"contact": {
 			"title": "Contato e contratação | LFERREIRA",
 			"description": "Contrate o LFERREIRA para clubs, festivais e eventos. Envie uma mensagem com cidade, data e tipo de evento."
+		},
+		"presskit": {
+			"title": "Press kit | LFERREIRA",
+			"description": "Bio, fotos em alta e logo do LFERREIRA para imprensa e divulgação."
 		}
 	},
 	"opening": {
