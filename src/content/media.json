@@ -9,6 +9,26 @@
 		"height": 1080,
 		"blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoMAAcAA4BaJaQAAuQ34v4AAP75yHd9JzGV6SjcQR1akc1nOR0vUC+AAAA="
 	},
+	"/media/convidados/4.jpg": {
+		"width": 1600,
+		"height": 1067,
+		"blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAAgAA4BaJbACdAELVgT1WAD+0fI8DfBHFsZ3WXXgpOfIN6SgLLb6VUrHIUfzeT7q13DhdcdUjAAA"
+	},
+	"/media/convidados/5.jpg": {
+		"width": 1600,
+		"height": 1067,
+		"blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoMAAgAA4BaJbACdAEOwVSZKoAA/uRrUCUwWvWFoWN7NM7/N8F96goFbsIQfBgwIpi0+byeRGzf67D/58UsIQ4u+jZAAA=="
+	},
+	"/media/convidados/7.jpg": {
+		"width": 1600,
+		"height": 1067,
+		"blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoMAAgAA4BaJagCdAEQ/iAMTYgA/t28wuY0YrQ+oEndb5QacxCWNm3k8qaXT/RRsnHQCf6vAAA="
+	},
+	"/media/convidados/10.jpg": {
+		"width": 1600,
+		"height": 1067,
+		"blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoMAAgAA4BaJQAAXPFlbX8AAP74VMJZorsyBACAIn2yX8s7tEu7/24AAAA="
+	},
 	"/media/gallery/1.jpg": {
 		"width": 2560,
 		"height": 1707,
@@ -108,6 +128,26 @@
 		"width": 2560,
 		"height": 1707,
 		"blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAgCdASoMAAgAA4BaJYwC7AEf/VIGuhAAAP71nMItgQOhRLcfVcJp+Q95dpmjGGKzMwQz82FrTd4gAAA="
+	},
+	"/media/home/contratar-deitada": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAsAA4BaJZQCw7ENp064J2QAAP74TouzPg3BNT5zDFCtnEt8tkLcq/0p/k6jZ/68W/9IKwx7TOyuR+xm1gAA"
+	},
+	"/media/home/contratar-em-pe": {
+		"width": 1440,
+		"height": 1920,
+		"blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoMABAAA4BaJYwCdAEPAX70XT6AAP74VPseKWe4/YBRKxgu8Yxq1Jg1h85BQCmV6p6ih1bJzJcYZcj8ntyZwQGJY3cAAA=="
+	},
+	"/media/home/travessia-deitada": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsAA4BaJagCdAEPAIs2kAAA/vLcGzoFho5YK0oYShZWslPD9LoW93tqjWIGQKEWg3tnwyBgcRlb1tqJDM9BW70sAAAA"
+	},
+	"/media/home/travessia-em-pe": {
+		"width": 1800,
+		"height": 2400,
+		"blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwAgCdASoMABAAA4BaJbACdAYxj22A6j64ZAvAAPwyilvKTgynClqXArgn9ZZcQ/pjarUxq7kre/EhyFF6ilHXEuPCrmjlEH+gU5222/Wu+vRo/Tgj3SYOkRxFQYH0YbcOIgAA"
 	},
 	"/media/music/coffee.jpg": {
 		"width": 300,
