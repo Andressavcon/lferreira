@@ -5,7 +5,6 @@ import ui from "@/components/ui/ui.module.css";
 import VideoGrid from "./VideoGrid";
 import styles from "./Videos.module.css";
 
-/** Os outros vídeos ficam só na página de vídeos. */
 const ON_HOME = 4;
 
 export default function Videos() {

@@ -10,7 +10,6 @@ import { smooth, useReducedMotion, useScene } from "@/lib/motion";
 import { Link } from "@/navigation";
 import styles from "./Shop.module.css";
 
-// O formulário só baixa quando alguém abre um produto.
 const ProductDialog = dynamic(() => import("@/components/Shop/ProductDialog"), {
 	ssr: false,
 });
@@ -20,7 +19,6 @@ interface ShelfProps {
 	products: Product[];
 }
 
-/** Com um produto, ele ocupa a largura toda. Com mais, vira prateleira. */
 export default function Shelf({ title, products }: ShelfProps) {
 	const t = useTranslations("shop");
 	const locale = useLocale() as keyof Product["name"];
@@ -30,7 +28,6 @@ export default function Shelf({ title, products }: ShelfProps) {
 	const reduced = useReducedMotion();
 	const single = products.length === 1;
 
-	// Os produtos entram pela direita.
 	useScene(root, (box, view) => {
 		const away = 1 - smooth(0, 1, (view.height - box.top) / (view.height * 0.8));
 		shelf.current!.style.transform = away ? `translateX(${away * 46}vw)` : "";

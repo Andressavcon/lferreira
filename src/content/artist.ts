@@ -4,7 +4,6 @@ export const artist = {
 	name: "LFERREIRA",
 	person: "Lucas Ferreira",
 	email: "contatolferreiralive@gmail.com",
-	/** Único lugar com o número. Usado em Contratar e na Loja. */
 	whatsapp: "5553991650756",
 	base: "Santa Catarina, BR",
 	foundedIn: "2016",

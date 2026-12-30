@@ -1,11 +1,8 @@
 export interface Video {
-	/** Id do vídeo no YouTube. */
 	id: string;
 	title: string;
 	place?: string;
-	/** Ano, ano-mês ou data completa, conforme o que está confirmado. */
 	date: string;
-	/** Complemento curto, mostrado junto do local. */
 	detail?: { pt: string; en: string };
 	cover: string;
 }

@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { clamp, useScene } from "@/lib/motion";
 
-/** Duas fileiras de fotos que correm em sentidos opostos com a rolagem. */
 export default function Film({ children }: { children: React.ReactNode }) {
 	const root = useRef<HTMLDivElement>(null);
 

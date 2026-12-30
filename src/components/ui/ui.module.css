@@ -1,5 +1,3 @@
-/* Peças do visual novo, usadas na home e nas janelas. */
-
 .title {
 	font-size: clamp(42px, 8.4vw, 136px);
 	font-weight: 800;

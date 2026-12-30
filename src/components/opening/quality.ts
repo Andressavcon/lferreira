@@ -2,11 +2,8 @@ const TARGET_FPS = 45;
 const FRAMES = 40;
 const STEPS = [1, 0.75, 0.55];
 
-/**
- * Mede os quadros por segundo e baixa a resolução quando ficam abaixo da meta.
- * Se baixar não ajudar (modo de economia de energia, por exemplo), desfaz e
- * para de tentar.
- */
+// Baixa a resolução quando os quadros por segundo ficam abaixo da meta. Se não
+// ajudar (modo de economia de energia, por exemplo), desfaz e para de tentar.
 export function createQualityGuard(apply: (quality: number) => void) {
 	let step = 0;
 	let frames = 0;

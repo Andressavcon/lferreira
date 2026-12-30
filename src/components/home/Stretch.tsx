@@ -8,7 +8,6 @@ interface StretchProps {
 	className: string;
 }
 
-/** O nome se expande de estreito para largo. Cada palavra tem a sua linha. */
 export default function Stretch({ words, className }: StretchProps) {
 	const root = useRef<HTMLHeadingElement>(null);
 

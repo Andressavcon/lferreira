@@ -6,7 +6,6 @@ import styles from "./Bars.module.css";
 
 const COUNT = 13;
 
-/** Na pista para Vídeos: linhas claras engrossam até virar o fundo claro. */
 export default function Bars() {
 	const root = useRef<HTMLDivElement>(null);
 

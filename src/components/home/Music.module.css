@@ -91,7 +91,6 @@
 	outline-offset: 3px;
 }
 
-/* No computador, isto já está escrito embaixo da capa. */
 @media (min-width: 900px) {
 	.list .small {
 		display: none;

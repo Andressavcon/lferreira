@@ -35,7 +35,6 @@ export default function NotFound() {
 					/>
 				</div>
 
-				{/* Texto */}
 				<div className="mt-14 text-center animate-fade-in max-w-md">
 					<p className=" text-5xl uppercase tracking-[0.35em] text-neutral-400">
 						{t("subtitle")}

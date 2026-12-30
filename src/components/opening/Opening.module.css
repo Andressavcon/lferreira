@@ -51,7 +51,6 @@
 	}
 }
 
-/* Sem WebGL: logo sobre fundo claro, depois a foto. */
 .stage[data-mode="fallback"],
 .stage[data-mode="still"] {
 	height: auto;

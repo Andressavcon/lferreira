@@ -8,11 +8,9 @@ const RINGS = 10;
 
 interface RingsProps {
 	title: string;
-	/** A foto que os anéis revelam. */
 	children: React.ReactNode;
 }
 
-/** Sobre para Contratar: os anéis abrem para a pista e a frase entra. */
 export default function Rings({ title, children }: RingsProps) {
 	const root = useRef<HTMLDivElement>(null);
 	const rings = useRef<SVGSVGElement>(null);

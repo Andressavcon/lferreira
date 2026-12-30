@@ -10,7 +10,6 @@ import styles from "./Hire.module.css";
 
 const TYPES = ["club", "festival", "private", "brand"] as const;
 
-/** Monta a mensagem do WhatsApp, que aparece na tela antes do envio. */
 export default function HireForm() {
 	const t = useTranslations("home.hire");
 	const locale = useLocale();

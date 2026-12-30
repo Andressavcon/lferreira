@@ -3,8 +3,6 @@
 @tailwind utilities;
 
 
-/* ===== RESET ===== */
-
 * {
 	margin: 0;
 	padding: 0;
@@ -48,9 +46,6 @@ select:-webkit-autofill {
 	transition: background-color 9999s ease-in-out 0s;
 }
 
-/* ===== TIPOGRAFIA ===== */
-
-/* Só nas páginas internas, até elas ganharem o visual novo. */
 :where(main:not([data-home])) :is(h1, h2, h3, h4) {
 	font-weight: 300;
 	letter-spacing: 0.02em;
@@ -73,7 +68,6 @@ select:-webkit-autofill {
 	margin: 0 auto;
 }
 
-/* ===== ANIMAÇÕES GLOBAIS ===== */
 @keyframes logoGrow {
 	0% {
 		opacity: 0;
@@ -138,13 +132,11 @@ select:-webkit-autofill {
 	animation: fade-in-up 0.8s ease forwards;
 }
 
-/* Ligado e desligado por components/home/FirstPaint. */
 html[data-first] main[data-home] > :not([data-opening]) {
 	content-visibility: auto;
 	contain-intrinsic-size: auto 900px;
 }
 
-/* A página não rola por trás de uma janela aberta. */
 html:has(dialog[open]) {
 	overflow: hidden;
 	scrollbar-gutter: stable;

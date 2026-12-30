@@ -58,11 +58,8 @@ export default function VideosPage() {
 				paddingTop={true}
 			>
 				<div className="relative z-10 flex flex-col items-center justify-center min-h-[65vh] ">
-					{/* Container Principal do Carrossel */}
 					<div className="relative w-full max-w-7xl mx-auto flex flex-col items-center justify-center">
-						{/* CONTAINER DO CARROSSEL (Desktop) */}
 						<div className="relative w-full h-[300px] md:h-[500px] flex items-center justify-center overflow-visible">
-							{/* PREVIEW ESQUERDA  */}
 							<motion.div
 								key={`prev-bg-${visible.prev}`}
 								initial={{ opacity: 0, x: -100 }}
@@ -81,9 +78,7 @@ export default function VideosPage() {
 								</div>
 							</motion.div>
 
-							{/* CONTAINER VÍDEO CENTRAL + SETAS */}
 							<div className="relative z-20 w-full max-w-4xl px-4">
-								{/* SETA ESQUERDA (Desktop) */}
 								<Button
 									variant="ghost"
 									size="icon"
@@ -94,7 +89,6 @@ export default function VideosPage() {
 									<ChevronLeft size={32} />
 								</Button>
 
-								{/* PLAYER CENTRAL */}
 								<AnimatePresence mode="wait" custom={direction}>
 									<motion.div
 										key={currentIndex}
@@ -145,7 +139,6 @@ export default function VideosPage() {
 									</motion.div>
 								</AnimatePresence>
 
-								{/* SETA DIREITA (Desktop) */}
 								<Button
 									variant="ghost"
 									size="icon"
@@ -157,7 +150,6 @@ export default function VideosPage() {
 								</Button>
 							</div>
 
-							{/* PREVIEW DIREITA */}
 							<motion.div
 								key={`next-bg-${visible.next}`}
 								initial={{ opacity: 0, x: 100 }}
@@ -177,7 +169,6 @@ export default function VideosPage() {
 							</motion.div>
 						</div>
 
-						{/* CONTROLES MOBILE (Abaixo do vídeo) */}
 						<div className="flex md:hidden items-center gap-10">
 							<Button
 								variant="ghost"

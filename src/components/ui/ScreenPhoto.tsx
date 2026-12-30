@@ -7,15 +7,12 @@ export interface ScreenPhotoBlur {
 }
 
 interface ScreenPhotoProps {
-	/** Nome em public/media/home, sem o final -deitada ou -em-pe. */
 	name: string;
 	alt: string;
 	blur: ScreenPhotoBlur;
-	/** Com false, só o borrão aparece e nenhuma foto é baixada. */
 	load?: boolean;
 }
 
-/** Foto de tela cheia: uma para tela deitada, outra para tela em pé. */
 export default function ScreenPhoto({ name, alt, blur, load = true }: ScreenPhotoProps) {
 	const base = `/media/home/${name}`;
 

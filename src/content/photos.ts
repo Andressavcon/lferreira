@@ -1,7 +1,6 @@
 import media from "./media.json";
 
 export interface Photo {
-	/** O texto alternativo fica em messages, em gallery.photos. */
 	id: number;
 	src: string;
 	width: number;
@@ -42,7 +41,6 @@ export const photos: Photo[] = [
 	photo(20),
 ];
 
-/** Um texto alternativo por foto: gallery.photos ou home.floor.photos. */
 type StripPhoto = Omit<Photo, "id" | "span"> & {
 	alt: `gallery.photos.${number}` | `home.floor.photos.${number}`;
 };
@@ -57,10 +55,6 @@ const fromParty = (id: 4 | 5 | 7 | 10): StripPhoto => {
 	return { src, ...media[src], alt: `home.floor.photos.${id}` };
 };
 
-/**
- * As duas fileiras de Na pista. lfereconvidados/2 e 13 ficam de fora: já são a
- * travessia da abertura.
- */
 export const stripPhotos: StripPhoto[][] = [
 	[fromGallery(2), fromGallery(4), fromGallery(14), fromParty(4), fromGallery(5), fromParty(7)],
 	[fromParty(5), fromGallery(9), fromGallery(3), fromGallery(20), fromGallery(18), fromParty(10)],

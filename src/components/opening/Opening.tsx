@@ -9,7 +9,6 @@ import type { Renderer } from "./renderer";
 import { createQualityGuard } from "./quality";
 import styles from "./Opening.module.css";
 
-/** Ponto da rolagem em que a foto da travessia começa a baixar. */
 const LOAD_CROWD_AT = 0.3;
 
 const STILL = {

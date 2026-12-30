@@ -9,7 +9,6 @@
 	top: 158svh;
 }
 
-/* Fica preso até o fim da seção, e o formulário sobe por cima da foto. */
 .pin {
 	position: sticky;
 	top: 0;

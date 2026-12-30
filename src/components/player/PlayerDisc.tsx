@@ -76,7 +76,6 @@ export default function PlayerDisc() {
 		};
 	}, []);
 
-	// Rolar a página recolhe a cápsula e o cartão. A música segue.
 	useEffect(() => {
 		if (!started || status === "blocked" || (!expanded && !cardOpen)) return;
 

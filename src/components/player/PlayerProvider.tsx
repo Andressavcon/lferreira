@@ -40,18 +40,15 @@ export interface PlayerSignal {
 
 interface PlayerContextValue {
 	status: PlayerStatus;
-	/** O que toca agora, segundo o Spotify. */
 	playingUri: string | null;
 	/** A última coisa pedida. Vale enquanto o Spotify ainda carrega. */
 	requestedUri: string | null;
-	/** O disco fica neutro enquanto a travessia da abertura não acontece. */
 	neutral: boolean;
 	signal: RefObject<PlayerSignal>;
 	embedHost: RefObject<HTMLDivElement | null>;
 	setCrossed: (crossed: boolean) => void;
 	playTrack: (spotifyId: string) => void;
 	toggle: () => void;
-	/** Para a música, por exemplo, ao abrir um vídeo. */
 	pause: () => void;
 	skip: (step: 1 | -1) => void;
 }
@@ -64,10 +61,8 @@ export function usePlayer() {
 	return value;
 }
 
-/** Página com a abertura. */
 const OPENING_PAGE = "/";
 const BLOCKED_AFTER = 6000;
-/** Tempo para o embed responder antes de mostrar o link do Spotify. */
 const READY_AFTER = 12000;
 const END_MARGIN = 250;
 
@@ -82,7 +77,6 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 	const controller = useRef<Controller | null>(null);
 	const creating = useRef(false);
 	const requested = useRef<string | null>(null);
-	/** Pediram pausa antes de o embed ficar pronto. */
 	const hold = useRef(false);
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 	const last = useRef({ uri: "", position: 0 });

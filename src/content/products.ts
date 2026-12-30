@@ -3,16 +3,13 @@ type Localized = { pt: string; en: string };
 export interface Product {
 	slug: string;
 	name: Localized;
-	/** Sem foto ou vídeo real, o produto não aparece no site. */
 	media?: { video?: string; image: string };
 	options: { type: "size" | "color" | "quantity"; values: string[] };
 	status: "soon" | "available" | "soldOut";
-	/** Em reais. */
 	price?: number;
 	madeToOrder?: boolean;
 }
 
-// Incluir um produto é incluir um objeto aqui.
 const allProducts: Product[] = [
 	{
 		slug: "moletom",

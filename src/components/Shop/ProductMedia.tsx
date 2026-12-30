@@ -11,7 +11,6 @@ interface ProductMediaProps {
 	className?: string;
 }
 
-/** O vídeo só baixa e roda na tela. Com movimento reduzido, fica a foto. */
 export default function ProductMedia({ product, className }: ProductMediaProps) {
 	const locale = useLocale() as keyof Product["name"];
 	const video = useRef<HTMLVideoElement>(null);

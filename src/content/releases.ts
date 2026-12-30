@@ -2,21 +2,15 @@ export interface Release {
 	slug: string;
 	title: string;
 	artists: string[];
-	/** Id da faixa no Spotify. */
 	spotify: string;
-	/** Sem capa, a tela mostra o símbolo do A. */
 	cover?: string;
-	/** Sem BPM, o túnel só acelera, sem pulso. */
 	bpm?: number;
-	/** Chave do texto em messages, dentro de music.descriptions. */
 	description?: string;
 	links?: { youtube?: string; deezer?: string; apple?: string };
 }
 
-/** Para trocar a faixa em destaque, mude só este slug. */
 export const FEATURED_SLUG = "voyage-voyage";
 
-// É uma seleção, na ordem escolhida pelo artista. Não é um ranking.
 // TODO: BPM de todas as faixas.
 // TODO: capas em alta. Só Kiss of Life tem; as outras têm 300x300.
 // TODO: capas de Anymore, Corner of the Room, Don't Wanna Be e Something.

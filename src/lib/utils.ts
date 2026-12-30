@@ -25,7 +25,6 @@ export function formatInstagram(value: string) {
 export const whatsappUrl = (message: string) =>
 	`https://wa.me/${artist.whatsapp}?text=${encodeURIComponent(message)}`;
 
-/** 2026-12-31 vira 31/12/2026 em português e 31 December 2026 em inglês. */
 export function formatDay(day: string, locale: string) {
 	const date = new Date(day);
 	if (!day || Number.isNaN(date.getTime())) return "";

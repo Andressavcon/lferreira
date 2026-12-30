@@ -12,7 +12,6 @@ import { NewMusicHighlight } from "./NewMusicHighlight";
 export default function Music() {
 	const t = useTranslations("music");
 	const featured = releases.find(({ slug }) => slug === FEATURED_SLUG);
-	// Até a página ser refeita, só entram as faixas que têm capa e texto.
 	const others = releases.filter(
 		(release) => release !== featured && release.cover && release.description
 	);

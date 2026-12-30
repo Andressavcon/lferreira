@@ -14,7 +14,6 @@ interface ProductDialogProps {
 	onClose: () => void;
 }
 
-/** Em breve: cadastro para ser avisado. À venda: abre a conversa no WhatsApp. */
 export default function ProductDialog({ product, onClose }: ProductDialogProps) {
 	const t = useTranslations("shop");
 	const locale = useLocale() as keyof Product["name"];

@@ -6,7 +6,6 @@ import { onScrollFrame } from "@/lib/motion";
 import { Link, usePathname } from "@/navigation";
 import styles from "./Header.module.css";
 
-/** Na home, os itens levam à seção. Nas outras páginas, à página inteira. */
 const ITEMS = [
 	{ key: "music", section: "#musica", page: "/music" },
 	{ key: "gallery", page: "/gallery" },
@@ -16,7 +15,6 @@ const ITEMS = [
 	{ key: "hire", section: "#contratar", page: "/#contratar" },
 ] as const;
 
-/** O menu fica claro ou escuro conforme a seção que está atrás dele. */
 function useTone(pathname: string) {
 	const header = useRef<HTMLElement>(null);
 

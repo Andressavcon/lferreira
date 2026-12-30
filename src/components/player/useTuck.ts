@@ -1,10 +1,8 @@
 import { useEffect, useState, type RefObject } from "react";
 
 const FIELDS = "input, select, textarea";
-/** Também desvia do texto corrido, para não atrapalhar a leitura. */
 const CONTROLS = `main :is(a, button, ${FIELDS}, p, h3, dt)`;
 const EVERY = 120;
-/** O disco sai na hora e só volta com a área livre por um instante. */
 const RETURN_AFTER = 350;
 
 interface Area {
@@ -25,11 +23,8 @@ const touches = (area: Area) => (element: Element) => {
 	);
 };
 
-/**
- * Diz o que ficaria em cima de um botão, link, campo ou texto da página: `tucked`
- * recolhe o disco para a margem e `crowded` fecha a cápsula. Também recolhe no
- * celular enquanto a pessoa digita.
- */
+// O que ficaria em cima de um botão, link, campo ou texto da página: `tucked`
+// recolhe o disco para a margem e `crowded` fecha a cápsula.
 export function useTuck(
 	player: RefObject<HTMLElement | null>,
 	disc: RefObject<HTMLElement | null>,

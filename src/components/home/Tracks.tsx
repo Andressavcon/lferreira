@@ -10,7 +10,6 @@ import styles from "./Music.module.css";
 const SYMBOL = "/img/logo/lferreira-a.svg";
 const featured = releases.find(({ slug }) => slug === FEATURED_SLUG)!;
 
-/** A lista e a capa ao lado. Só mostram como tocando o que o Spotify confirma. */
 export default function Tracks() {
 	const t = useTranslations();
 	const { status, playingUri, requestedUri, playTrack, toggle } = usePlayer();

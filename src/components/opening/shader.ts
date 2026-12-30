@@ -32,15 +32,15 @@ uniform vec2 uPointer;  // mouse em pixels de CSS
 uniform float uDpr;
 uniform float uTime;
 uniform float uIntro;   // 0 só linhas, 1 linhas formando o nome
-uniform float uFold;    // linhas retas viram círculos
-uniform float uFade;    // círculos afinam até sumir
-uniform float uTunnel;  // entrada do túnel
-uniform float uHole;    // raio do centro
-uniform float uOpen;    // centro transparente
-uniform float uBeat;    // pulso no BPM
-uniform float uEnergy;  // tocando
-uniform float uTravel;  // avanço no túnel
-uniform float uPush;    // força do mouse
+uniform float uFold;
+uniform float uFade;
+uniform float uTunnel;
+uniform float uHole;
+uniform float uOpen;
+uniform float uBeat;
+uniform float uEnergy;
+uniform float uTravel;
+uniform float uPush;
 uniform sampler2D uLogo;
 out vec4 color;
 
@@ -55,7 +55,6 @@ float logo(vec2 q, float lod) {
 	), lod).r;
 }
 
-// O nome repetido em fileiras que correm em sentidos opostos.
 vec3 lines(vec2 f, vec2 view, vec2 c, float rad) {
 	float W = max(view.x * .86, view.y * .5);
 	float rowH = W * .205;

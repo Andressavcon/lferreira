@@ -35,7 +35,6 @@ const schedule = () => {
 	queued ||= requestAnimationFrame(flush);
 };
 
-/** Chama `run` no máximo uma vez por quadro enquanto a página rola ou muda de tamanho. */
 export function onScrollFrame(run: () => void) {
 	if (!listeners.size) {
 		window.addEventListener("scroll", schedule, { passive: true });
@@ -57,10 +56,6 @@ export interface View {
 	height: number;
 }
 
-/**
- * Liga uma transição à rolagem nativa. Só calcula com o elemento perto da tela
- * e não roda com prefers-reduced-motion.
- */
 export function useScene<T extends Element>(
 	ref: RefObject<T | null>,
 	scene: (box: DOMRect, view: View) => void

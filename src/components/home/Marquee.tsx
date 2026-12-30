@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { clamp, useScene } from "@/lib/motion";
 import styles from "./Marquee.module.css";
 
-/** Vídeos para Loja: o logo atravessa a tela na horizontal. */
 export default function Marquee() {
 	const root = useRef<HTMLDivElement>(null);
 

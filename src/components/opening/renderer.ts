@@ -8,7 +8,6 @@ export type FrameValues = Record<
 export interface Renderer {
 	canvas: HTMLCanvasElement;
 	resize: () => void;
-	/** 1 é a qualidade cheia. */
 	setQuality: (quality: number) => void;
 	draw: (values: FrameValues) => void;
 	dispose: () => void;
@@ -61,7 +60,6 @@ async function compile(gl: WebGL2RenderingContext) {
 	return program;
 }
 
-/** Devolve null quando o navegador não tem WebGL2. */
 export async function createRenderer(host: HTMLElement): Promise<Renderer | null> {
 	// O canvas nasce aqui, e não no JSX, porque um contexto liberado não volta.
 	const canvas = document.createElement("canvas");

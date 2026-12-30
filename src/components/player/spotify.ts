@@ -36,7 +36,6 @@ const TIMEOUT = 10000;
 
 let api: Promise<IFrameAPI> | null = null;
 
-/** Carrega a iFrame API uma vez. Se falhar, a próxima chamada tenta de novo. */
 export function loadApi() {
 	api ??= new Promise<IFrameAPI>((resolve, reject) => {
 		const script = document.createElement("script");
@@ -69,6 +68,5 @@ export const trackUri = (id: string) => `spotify:track:${id}`;
 export const findRelease = (uri: string | null) =>
 	releases.find(({ spotify }) => trackUri(spotify) === uri);
 
-/** spotify:track:abc vira https://open.spotify.com/track/abc */
 export const uriToUrl = (uri: string) =>
 	`https://open.spotify.com/${uri.split(":").slice(1).join("/")}`;

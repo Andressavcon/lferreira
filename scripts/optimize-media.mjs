@@ -1,7 +1,4 @@
-// Gera as versões leves das fotos em public/media/ a partir de media-originals/.
 // Uso: npm run media (só o que mudou) ou npm run media -- --force (tudo).
-// Só escreve os arquivos listados aqui: vídeos, posters e capas que já estão
-// em public/media/ nunca são apagados nem sobrescritos.
 import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -22,8 +19,7 @@ const inFolder = async (folder, max) =>
 		max,
 	}));
 
-// O retrato de Sobre vem embutido em base64 dentro do SVG. O corte tira a marca
-// de uma festa que fica no rodapé da foto; o original continua inteiro.
+// O retrato vem em base64 dentro do SVG. O corte tira a marca de uma festa.
 const PORTRAIT_CROP = { left: 0, top: 0, width: 1440, height: 1590 };
 
 async function portraitFromSvg(file) {
@@ -47,8 +43,6 @@ const jobs = [
 	{ from: aboutSvg, to: "about-portrait.jpg", max: PHOTO_MAX, read: portraitFromSvg },
 ];
 
-// Fotos de tela cheia: uma para tela deitada, outra para tela em pé. O corte em
-// pé mantém a altura toda e centraliza no ponto `center` (0 a 1).
 const fullscreen = [
 	{ from: "lfereconvidados/2.jpg", to: "travessia-deitada" },
 	{ from: "lfereconvidados/13.jpg", to: "travessia-em-pe", center: 0.495 },
@@ -96,7 +90,6 @@ async function runFullscreen({ from, to, center }) {
 				.resize({ height: PORTRAIT_HEIGHT, withoutEnlargement: true });
 		}
 		const pixels = await image.png({ compressionLevel: 1 }).toBuffer();
-		// Desce a qualidade só até caber no limite de peso.
 		for (const [format, file] of Object.entries(files)) {
 			let quality = format === "avif" ? 54 : 66;
 			let output;

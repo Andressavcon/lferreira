@@ -22,7 +22,6 @@ export default function VideoGrid({ items }: { items: VideoItem[] }) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const [open, setOpen] = useState<VideoItem | null>(null);
 
-	// O set em destaque abre de um recorte menor até a largura toda.
 	useScene(featured, (box, view) => {
 		const closed = 1 - smooth(0, 1, (view.height - box.top) / (view.height * 0.72));
 		const frame = featured.current!;
