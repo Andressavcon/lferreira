@@ -25,8 +25,8 @@
 	/* No celular ele é mais largo que a tela e precisa sobrar dos dois lados. */
 	inset: 0 -100%;
 	margin: auto;
-	width: max(86vw, 50vh);
-	width: max(86vw, 50svh);
+	width: max(86%, 50vh);
+	width: max(86%, 50svh);
 	max-width: none;
 	object-fit: contain;
 	height: auto;

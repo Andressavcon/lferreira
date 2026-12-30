@@ -146,7 +146,7 @@ export default function Opening({ blur }: { blur: string }) {
 				guard.tick(elapsed);
 				if (showStats && stats.current) {
 					const { fps, quality } = guard.read();
-					stats.current.textContent = `${fps} fps, qualidade ${quality * 100}%`;
+					stats.current.textContent = `${fps} fps, qualidade ${Math.round(quality * 100)}%`;
 				}
 			};
 
