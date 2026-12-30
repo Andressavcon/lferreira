@@ -20,12 +20,15 @@ const inFolder = async (folder, max) =>
 		max,
 	}));
 
-// O retrato de Sobre vem embutido em base64 dentro do SVG.
+// O retrato de Sobre vem embutido em base64 dentro do SVG. O corte tira a marca
+// de uma festa que fica no rodapé da foto; o original continua inteiro.
+const PORTRAIT_CROP = { left: 0, top: 0, width: 1440, height: 1590 };
+
 async function portraitFromSvg(file) {
 	const svg = await readFile(file, "utf8");
 	const match = svg.match(/data:image\/\w+;base64,([^"]+)/);
 	if (!match) throw new Error(`Sem imagem embutida em ${file}`);
-	return Buffer.from(match[1], "base64");
+	return sharp(Buffer.from(match[1], "base64")).extract(PORTRAIT_CROP).toBuffer();
 }
 
 const aboutSvg = path.join(ORIGINALS, "about.svg");
