@@ -41,13 +41,13 @@ export function MusicTimelineItem({ item, index }: MusicItemProps) {
 												}
                     `}
 				>
-					<div className="relative aspect-square w-full max-w-[280px] md:max-w-xs shadow-2xl">
+					<div className="relative aspect-square w-full max-w-[280px] md:max-w-[300px] shadow-2xl">
 						<Image
 							src={item.image}
 							alt={item.title}
 							fill
 							className="object-cover"
-							sizes="(max-width: 1024px) 100vw, 40vw"
+							sizes="300px"
 						/>
 					</div>
 				</motion.div>

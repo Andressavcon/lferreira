@@ -1,8 +1,6 @@
-"use client";
-
+import { Toaster } from "sonner";
 import Header from "@/components/header/Header";
-import PageOverlay from "@/components/transition/PageOverlay";
-import { TransitionProvider } from "@/components/transition/TransitionContext";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 
 export default function ClientLayout({
 	children,
@@ -10,10 +8,11 @@ export default function ClientLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<TransitionProvider>
+		<>
 			<Header />
-			<PageOverlay />
-			<main className="min-h-screen">{children}</main>
-		</TransitionProvider>
+			{children}
+			<ScrollToTop />
+			<Toaster theme="dark" richColors position="top-center" />
+		</>
 	);
 }

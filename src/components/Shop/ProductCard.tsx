@@ -37,9 +37,9 @@ export default function ProductCard() {
 
 				<div className="flex flex-col justify-between items-start w-full py-1">
 					<div>
-						<h1 className="text-lg font-light tracking-[0.15em] text-white uppercase">
+						<h2 className="text-lg font-light tracking-[0.15em] text-white uppercase">
 							{t("productName")}
-						</h1>
+						</h2>
 
 						<p className="mt-2 text-xs text-neutral-400 tracking-wide leading-relaxed">
 							{t("productDescription")}

@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import clsx from "clsx";
 
@@ -36,13 +34,12 @@ export default function BackgroundImage({
 			>
 				<Image
 					src={src}
-					alt="Background"
+					alt=""
 					fill
 					priority={priority}
 					className="object-cover"
 					style={{ objectPosition: objectPosition }}
 					sizes="100vw"
-					quality={100}
 				/>
 			</div>
 			<div

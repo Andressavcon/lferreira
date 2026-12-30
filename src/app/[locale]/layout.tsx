@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import ClientLayout from "./ClientLayout";
 import "../globals.css";
-import { ScrollToTop } from "@/components/layout/ScrollToTop";
 
 export const roboto = Roboto({
 	subsets: ["latin"],
@@ -56,7 +55,6 @@ export default async function LocaleLayout({
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<ClientLayout>{children}</ClientLayout>
 				</NextIntlClientProvider>
-				<ScrollToTop />
 			</body>
 		</html>
 	);

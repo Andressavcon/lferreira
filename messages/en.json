@@ -6,7 +6,11 @@
 		"gallery": "Gallery",
 		"videos": "Videos",
 		"shop": "Shop",
-		"contact": "Contact"
+		"contact": "Contact",
+		"menu": "Menu",
+		"homeLink": "LFERREIRA, home",
+		"backToTop": "Back to top",
+		"switchLanguage": "Switch to Portuguese (PT)"
 	},
 	"home": {
 		"subtitle": "DJ • Music Producer",
@@ -32,32 +36,59 @@
 	},
 	"gallery": {
 		"title": "GALLERY",
-		"view": "VIEW"
+		"view": "VIEW",
+		"open": "Enlarge photo: {description}",
+		"close": "Close",
+		"previous": "Previous photo",
+		"next": "Next photo",
+		"position": "{current} of {total}",
+		"photos": {
+			"1": "Open-air crowd at night, seen from the stage",
+			"2": "Set on the bridge with a low sun and flames beside the decks",
+			"3": "Lucas Ferreira seen from below, among red lights",
+			"4": "LFERREIRA under a screen showing the logo in rings",
+			"5": "Lucas Ferreira in profile at the decks, in blue light",
+			"6": "Booth with red light bars and the logo in the background",
+			"7": "Columns of green smoke in front of an open-air crowd",
+			"8": "Crowd with raised arms in front of the LFERREIRA stage",
+			"9": "Set on the bridge at dusk",
+			"10": "Orange smoke over a packed dance floor, with LFERREIRA on stage",
+			"11": "Dance floor under red and purple smoke and yellow beams",
+			"12": "Set on the bridge after dark",
+			"13": "LFERREIRA from behind at the decks, between smoke columns and red light",
+			"14": "Blue stage with columns of smoke",
+			"15": "LFERREIRA from behind at the decks, facing a packed floor, in black and white",
+			"16": "LFERREIRA with raised arms between columns of green smoke",
+			"17": "Open-air stage with smoke and lights at night, in black and white",
+			"18": "Lucas Ferreira and the crowd celebrating in lilac light",
+			"19": "LFERREIRA from behind at the decks, with pale smoke on both sides",
+			"20": "Green light beams and the LFERREIRA logo on screen"
+		}
 	},
 	"shop": {
-        "title": "SHOP",
-        "description": "Coming soon, items in the shop!",
-        "badge": "COMING SOON",
-        "productName": "LFERREIRA HOODIE",
-        "productDescription": "Limited edition. Sign up to be notified at launch.",
-        "ctaButton": "I'M INTERESTED",
-        "modal": {
-            "title": "NOTIFY ME",
-            "description": "Leave your contact info and we will notify you as soon as {product} is available.",
-            "namePlaceholder": "Your Name",
-            "contactTypeLabel": "How do you prefer to be notified?",
-            "email": "E-MAIL",
-            "whatsapp": "WHATSAPP",
-            "instagram": "INSTAGRAM",
-            "sizeLabel": "SELECT SIZE",
-            "submitButton": "CONFIRM INTEREST",
-            "submitting": "SENDING...",
-            "successTitle": "THANK YOU!",
-            "successDescription": "Your contact has been saved. We will notify you at launch.",
-            "close": "Close",
-            "errorMessage": "Something went wrong. Please try again."
-        }
-    },
+		"title": "SHOP",
+		"description": "Coming soon, items in the shop!",
+		"badge": "COMING SOON",
+		"productName": "LFERREIRA HOODIE",
+		"productDescription": "Limited edition. Sign up to be notified at launch.",
+		"ctaButton": "I'M INTERESTED",
+		"modal": {
+			"title": "NOTIFY ME",
+			"description": "Leave your contact info and we will notify you as soon as {product} is available.",
+			"namePlaceholder": "Your Name",
+			"contactTypeLabel": "How do you prefer to be notified?",
+			"email": "E-MAIL",
+			"whatsapp": "WHATSAPP",
+			"instagram": "INSTAGRAM",
+			"sizeLabel": "SELECT SIZE",
+			"submitButton": "CONFIRM INTEREST",
+			"submitting": "SENDING...",
+			"successTitle": "THANK YOU!",
+			"successDescription": "Your contact has been saved. We will notify you at launch.",
+			"close": "Close",
+			"errorMessage": "Something went wrong. Please try again."
+		}
+	},
 	"videos": {
 		"title": "VIDEOS",
 		"month": {
@@ -73,7 +104,11 @@
 			"october": "October",
 			"november": "November",
 			"december": "December"
-		}
+		},
+		"watch": "Watch {title}",
+		"close": "Close",
+		"previous": "Previous video",
+		"next": "Next video"
 	},
 	"contact": {
 		"title": "CONTACT",

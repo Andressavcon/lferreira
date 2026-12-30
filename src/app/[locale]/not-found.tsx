@@ -3,7 +3,7 @@
 import BackgroundImage from "@/components/layout/BackgroundImage";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/navigation";
 
 export default function NotFound() {
 	const t = useTranslations("notFound");
@@ -15,11 +15,11 @@ export default function NotFound() {
 				imageOpacity={0.5}
 				overlayOpacity={0.8}
 			/>
-			<div className="flex min-h-screen flex-col items-center justify-center bg-neutral-950 text-neutral-100 px-6">
+			<main className="relative z-10 flex min-h-svh flex-col items-center justify-center text-neutral-100 px-6">
 				<div className="flex items-center gap-2 animate-logo-grow">
 					<Image
 						src="/img/logo/lferreira-base.svg"
-						alt="L Ferreira"
+						alt="LFERREIRA"
 						width={260}
 						height={70}
 						priority
@@ -27,7 +27,7 @@ export default function NotFound() {
 
 					<Image
 						src="/img/logo/lferreira-a.svg"
-						alt="A girando"
+						alt=""
 						width={42}
 						height={42}
 						className="spin-a"
@@ -56,7 +56,7 @@ export default function NotFound() {
 				>
 					{t("message3")}
 				</Link>
-			</div>
+			</main>
 		</>
 	);
 }

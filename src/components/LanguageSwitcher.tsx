@@ -1,32 +1,25 @@
 "use client";
 
-import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "next/navigation";
-import { Button } from "./ui/button";
+import { useLocale, useTranslations } from "next-intl";
 import { Globe } from "lucide-react";
+import { Link, usePathname } from "@/navigation";
 
 export default function LanguageSwitcher() {
+	const t = useTranslations("header");
 	const locale = useLocale();
-	const router = useRouter();
 	const pathname = usePathname();
-
-	function switchLanguage() {
-		const newLocale = locale === "pt" ? "en" : "pt";
-		const segments = pathname.split("/");
-		segments[1] = newLocale;
-		router.push(segments.join("/"));
-	}
+	const other = locale === "pt" ? "en" : "pt";
 
 	return (
-		<Button
-			variant="ghost"
-			size="icon"
-			onClick={switchLanguage}
-			aria-label="Change language"
-			className="flex items-center gap-1 hover:bg-transparent focus-visible:bg-transparent"
+		<Link
+			href={pathname}
+			locale={other}
+			hrefLang={other}
+			aria-label={t("switchLanguage")}
+			className="flex items-center gap-1 min-h-9 text-sm font-medium"
 		>
-			<Globe className="h-5 w-5" />
-			<span className="font-bogle">{locale === "pt" ? "PT" : "EN"}</span>
-		</Button>
+			<Globe className="size-4" aria-hidden="true" />
+			<span className="font-bogle">{locale.toUpperCase()}</span>
+		</Link>
 	);
 }

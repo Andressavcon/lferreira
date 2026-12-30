@@ -1,68 +1,31 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
-import { Button } from "../ui";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 export function ScrollToTop() {
+	const t = useTranslations("header");
 	const [isVisible, setIsVisible] = useState(false);
-	const pathname = usePathname();
 
 	useEffect(() => {
-		const toggleVisibility = (event: any) => {
-			const target = event.target;
+		const update = () => setIsVisible(window.scrollY > 200);
 
-			let scrollTop = 0;
+		update();
+		window.addEventListener("scroll", update, { passive: true });
 
-			if (target === document || target === window) {
-				scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-			} else if (target instanceof HTMLElement) {
-				scrollTop = target.scrollTop || 0;
-			}
-
-			setIsVisible(scrollTop > 200);
-		};
-
-		window.addEventListener("scroll", toggleVisibility, true);
-
-		return () => {
-			window.removeEventListener("scroll", toggleVisibility, true);
-		};
-	}, [pathname]);
-
-	const scrollToTop = () => {
-		const config = { top: 0, behavior: "smooth" as ScrollBehavior };
-
-		window.scrollTo(config);
-
-		const scrollables = document.querySelectorAll(
-			".scroll-content, [class*='overflow-y-auto']",
-		);
-		scrollables.forEach((el) => {
-			el.scrollTo(config);
-		});
-	};
+		return () => window.removeEventListener("scroll", update);
+	}, []);
 
 	return (
-		<div
-			className={`fixed bottom-8 right-8 z-[100] transition-all duration-500 ${
-				isVisible
-					? "opacity-100 translate-y-0"
-					: "opacity-0 translate-y-10 pointer-events-none"
+		<button
+			type="button"
+			onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+			aria-label={t("backToTop")}
+			className={`fixed bottom-8 right-8 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white backdrop-blur-md hover:bg-white/10 transition-all duration-500 ${
+				isVisible ? "opacity-100" : "invisible opacity-0 translate-y-10"
 			}`}
 		>
-			<Button
-				variant="ghost"
-				size="icon"
-				onClick={scrollToTop}
-				className="h-12 w-12 rounded-full bg-black/60 border border-white/10 text-white backdrop-blur-md hover:bg-white/10 transition-all group shadow-2xl"
-			>
-				<ChevronUp
-					className="group-hover:-translate-y-1 transition-transform"
-					size={28}
-				/>
-			</Button>
-		</div>
+			<ChevronUp size={20} />
+		</button>
 	);
 }

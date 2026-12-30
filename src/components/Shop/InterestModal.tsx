@@ -185,6 +185,8 @@ export default function InterestModal({
 												>
 													<input
 														type="text"
+														aria-label={t("namePlaceholder")}
+														autoComplete="name"
 														required
 														autoFocus
 														value={name}
@@ -208,6 +210,7 @@ export default function InterestModal({
 																<button
 																	key={type}
 																	type="button"
+																	aria-pressed={contactType === type}
 																	onClick={() => {
 																		setContactType(type);
 																		setContact("");
@@ -225,6 +228,7 @@ export default function InterestModal({
 													</div>
 
 													<input
+														aria-label={t(contactType)}
 														type={contactType === "email" ? "email" : "text"}
 														required
 														value={contact}
@@ -274,6 +278,7 @@ export default function InterestModal({
 																<button
 																	key={s}
 																	type="button"
+																	aria-pressed={size === s}
 																	onClick={() => setSize(size === s ? null : s)}
 																	className={`w-9 h-9 text-xs rounded-full border transition-colors ${
 																		size === s

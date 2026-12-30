@@ -6,7 +6,11 @@
 		"gallery": "Galeria",
 		"videos": "Videos",
 		"shop": "Loja",
-		"contact": "Contato"
+		"contact": "Contato",
+		"menu": "Menu",
+		"homeLink": "LFERREIRA, início",
+		"backToTop": "Voltar ao topo",
+		"switchLanguage": "Mudar para inglês (EN)"
 	},
 	"home": {
 		"subtitle": "DJ • Produtor Musical",
@@ -32,7 +36,34 @@
 	},
 	"gallery": {
 		"title": "GALERIA",
-		"view": "VER"
+		"view": "VER",
+		"open": "Ampliar foto: {description}",
+		"close": "Fechar",
+		"previous": "Foto anterior",
+		"next": "Próxima foto",
+		"position": "{current} de {total}",
+		"photos": {
+			"1": "Público ao ar livre à noite, visto do palco",
+			"2": "Set na ponte com sol baixo e chamas ao lado dos decks",
+			"3": "Lucas Ferreira visto de baixo, entre luzes vermelhas",
+			"4": "LFERREIRA sob o telão com o logo em anéis",
+			"5": "Lucas Ferreira de perfil nos decks, sob luz azul",
+			"6": "Cabine com barras de luz vermelha e o logo ao fundo",
+			"7": "Colunas de fumaça verde diante da pista ao ar livre",
+			"8": "Pista de braços erguidos diante do palco com o logo LFERREIRA",
+			"9": "Set na ponte ao entardecer",
+			"10": "Fumaça laranja sobre a pista cheia, com LFERREIRA no palco",
+			"11": "Pista sob fumaça vermelha e roxa e feixes de luz amarela",
+			"12": "Set na ponte já à noite",
+			"13": "LFERREIRA de costas nos decks, entre colunas de fumaça e luz vermelha",
+			"14": "Palco azul com colunas de fumaça",
+			"15": "LFERREIRA de costas nos decks diante da pista cheia, em preto e branco",
+			"16": "LFERREIRA de braços erguidos entre colunas de fumaça verde",
+			"17": "Palco ao ar livre com fumaça e luzes à noite, em preto e branco",
+			"18": "Lucas Ferreira e a pista comemorando sob luz lilás",
+			"19": "LFERREIRA de costas nos decks, com fumaça clara dos dois lados",
+			"20": "Feixes de luz verde e o logo LFERREIRA no telão"
+		}
 	},
 	"shop": {
 		"title": "LOJA",
@@ -73,7 +104,11 @@
 			"october": "Outubro",
 			"november": "Novembro",
 			"december": "Dezembro"
-		}
+		},
+		"watch": "Assistir {title}",
+		"close": "Fechar",
+		"previous": "Vídeo anterior",
+		"next": "Próximo vídeo"
 	},
 	"contact": {
 		"title": "CONTATO",

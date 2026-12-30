@@ -1,7 +1,4 @@
-"use client";
-
 import clsx from "clsx";
-import { motion } from "framer-motion";
 
 interface TitleProps {
 	title: string;
@@ -19,10 +16,7 @@ export default function Title({
 	const Heading = as;
 
 	return (
-		<motion.div
-			initial={{ opacity: 0, y: 10 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.5 }}
+		<div
 			className={clsx(
 				"relative z-10 w-full max-w-4xl flex flex-col gap-4",
 				align === "center"
@@ -41,6 +35,6 @@ export default function Title({
 					align === "center" ? "mx-auto" : "ml-0"
 				)}
 			/>
-		</motion.div>
+		</div>
 	);
 }
