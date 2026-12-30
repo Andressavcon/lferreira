@@ -1,10 +1,4 @@
 import { artist } from "@/content/artist";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs: ClassValue[]) {
-	return twMerge(clsx(inputs));
-}
 
 export const EMAIL_PATTERN =
 	"^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$";
@@ -21,8 +15,8 @@ export function formatPhone(value: string) {
 }
 
 export function formatInstagram(value: string) {
-    const cleanValue = value.replace(/\s+/g, "").replace(/^@+/, "");
-    return cleanValue ? `@${cleanValue}` : "";
+	const cleanValue = value.replace(/\s+/g, "").replace(/^@+/, "");
+	return cleanValue ? `@${cleanValue}` : "";
 }
 
 export const whatsappUrl = (message: string) =>

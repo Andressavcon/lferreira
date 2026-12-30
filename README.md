@@ -9,9 +9,9 @@ Site oficial do DJ e produtor **LFERREIRA**, em português e inglês.
 ## Tecnologias
 
 - Next.js 15 (App Router), React 19 e TypeScript
-- Tailwind CSS 3 e Radix UI
+- CSS Modules e Tailwind CSS 3 (base)
 - next-intl para os dois idiomas
-- Framer Motion em algumas animações de interface
+- View Transitions na troca de página e na ampliação das fotos
 
 ## Como rodar
 
@@ -26,10 +26,11 @@ O cadastro da loja precisa da variável `NEXT_PUBLIC_GOOGLE_SCRIPT_URL` no arqui
 
 | O quê | Onde |
 |---|---|
-| Contato, WhatsApp e redes | `src/content/artist.ts` |
+| Contato, WhatsApp, redes, selos e palcos | `src/content/artist.ts` |
 | Faixas e destaque | `src/content/releases.ts` |
 | Vídeos | `src/content/videos.ts` |
 | Fotos | `src/content/photos.ts` |
+| Fotos do press kit | `src/content/press.ts` |
 | Produtos | `src/content/products.ts` |
 | Textos em português e inglês | `messages/` |
 
@@ -41,7 +42,7 @@ Os originais ficam em `media-originals/`. Depois de incluir ou trocar uma foto, 
 npm run media
 ```
 
-O comando gera as versões leves em `public/media/`. Vídeos e posters não são alterados.
+O comando gera as versões leves em `public/media/` e os arquivos do press kit em `public/media/press/`. Vídeos e posters não são alterados.
 
 ---
 

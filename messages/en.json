@@ -39,11 +39,7 @@
 			"backing": "“Backing Ground”, released on an Irish compilation, ranked 12th among the best-selling Progressive House tracks."
 		},
 		"labels": "Labels",
-		"presskit": "Open the press kit",
-		"p1": "LFERREIRA is the project of DJ and music producer Lucas Ferreira, established in 2016 in Southern Brazil. With a sonic identity focused on progressive and melodic house, the artist has already surpassed 1 million streams across digital platforms.",
-		"p2": "Throughout his career, LFERREIRA has shared the stage with major names in the national and international electronic scene. His productions have been featured on specialized radio stations and programs in Brazil, Italy, Greece, Spain, Turkey, and beyond.",
-		"p3": "His career is highlighted by releases on European labels, original EPs and singles, as well as official remixes and reworks for artists such as Juliano Holanda, Robin Gibb (Bee Gees), and most recently, an official remix for Seu Jorge.",
-		"p4": "In addition to his artistic performance, Lucas is the founder of Núcleo Label and the annual event 'LFERREIRA & Convidados', an initiative that connects established artists and new talents within the electronic music industry."
+		"presskit": "Open the press kit"
 	},
 	"presskit": {
 		"title": "Press kit",
@@ -185,10 +181,7 @@
 			"available": "I want to buy",
 			"soldOut": "Sold out"
 		},
-		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?",
-		"badge": "COMING SOON",
-		"productDescription": "Limited edition. Sign up to be notified at launch.",
-		"ctaButton": "I'M INTERESTED"
+		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?"
 	},
 	"videos": {
 		"title": "Video sets",
@@ -230,11 +223,7 @@
 		"title": "This page doesn't exist.",
 		"text": "The link may be wrong, or the page may have moved.",
 		"home": "Back to home",
-		"music": "Listen to the music",
-		"subtitle": "404",
-		"message1": "This page doesn't exist.",
-		"message2": "Or maybe it never did.",
-		"message3": "Back to home"
+		"music": "Listen to the music"
 	},
 	"seo": {
 		"home": {
