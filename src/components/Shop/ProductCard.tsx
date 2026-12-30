@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { Product } from "@/content/products";
-import InterestModal from "./InterestModal";
+import ProductDialog from "./ProductDialog";
 
 export default function ProductCard({ product }: { product: Product }) {
 	const t = useTranslations("shop");
@@ -58,13 +58,9 @@ export default function ProductCard({ product }: { product: Product }) {
 				</div>
 			</motion.div>
 
-			<InterestModal
-				open={modalOpen}
-				onOpenChange={setModalOpen}
-				product={name.toUpperCase()}
-				sizes={product.options.values}
-				media={product.media}
-			/>
+			{modalOpen && (
+				<ProductDialog product={product} onClose={() => setModalOpen(false)} />
+			)}
 		</>
 	);
 }

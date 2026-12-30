@@ -1,20 +1,18 @@
 {
 	"header": {
-		"home": "Home",
 		"about": "About",
 		"music": "Music",
-		"gallery": "Gallery",
+		"gallery": "Photos",
 		"videos": "Videos",
 		"shop": "Shop",
-		"contact": "Contact",
 		"menu": "Menu",
 		"homeLink": "LFERREIRA, home",
-		"backToTop": "Back to top",
-		"switchLanguage": "Switch to Portuguese (PT)"
-	},
-	"home": {
-		"subtitle": "DJ • Music Producer",
-		"contact": "GET IN TOUCH"
+		"switchLanguage": "Switch to Portuguese (PT)",
+		"hire": "Book",
+		"close": "Close",
+		"home": "Home",
+		"contact": "Contact",
+		"backToTop": "Back to top"
 	},
 	"about": {
 		"title": "BIOGRAPHY",
@@ -34,7 +32,9 @@
 			"quem": "An official remix produced for Seu Jorge, blending signature House and Tech House elements. The track stood out as one of the top productions of 2024 in the artist's career.",
 			"dimensions": "An original mix officially released by the North American label Exx Muzik. It reached #9 on the Beatport charts, ranking among the world's best-selling Deep House tracks and remaining the label's top-selling song for several months."
 		},
-		"featured": "Featured"
+		"featured": "Featured",
+		"playing": "Playing",
+		"paused": "Paused"
 	},
 	"gallery": {
 		"title": "GALLERY",
@@ -69,26 +69,58 @@
 	},
 	"shop": {
 		"title": "SHOP",
-		"description": "Coming soon, items in the shop!",
 		"badge": "COMING SOON",
 		"productDescription": "Limited edition. Sign up to be notified at launch.",
 		"ctaButton": "I'M INTERESTED",
 		"modal": {
-			"title": "NOTIFY ME",
-			"description": "Leave your contact info and we will notify you as soon as {product} is available.",
-			"namePlaceholder": "Your Name",
-			"contactTypeLabel": "How do you prefer to be notified?",
-			"email": "E-MAIL",
-			"whatsapp": "WHATSAPP",
-			"instagram": "INSTAGRAM",
-			"sizeLabel": "SELECT SIZE",
-			"submitButton": "CONFIRM INTEREST",
-			"submitting": "SENDING...",
-			"successTitle": "THANK YOU!",
-			"successDescription": "Your contact has been saved. We will notify you at launch.",
 			"close": "Close",
-			"errorMessage": "Something went wrong. Please try again."
-		}
+			"description": "Leave your contact and we'll let you know at launch.",
+			"name": "Name",
+			"contactTypeLabel": "How should we notify you?",
+			"email": "Email",
+			"whatsapp": "WhatsApp",
+			"instagram": "Instagram",
+			"contact": {
+				"email": "Your email",
+				"whatsapp": "Your WhatsApp, with area code",
+				"instagram": "Your Instagram username"
+			},
+			"example": {
+				"email": "name@domain.com",
+				"whatsapp": "(00) 00000-0000",
+				"instagram": "@username"
+			},
+			"emailHint": "Use a full email address, like name@domain.com",
+			"sizeLabel": "Size (optional)",
+			"submitButton": "Notify me",
+			"submitting": "Sending",
+			"successTitle": "All set.",
+			"successDescription": "Your contact has been saved. We'll let you know at launch.",
+			"errorMessage": "It couldn't be sent. Please try again.",
+			"title": "NOTIFY ME",
+			"namePlaceholder": "Your Name"
+		},
+		"previous": "Previous products",
+		"next": "Next products",
+		"all": "Go to the shop",
+		"status": {
+			"soon": "Limited edition, coming soon",
+			"available": "R$ {price}",
+			"soldOut": "Sold out"
+		},
+		"options": {
+			"size": "Sizes",
+			"color": "Color",
+			"quantity": "Quantity"
+		},
+		"madeToOrder": "Made to order. We agree on the delivery time over WhatsApp.",
+		"action": {
+			"soon": "Notify me",
+			"available": "I want to buy",
+			"soldOut": "Sold out"
+		},
+		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?",
+		"description": "Coming soon, items in the shop!"
 	},
 	"videos": {
 		"title": "VIDEOS",
@@ -152,7 +184,7 @@
 		}
 	},
 	"opening": {
-		"crowd": "Packed dance floor, red light and smoke, with LFERREIRA on stage",
+		"crowd": "LFERREIRA on stage, with a packed dance floor",
 		"tracks": "Music"
 	},
 	"player": {
@@ -170,5 +202,78 @@
 		"onSpotify": "On Spotify",
 		"blocked": "Press play to listen",
 		"error": "Spotify did not load"
+	},
+	"home": {
+		"music": {
+			"title": "Music",
+			"more": "Listen on other platforms"
+		},
+		"floor": {
+			"title": "On the floor",
+			"all": "See all photos",
+			"photos": {
+				"4": "Dance floor under red smoke, with LFERREIRA on stage in the distance",
+				"5": "Phones and raised arms under green beams and red smoke",
+				"7": "Packed dance floor under blue light and orange beams",
+				"10": "Crossed red light beams above the dance floor"
+			}
+		},
+		"videos": {
+			"title": "Video sets",
+			"all": "See all videos",
+			"watch": "Watch",
+			"close": "Close"
+		},
+		"shop": {
+			"title": "Shop"
+		},
+		"about": {
+			"portrait": "Lucas Ferreira in a cap and headphones, focused on the mixer",
+			"p1": "Lucas started LFERREIRA in 2016, in Rio Grande do Sul, southern Brazil. He is the founder of Núcleo Label and of the annual event LFERREIRA & Convidados.",
+			"p2": "Official remixes and reworks for Seu Jorge, Robin Gibb and Juliano Holanda, with releases on Ensis Records, House Of Hustle and Exx Muzik.",
+			"p3": "He has shared the stage with Vintage Culture, Bruno Be, Chemical Surf, Dubdogz, Illusionize, Ownboss, Kiko Franco, Dozzie, Sesto Sento and Vegas.",
+			"more": "Read the biography",
+			"facts": {
+				"years": {
+					"value": "{years}",
+					"label": "years of the project"
+				},
+				"streams": {
+					"value": "1M+",
+					"label": "streams across platforms"
+				},
+				"beatport": {
+					"value": "Top 09",
+					"label": "on Beatport, in Deep House, with Dimensions"
+				},
+				"radio": {
+					"value": "5 countries",
+					"label": "on the radio: Brazil, Italy, Greece, Spain and Turkey"
+				}
+			}
+		},
+		"hire": {
+			"title": "The next packed floor could be yours.",
+			"photo": "Packed open-air dance floor at night, seen from behind LFERREIRA",
+			"lead": "Clubs, festivals, private parties and brand events. Say where and when, and ask for availability and a quote straight on WhatsApp.",
+			"city": "City",
+			"cityExample": "E.g. Florianópolis",
+			"date": "Date",
+			"type": "Type of event",
+			"types": {
+				"club": "Club night",
+				"festival": "Festival",
+				"private": "Private party",
+				"brand": "Brand event"
+			},
+			"anyCity": "my city",
+			"preview": "Your message",
+			"message": "Hi! I'd like to book LFERREIRA in {city}{hasDate, select, yes { on {date}} other {}}. It's {type, select, festival {a festival} private {a private party} brand {a brand event} other {a club night}}. Could you send me availability and a quote?",
+			"send": "Check availability",
+			"other": "Prefer email? Write to <mail></mail> or <form>use the form</form>."
+		},
+		"footer": "LFERREIRA. Santa Catarina, Brazil.",
+		"subtitle": "DJ • Music Producer",
+		"contact": "GET IN TOUCH"
 	}
 }

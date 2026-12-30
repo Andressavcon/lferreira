@@ -1,3 +1,4 @@
+import { artist } from "@/content/artist";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -19,4 +20,20 @@ export function formatPhone(value: string) {
 export function formatInstagram(value: string) {
     const cleanValue = value.replace(/\s+/g, "").replace(/^@+/, "");
     return cleanValue ? `@${cleanValue}` : "";
+}
+
+export const whatsappUrl = (message: string) =>
+	`https://wa.me/${artist.whatsapp}?text=${encodeURIComponent(message)}`;
+
+/** 2026-12-31 vira 31/12/2026 em português e 31 December 2026 em inglês. */
+export function formatDay(day: string, locale: string) {
+	const date = new Date(day);
+	if (!day || Number.isNaN(date.getTime())) return "";
+
+	return new Intl.DateTimeFormat(
+		locale === "pt" ? "pt-BR" : "en-GB",
+		locale === "pt"
+			? { timeZone: "UTC" }
+			: { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
+	).format(date);
 }
