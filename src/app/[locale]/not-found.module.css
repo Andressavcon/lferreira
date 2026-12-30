@@ -1,0 +1,35 @@
+.lost {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 40px;
+	overflow: clip;
+}
+
+.number {
+	margin-left: -0.05em;
+	font-size: 34vw;
+	font-weight: 800;
+	font-stretch: 125%;
+	line-height: 0.74;
+	letter-spacing: -0.05em;
+}
+
+.lost h1 {
+	margin-bottom: 20px;
+	line-height: 1.02;
+	font-size: clamp(30px, 4.6vw, 74px);
+}
+
+.text {
+	max-width: 44ch;
+	font-size: clamp(17px, 1.35vw, 20px);
+	line-height: 1.45;
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
