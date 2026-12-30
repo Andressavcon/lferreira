@@ -1,0 +1,152 @@
+{
+	"/media/about-portrait.jpg": {
+		"width": 1440,
+		"height": 1799,
+		"blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoKAAwAA4BaJaQAAlxEQIfwAAD+9pPkIKYVm/jPKesoFAq5z0wuzsoSIlaJCxvL/aV3frlonviV+i3QC2Jq9o2asIAAAA=="
+	},
+	"/media/about.jpg": {
+		"width": 1920,
+		"height": 1080,
+		"blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoMAAcAA4BaJaQAAuQ34v4AAP75yHd9JzGV6SjcQR1akc1nOR0vUC+AAAA="
+	},
+	"/media/gallery/1.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoMAAgAA4BaJZQCdAEOenTx0AD++FT4ZgjVZCGWmD9TzdPH8YeTlJiv7dwGtNMIOzSYAA=="
+	},
+	"/media/gallery/2.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAAgAA4BaJYwCdAEPCMu4cFTAAP7yY4wkabfYfF+5lP3seLpzwS89hgwDWp5okxFt4yYa6UC5AAAA"
+	},
+	"/media/gallery/3.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoMAAgAA4BaJZACdADWweoAAP7QY/u7+dzzlS4s2EyYTeVwj06VEuqISzEKgEwdjmMDmw5KpQAAAA=="
+	},
+	"/media/gallery/4.jpg": {
+		"width": 1707,
+		"height": 2560,
+		"blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoIAAwAA4BaJQBdgCHeNkR3AAD+99XGiezdqg90vNcYhqas/ktP6kqfT6wVU3S2PkHN9E80GghWhYnZ8Yc5K3Rb0AA="
+	},
+	"/media/gallery/5.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAAgAA4BaJbACdAEf3aYGKgyAAP70X17hPsc+pKeYnbEdpCqnaVz5L2HuXq5VvoJygEfUlxt2+fS5sYdgAA=="
+	},
+	"/media/gallery/6.jpg": {
+		"width": 2475,
+		"height": 1650,
+		"blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABQAQCdASoMAAgAA4BaJQBYdjEIAP7zfXxuihlSefhvKbJxGM0cxrESz1SQnw/Oe/WvgAAA"
+	},
+	"/media/gallery/7.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAAgAA4BaJQBOgB6WKqDZcoAA/vasMZ3Id0mvmPtK5BnqrMUBeNQGIMJVROcaFpjA5GYoMsmegZymTgAAAA=="
+	},
+	"/media/gallery/8.jpg": {
+		"width": 2475,
+		"height": 1650,
+		"blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoMAAgAA4BaJZQAAu0dtNRYAP71kHO3ZfkSXnDe4lEJaTd4H6KO0PgA"
+	},
+	"/media/gallery/9.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoMAAgAA4BaJQBOjXAAWbe5mV8AAP6qH1zU7z9NYtMySbBI2T2o6tDhJwm+EGXugWQAAA=="
+	},
+	"/media/gallery/10.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoMAAgAA4BaJaACdADcPMnfEAD+8ZTKbZs5zkkMFGat3u7pSCcggqqwGlN8R5sJEFfAdWTXyCbHX8+bvHnsB8m2OpPksAAA"
+	},
+	"/media/gallery/11.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAAgAA4BaJbACw7Db6vw2AAD+3fijgzi3+2RRWDuxTnhu+VAK57m5BHu4Mw4WbTfv4DhCwAdkcMAA"
+	},
+	"/media/gallery/12.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoMAAgAA4BaJZQC7AELXb/jCAD+8uUJAdco+AcIUbTgg4rC4AAAAA=="
+	},
+	"/media/gallery/13.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoMAAgAA4BaJaACdACUiI33gAD+0fosRGoBwpAUyPQfDGdEgXj3t2ed0HKcVWcjNaq3MMwiRo63D4Lz8tTZmqCU/+TOO+YAAAA="
+	},
+	"/media/gallery/14.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAAgAA4BaJbACdAELM3YiggAA/vNdouX4ePG3H8yt6xan5VLRMwf7P5Rl7fihvjkLC7gPd8Nym3wIX6Uy8AAA"
+	},
+	"/media/gallery/15.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoMAAgAA4BaJZQCdAEPAkHTw4AA/veE/FZY4eKPFc80gfUy1Z0IAA=="
+	},
+	"/media/gallery/16.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAAgAA4BaJYgC7ADbYv/NHAAA/vXqMVXGb8tzyfSoIl1WpSA+eSnMRTPDzEfnkFx1srX6Hq3BgH4iLcAAAA=="
+	},
+	"/media/gallery/17.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoMAAgAA4BaJZwAAt0J5vPAAP73ehxbJOs1bzb15tFFCNCQIAA="
+	},
+	"/media/gallery/18.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAAgAA4BaJagCw7EO5CKk82IAAP6tveH6B+2gev/FBpYWXGSx8wv+XvSGsHWiABL8GD5fd/hrmHwOsnAAAA=="
+	},
+	"/media/gallery/19.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoMAAgAA4BaJYwAAldngs8AAP6pz9ca8DwjuhRlNKuTvil5ezvBrQD7zEob8oRrvkARaqxIAAA="
+	},
+	"/media/gallery/20.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAgCdASoMAAgAA4BaJYwC7AEf/VIGuhAAAP71nMItgQOhRLcfVcJp+Q95dpmjGGKzMwQz82FrTd4gAAA="
+	},
+	"/media/music/coffee.jpg": {
+		"width": 300,
+		"height": 300,
+		"blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoMAAwAA4BaJZQAAusavhf4YAD+71CiCKG46OJHLIv5OuoUjEapRtD4AAA="
+	},
+	"/media/music/dimensions.jpg": {
+		"width": 300,
+		"height": 300,
+		"blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoMAAwAA4BaJZwAAtz3kfPMgAD+949CIiwKCQDhGnciHrGJDVhWQvUvSaNJKB3qwAAAAA=="
+	},
+	"/media/music/kiss-of-life.jpg": {
+		"width": 1200,
+		"height": 1200,
+		"blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoMAAwAA4BaJbACdAERA6BaOgAA/ZAtsyrzZKBW5Iga46hYgH98A7nTgUm7BwWfwjPjnMm6scZgddCl77An+P0al9vqjmhYzs0PkyuXfiBmrKXcXVcAAA=="
+	},
+	"/media/music/quem-nao-quer-sou-eu.jpg": {
+		"width": 300,
+		"height": 300,
+		"blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoMAAwAA4BaJbACdAEfbmvLGzgA/vLnZvrktXSkCryJwX5RgkgRC+D896uetINuEcXrdFbjHt5xCb4X5U00/7yJop9xvImAAAA="
+	},
+	"/media/music/voyage.jpg": {
+		"width": 300,
+		"height": 300,
+		"blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoMAAwAA4BaJZACdAEQ/eiXsFbxgAD+813Q8+lWAE5jd3iHmh1PMi1TmsrYe4RyR1894Wkbf8BeyFLtYlrnPlGmAAA="
+	},
+	"/media/sets/KJ-240.jpg": {
+		"width": 2560,
+		"height": 1707,
+		"blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoMAAgAA4BaJaQAAu0cDdyK4AD+7Fuwiy0IXZTRXJ493IyfrZSJSA36BIvOAAAA"
+	},
+	"/media/sets/set03.jpg": {
+		"width": 1919,
+		"height": 1078,
+		"blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMAAcAA4BaJZQAAc0TARMAAP728zMEuUhXrGcwZQna8YDwuAuOitPk5CtMbAXQM5XsYbJIwWHtdLMAAAA="
+	},
+	"/media/sets/set04.jpg": {
+		"width": 1918,
+		"height": 1079,
+		"blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoMAAcAA4BaJZQAAudJ9MgAAP75Glc4McJODfTdSF30TPtrcAAAAA=="
+	}
+}

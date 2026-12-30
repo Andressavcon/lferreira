@@ -21,7 +21,7 @@ export default function VideosPage() {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [direction, setDirection] = useState(0);
 	const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
-	const bgImage = "/img/KJ-240.jpeg";
+	const bgImage = "/media/sets/KJ-240.jpg";
 
 	const loading = usePageLoader(bgImage);
 

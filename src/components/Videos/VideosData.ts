@@ -11,7 +11,7 @@ export const videos: Video[] = [
 	{
 		id: "1",
 		title: "LFERREIRA & Convidados",
-		thumbnail: "/img/set01.jpeg",
+		thumbnail: "/media/gallery/10.jpg",
 		youtubeUrl: "https://www.youtube.com/watch?v=F1pv8BuNhHQ",
 		date: "06.2022",
 		description: "SET AO VIVO @ Engenho (Pelotas/RS) ",
@@ -19,7 +19,7 @@ export const videos: Video[] = [
 	{
 		id: "2",
 		title: "The journey of a thousand miles #01",
-		thumbnail: "/img/set02.jpg",
+		thumbnail: "/media/gallery/9.jpg",
 		youtubeUrl: "https://www.youtube.com/watch?v=Cu0vKVyo1CI",
 		date: "04.2021",
 		description: "",
@@ -27,7 +27,7 @@ export const videos: Video[] = [
 	{
 		id: "3",
 		title: "ATL DJ WEEKEND [100% AUTORAL]",
-		thumbnail: "/img/set03.png",
+		thumbnail: "/media/sets/set03.jpg",
 		youtubeUrl: "https://www.youtube.com/watch?v=RsAV4uV_mgw",
 		date: "02.2021",
 		description: "Rádio Atlântida ",
@@ -35,7 +35,7 @@ export const videos: Video[] = [
 	{
 		id: "4",
 		title: " SIXX HOUSE",
-		thumbnail: "/img/set04.png",
+		thumbnail: "/media/sets/set04.jpg",
 		youtubeUrl: "https://www.youtube.com/watch?v=IxxHwH2inds&t=570s",
 		date: "11.2024",
 		description: "SÃO JOSE/ SC",

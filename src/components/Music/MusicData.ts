@@ -16,7 +16,7 @@ export const newMusicData: MusicItem[] = [
 		id: 1,
 		title: "Kiss Of Life",
 		description: "descriptionNew",
-		image: "/music/kiss-of-life.jpg",
+		image: "/media/music/kiss-of-life.jpg",
 		links: {
 			spotify:
 				"https://open.spotify.com/intl-pt/track/2LIukZT07bJ6dbLI6xHpu5?si=143cd813ddad4227",
@@ -33,7 +33,7 @@ export const musicData: MusicItem[] = [
 		id: 1,
 		title: "Coffee Date",
 		description: "description1",
-		image: "/music/coffee.jpg",
+		image: "/media/music/coffee.jpg",
 		links: {
 			spotify:
 				"https://open.spotify.com/intl-pt/track/3MlkLTxuClFvq0DHcz86ho?si=9ef7cac576144b03",
@@ -46,7 +46,7 @@ export const musicData: MusicItem[] = [
 		id: 2,
 		title: "Voyage, voyage",
 		description: "description2",
-		image: "/music/voyage.jpg",
+		image: "/media/music/voyage.jpg",
 		links: {
 			spotify:
 				"https://open.spotify.com/intl-pt/track/2TWeCnVRYbZPK27ZdCUslQ?si=12885e53a44147d6",
@@ -60,7 +60,7 @@ export const musicData: MusicItem[] = [
 		id: 3,
 		title: "Quem Não Quer Sou Eu (Official Remix)",
 		description: "description3",
-		image: "/music/quem-nao-quer-sou-eu.jpg",
+		image: "/media/music/quem-nao-quer-sou-eu.jpg",
 		links: {
 			spotify:
 				"https://open.spotify.com/intl-pt/track/6UiROgRT3ElcYoqcjpxLUY?si=7d71fc7fbe1d416f",
@@ -74,7 +74,7 @@ export const musicData: MusicItem[] = [
 		id: 4,
 		title: "Dimensions ",
 		description: "description4",
-		image: "/music/dimensions.jpg",
+		image: "/media/music/dimensions.jpg",
 		links: {
 			spotify:
 				"https://open.spotify.com/intl-pt/track/6iEPIf0wfDQIG5D7pepPuo?si=2113bc54507d425c",

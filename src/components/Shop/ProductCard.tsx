@@ -10,7 +10,7 @@ export default function ProductCard() {
 	const t = useTranslations("shop");
 	const [modalOpen, setModalOpen] = useState(false);
 
-	const videoSrc = "/video/moletom-lferreira.mp4";
+	const videoSrc = "/media/moletom.mp4";
 
 	return (
 		<>
@@ -23,6 +23,7 @@ export default function ProductCard() {
 				<div className="relative w-full md:w-44 aspect-[4/5] rounded-xl overflow-hidden shrink-0">
 					<video
 						src={videoSrc}
+						poster="/media/moletom-poster.jpg"
 						autoPlay
 						muted
 						loop

@@ -17,7 +17,7 @@ import { galleryImages } from "./GalleryData";
 export default function Gallery() {
 	const t = useTranslations("gallery");
 	const [selectedImage, setSelectedImage] = useState<number | null>(null);
-	const bgImage = "/img/gallery/15.jpeg";
+	const bgImage = "/media/gallery/15.jpg";
 
 	const loading = usePageLoader(bgImage);
 

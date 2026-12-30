@@ -133,6 +133,7 @@ export default function InterestModal({
 										{videoUrl ? (
 											<video
 												src={videoUrl}
+												poster="/media/moletom-poster.jpg"
 												autoPlay
 												loop
 												muted

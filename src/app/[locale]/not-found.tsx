@@ -11,7 +11,7 @@ export default function NotFound() {
 	return (
 		<>
 			<BackgroundImage
-				src="/img/gallery/8.jpg"
+				src="/media/gallery/8.jpg"
 				imageOpacity={0.5}
 				overlayOpacity={0.8}
 			/>

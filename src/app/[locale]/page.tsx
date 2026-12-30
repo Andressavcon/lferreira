@@ -54,9 +54,15 @@ export default function Home() {
 						muted
 						loop
 						playsInline
+						poster="/media/home-poster.jpg"
 						onLoadedData={() => setIsVideoLoaded(true)}
 					>
-						<source src="/video/bkg-home.mp4" type="video/mp4" />
+						<source
+							src="/media/home-mobile.mp4"
+							type="video/mp4"
+							media="(max-width: 767px)"
+						/>
+						<source src="/media/home-desktop.mp4" type="video/mp4" />
 					</video>
 					<div className={styles.overlay} />
 				</div>

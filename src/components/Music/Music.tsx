@@ -18,7 +18,7 @@ import { NewMusicHighlight } from "./NewMusicHighlight";
 
 export default function Music() {
 	const t = useTranslations("music");
-	const bgImage = "/img/KJ-157.jpeg";
+	const bgImage = "/media/gallery/10.jpg";
 
 	const loading = usePageLoader(bgImage);
 

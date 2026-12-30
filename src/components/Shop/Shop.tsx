@@ -12,7 +12,7 @@ import ProductCard from "./ProductCard";
 
 export default function Shop() {
 	const tShop = useTranslations("shop");
-	const bgImage = "/img/gallery/8.jpg";
+	const bgImage = "/media/gallery/8.jpg";
 
 	const loading = usePageLoader(bgImage);
 

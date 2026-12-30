@@ -19,7 +19,7 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xzdpopkq";
 
 export default function Contact() {
 	const t = useTranslations("contact");
-	const bgImage = "/img/KJ-130.jpeg";
+	const bgImage = "/media/gallery/6.jpg";
 
 	const loading = usePageLoader(bgImage);
 

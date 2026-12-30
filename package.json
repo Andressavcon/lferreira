@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
+		"media": "node scripts/optimize-media.mjs",
 		"start": "next start",
 		"lint": "eslint"
 	},

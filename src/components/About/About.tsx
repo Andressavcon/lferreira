@@ -11,7 +11,7 @@ import PageWrapper from "@/components/transition/PageWrapper";
 
 export default function About() {
 	const t = useTranslations("about");
-	const bgImage = "/img/about.svg";
+	const bgImage = "/media/about.jpg";
 
 	const loading = usePageLoader(bgImage);
 
