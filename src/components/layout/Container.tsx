@@ -17,7 +17,7 @@ export default function Container({
 	return (
 		<div
 			className={clsx(
-				"mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8",
+				"mx-auto w-full max-w-7xl px-6 lg:px-8",
 				paddingTop && "pt-20 md:pt-24"
 			)}
 		>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { artist } from "@/content/artist";
 import { FEATURED_SLUG, releases } from "@/content/releases";
+import { useMedia } from "@/lib/motion";
 import { usePlayer } from "./PlayerProvider";
 import { findRelease, loadApi, uriToUrl } from "./spotify";
 import { useTuck } from "./useTuck";
@@ -34,9 +35,15 @@ export default function PlayerDisc() {
 	const { status, playingUri, neutral, embedHost, toggle, skip } = usePlayer();
 	const [cardOpen, setCardOpen] = useState(true);
 	const [expanded, setExpanded] = useState(true);
-	const tucked = useTuck(84, 12);
+	const player = useRef<HTMLDivElement>(null);
+	const disc = useRef<HTMLButtonElement>(null);
+	const capsule = useRef<HTMLDivElement>(null);
+	const { tucked, crowded } = useTuck(player, disc, capsule);
 
 	const started = status !== "idle";
+	// Sem mouse, o primeiro toque no disco recolhido só traz os controles de volta.
+	const touch = useMedia("(hover: none)");
+	const opensFirst = touch && started && tucked && !expanded;
 	const spinning = status === "playing";
 	const release = findRelease(playingUri);
 	const cover = neutral ? undefined : playingUri ? release?.cover : featured?.cover;
@@ -69,10 +76,9 @@ export default function PlayerDisc() {
 		};
 	}, []);
 
-	// No celular, rolar a página recolhe a cápsula e o cartão. A música segue.
+	// Rolar a página recolhe a cápsula e o cartão. A música segue.
 	useEffect(() => {
 		if (!started || status === "blocked" || (!expanded && !cardOpen)) return;
-		if (!matchMedia("(max-width: 767px)").matches) return;
 
 		const from = window.scrollY;
 		const onScroll = () => {
@@ -99,13 +105,14 @@ export default function PlayerDisc() {
 		<>
 			<div aria-hidden="true" className={styles.room} />
 			<div
+				ref={player}
 				role="region"
 				aria-label={t("region")}
 				className={styles.player}
-				data-player
 				data-started={started}
 				data-expanded={expanded || status === "blocked" || status === "error"}
 				data-tucked={tucked}
+				data-crowded={crowded}
 			>
 				{/* O iframe fica sempre montado: recolher só esconde o cartão. */}
 				<div
@@ -123,14 +130,16 @@ export default function PlayerDisc() {
 				</div>
 
 				<button
+					ref={disc}
 					type="button"
 					className={styles.disc}
 					onClick={() => {
+						if (opensFirst) return setExpanded(true);
 						if (!started) setExpanded(true);
 						toggle();
 					}}
 					onPointerEnter={preload}
-					aria-label={spinning ? t("pause") : t("play")}
+					aria-label={opensFirst ? t("more") : spinning ? t("pause") : t("play")}
 					aria-busy={status === "loading"}
 				>
 					<svg
@@ -175,7 +184,7 @@ export default function PlayerDisc() {
 					<Icon d={expanded ? "M7 3l7 7-7 7z" : "M13 3l-7 7 7 7z"} />
 				</button>
 
-				<div className={styles.capsule}>
+				<div ref={capsule} className={styles.capsule}>
 					<button
 						type="button"
 						className={styles.name}

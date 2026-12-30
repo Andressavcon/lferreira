@@ -1,6 +1,8 @@
 .player {
 	--disc: 132px;
 	--edge: clamp(12px, 2.4vw, 32px);
+	/* O que sobra do disco recolhido cabe na menor margem lateral do site. */
+	--peek: 24px;
 	position: fixed;
 	right: var(--edge);
 	bottom: var(--edge);
@@ -19,8 +21,29 @@
 	fill: currentColor;
 }
 
+/* Espaço para o fim da página poder rolar para cima do disco. */
 .room {
+	height: calc(132px + 2 * clamp(12px, 2.4vw, 32px));
+}
+
+/* A home tem rodapé próprio, já com esse espaço. */
+:global(body:has([data-home])) .room {
 	display: none;
+}
+
+.player[data-tucked="true"] {
+	transform: translateX(calc(var(--disc) + var(--edge) - var(--peek)));
+}
+
+.player[data-started="true"][data-expanded="true"],
+.player:has(:focus-visible) {
+	transform: none;
+}
+
+@media (hover: hover) {
+	.player:hover {
+		transform: none;
+	}
 }
 
 /* Disco */
@@ -131,7 +154,8 @@
 
 @media (hover: hover) and (min-width: 768px) {
 	.player:hover .capsule,
-	.player:focus-within .capsule {
+	.player:has(:focus-visible) .capsule,
+	.player[data-started="true"][data-crowded="false"] .capsule {
 		clip-path: inset(0 round 32px);
 		visibility: visible;
 	}
@@ -240,19 +264,8 @@
 		--edge: 12px;
 	}
 
-	/* Espaço para o fim da página poder rolar para cima do disco. */
 	.room {
-		display: block;
 		height: 108px;
-	}
-
-	.player[data-tucked="true"] {
-		transform: translateX(68px);
-	}
-
-	.player[data-started="true"][data-expanded="true"],
-	.player:focus-within:has(:focus-visible) {
-		transform: none;
 	}
 
 	.icon {
@@ -305,6 +318,10 @@
 		width: 44px;
 		height: 44px;
 		pointer-events: auto;
+	}
+
+	.player[data-tucked="true"][data-expanded="false"] .more {
+		display: none;
 	}
 
 	.more svg {

@@ -42,6 +42,8 @@ interface PlayerContextValue {
 	status: PlayerStatus;
 	/** O que toca agora, segundo o Spotify. */
 	playingUri: string | null;
+	/** A última coisa pedida. Vale enquanto o Spotify ainda carrega. */
+	requestedUri: string | null;
 	/** O disco fica neutro enquanto a travessia da abertura não acontece. */
 	neutral: boolean;
 	signal: RefObject<PlayerSignal>;
@@ -49,6 +51,8 @@ interface PlayerContextValue {
 	setCrossed: (crossed: boolean) => void;
 	playTrack: (spotifyId: string) => void;
 	toggle: () => void;
+	/** Para a música, por exemplo, ao abrir um vídeo. */
+	pause: () => void;
 	skip: (step: 1 | -1) => void;
 }
 
@@ -60,8 +64,8 @@ export function usePlayer() {
 	return value;
 }
 
-/** Páginas com a abertura. Até a Fase 3, o disco só nasce nelas. */
-const OPENING_PAGES = ["/lab"];
+/** Página com a abertura. */
+const OPENING_PAGE = "/";
 const BLOCKED_AFTER = 6000;
 /** Tempo para o embed responder antes de mostrar o link do Spotify. */
 const READY_AFTER = 12000;
@@ -71,12 +75,15 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 	const pathname = usePathname();
 	const [status, setStatus] = useState<PlayerStatus>("idle");
 	const [playingUri, setPlayingUri] = useState<string | null>(null);
+	const [requestedUri, setRequestedUri] = useState<string | null>(null);
 	const [crossed, setCrossed] = useState(false);
 
 	const embedHost = useRef<HTMLDivElement>(null);
 	const controller = useRef<Controller | null>(null);
 	const creating = useRef(false);
 	const requested = useRef<string | null>(null);
+	/** Pediram pausa antes de o embed ficar pronto. */
+	const hold = useRef(false);
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 	const last = useRef({ uri: "", position: 0 });
 	const signal = useRef<PlayerSignal>({ playing: false, position: 0, at: 0 });
@@ -90,6 +97,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 	const loadAndPlay = useCallback(
 		(uri: string) => {
 			requested.current = uri;
+			setRequestedUri(uri);
 			last.current = { uri: "", position: 0 };
 			waitForSound();
 			controller.current?.loadEntity(uri);
@@ -143,9 +151,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
 	const request = useCallback(
 		async (uri: string) => {
+			hold.current = false;
 			if (controller.current) return loadAndPlay(uri);
 
 			requested.current = uri;
+			setRequestedUri(uri);
 			setStatus("loading");
 			if (creating.current) return;
 			creating.current = true;
@@ -172,6 +182,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 							if (started) return;
 							started = true;
 							controller.current = created;
+							if (hold.current) {
+								clearTimeout(timer.current);
+								setStatus("blocked");
+								return;
+							}
 							if (requested.current && requested.current !== first) {
 								loadAndPlay(requested.current);
 							} else {
@@ -202,6 +217,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 		}
 	}, [request, status, waitForSound]);
 
+	const pause = useCallback(() => {
+		hold.current = true;
+		controller.current?.pause();
+	}, []);
+
 	const skip = useCallback(
 		(step: 1 | -1) => {
 			// Enquanto carrega, conta a partir do que foi pedido, não do que tocava.
@@ -218,27 +238,29 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 		[playTrack, playingUri, status]
 	);
 
-	const isOpening = OPENING_PAGES.includes(pathname);
+	const isOpening = pathname === OPENING_PAGE;
 	const neutral = isOpening && !crossed;
 	const value = useMemo(
 		() => ({
 			status,
 			playingUri,
+			requestedUri,
 			neutral,
 			signal,
 			embedHost,
 			setCrossed,
 			playTrack,
 			toggle,
+			pause,
 			skip,
 		}),
-		[status, playingUri, neutral, playTrack, toggle, skip]
+		[status, playingUri, requestedUri, neutral, playTrack, toggle, pause, skip]
 	);
 
 	return (
 		<PlayerContext.Provider value={value}>
 			{children}
-			{(isOpening || status !== "idle") && <PlayerDisc />}
+			<PlayerDisc />
 		</PlayerContext.Provider>
 	);
 }

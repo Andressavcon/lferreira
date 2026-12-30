@@ -100,7 +100,7 @@ export default function Contact() {
 							</div>
 						</div>
 
-						<div className="flex justify-center lg:justify-start items-center gap-6 pt-6 border-t border-white/5">
+						<div className="flex justify-start items-center gap-2 -ml-3 pt-6 border-t border-white/5">
 							{[
 								{
 									name: "Instagram",
@@ -134,7 +134,7 @@ export default function Contact() {
 									href={social.href}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="text-zinc-500 hover:text-white transition-all transform hover:scale-110"
+									className="grid size-11 place-items-center text-xl text-zinc-400 hover:text-white transition-colors"
 								>
 									{social.icon}
 								</a>

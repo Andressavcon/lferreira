@@ -5,6 +5,8 @@ export interface Video {
 	place?: string;
 	/** Ano, ano-mês ou data completa, conforme o que está confirmado. */
 	date: string;
+	/** Complemento curto, mostrado junto do local. */
+	detail?: { pt: string; en: string };
 	cover: string;
 }
 
@@ -15,6 +17,7 @@ export const videos: Video[] = [
 		title: "Closing Summer 2026",
 		place: "Balneário Camboriú/SC",
 		date: "2026",
+		detail: { pt: "Set de Carnaval", en: "Carnival set" },
 		cover: "/media/closing-summer-2026.jpg",
 	},
 	{
@@ -33,9 +36,10 @@ export const videos: Video[] = [
 	},
 	{
 		id: "RsAV4uV_mgw",
-		title: "ATL DJ Weekend, 100% autoral",
+		title: "ATL DJ Weekend",
 		place: "Rádio Atlântida",
 		date: "2021-02-05",
+		detail: { pt: "100% autoral", en: "100% original music" },
 		cover: "/media/sets/set03.jpg",
 	},
 	{

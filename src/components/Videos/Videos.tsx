@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocale, useTranslations } from "next-intl";
 
+import { usePlayer } from "@/components/player/PlayerProvider";
 import Container from "../layout/Container";
 import BackgroundImage from "../layout/BackgroundImage";
 
@@ -15,7 +16,8 @@ import { formatVideoDate, videos } from "@/content/videos";
 
 export default function VideosPage() {
 	const t = useTranslations("videos");
-	const locale = useLocale();
+	const locale = useLocale() as "pt" | "en";
+	const { pause } = usePlayer();
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [direction, setDirection] = useState(0);
 	const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
@@ -120,9 +122,10 @@ export default function VideosPage() {
 											ref={playButton}
 											type="button"
 											aria-label={t("watch", { title: videos[visible.current].title })}
-											onClick={() =>
-												setSelectedVideo(videos[visible.current].id)
-											}
+											onClick={() => {
+												pause();
+												setSelectedVideo(videos[visible.current].id);
+											}}
 											className="absolute inset-0 bg-black/20 flex items-center justify-center group-hover:bg-black/40 transition-colors"
 										>
 											<span className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center">
@@ -135,6 +138,8 @@ export default function VideosPage() {
 											</p>
 											<h2 className="text-2xl md:text-4xl font-light text-white tracking-tight">
 												{videos[visible.current].title}
+												{videos[visible.current].detail &&
+													`, ${videos[visible.current].detail![locale]}`}
 											</h2>
 										</div>
 									</motion.div>
