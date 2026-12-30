@@ -1,5 +1,5 @@
 .videos {
-	padding: clamp(80px, 12vw, 180px) var(--gutter);
+	padding: clamp(32px, 4vw, 60px) var(--gutter) clamp(72px, 8vw, 120px);
 	background: var(--paper);
 	color: var(--ink);
 }

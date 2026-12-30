@@ -8,12 +8,11 @@ import Stretch from "./Stretch";
 import styles from "./About.module.css";
 
 const PORTRAIT = "/media/about-portrait.jpg";
-const FACTS = ["years", "streams", "beatport", "radio"] as const;
+const FACTS = ["start", "streams", "beatport", "radio"] as const;
 
 export default function About() {
 	const t = useTranslations("home.about");
 	const { width, height, blurDataURL } = media[PORTRAIT];
-	const years = new Date().getFullYear() - Number(artist.foundedIn);
 
 	return (
 		<section id="sobre" data-tone="dark" className={styles.about}>
@@ -39,7 +38,7 @@ export default function About() {
 				{FACTS.map((fact) => (
 					<div key={fact}>
 						<dt>{t(`facts.${fact}.label`)}</dt>
-						<dd>{t(`facts.${fact}.value`, { years })}</dd>
+						<dd>{t(`facts.${fact}.value`)}</dd>
 					</div>
 				))}
 			</dl>

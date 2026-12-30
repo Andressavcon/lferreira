@@ -136,3 +136,9 @@
 .choices input:checked:focus-visible + span {
 	outline-color: var(--ink);
 }
+
+.note {
+	margin-top: 14px;
+	font-size: 16px;
+	line-height: 1.4;
+}

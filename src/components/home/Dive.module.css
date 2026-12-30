@@ -1,7 +1,7 @@
 .dive {
 	position: relative;
-	height: 220vh;
-	height: 220svh;
+	height: 180vh;
+	height: 180svh;
 	background: var(--paper);
 }
 
@@ -22,8 +22,8 @@
 /* Marca a partir de onde o menu fica escuro. */
 .tone {
 	position: absolute;
-	inset: 60vh 0 0;
-	inset: 60svh 0 0;
+	inset: 40vh 0 0;
+	inset: 40svh 0 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

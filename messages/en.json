@@ -227,9 +227,9 @@
 			"p3": "He has shared the stage with Vintage Culture, Bruno Be, Chemical Surf, Dubdogz, Illusionize, Ownboss, Kiko Franco, Dozzie, Sesto Sento and Vegas.",
 			"more": "Read the biography",
 			"facts": {
-				"years": {
-					"value": "{years}",
-					"label": "years of the project"
+				"start": {
+					"value": "2016",
+					"label": "project started"
 				},
 				"streams": {
 					"value": "1M+",
@@ -266,5 +266,6 @@
 			"other": "Prefer email? Write to <mail></mail> or <form>use the form</form>."
 		},
 		"footer": "LFERREIRA. Santa Catarina, Brazil."
-	}
+	},
+	"privacy": "We only use your details to get back to you about this."
 }

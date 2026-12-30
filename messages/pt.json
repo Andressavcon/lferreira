@@ -227,9 +227,9 @@
 			"p3": "Já dividiu o palco com Vintage Culture, Bruno Be, Chemical Surf, Dubdogz, Illusionize, Ownboss, Kiko Franco, Dozzie, Sesto Sento e Vegas.",
 			"more": "Ler a biografia",
 			"facts": {
-				"years": {
-					"value": "{years}",
-					"label": "anos de projeto"
+				"start": {
+					"value": "2016",
+					"label": "início do projeto"
 				},
 				"streams": {
 					"value": "+1 milhão",
@@ -266,5 +266,6 @@
 			"other": "Prefere e-mail? Escreva para <mail></mail> ou <form>use o formulário</form>."
 		},
 		"footer": "LFERREIRA. Santa Catarina, Brasil."
-	}
+	},
+	"privacy": "Usamos seus dados só para responder a este contato."
 }

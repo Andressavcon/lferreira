@@ -24,6 +24,7 @@ interface InterestFormProps {
 
 export default function InterestForm({ product, sizes }: InterestFormProps) {
 	const t = useTranslations("shop.modal");
+	const privacy = useTranslations()("privacy");
 	const [name, setName] = useState("");
 	const [contactType, setContactType] = useState<ContactType>("whatsapp");
 	const [contact, setContact] = useState("");
@@ -131,6 +132,7 @@ export default function InterestForm({ product, sizes }: InterestFormProps) {
 				>
 					{status === "loading" ? t("submitting") : t("submitButton")}
 				</button>
+				<p className={ui.note}>{privacy}</p>
 				<p role="alert">{status === "error" && t("errorMessage")}</p>
 			</form>
 		</>

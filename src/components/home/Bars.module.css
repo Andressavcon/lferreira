@@ -2,8 +2,8 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	height: 64vh;
-	height: 64svh;
+	height: 34vh;
+	height: 34svh;
 }
 
 .bars i {
@@ -17,7 +17,7 @@
 /* Marca a partir de onde o menu fica claro. */
 .tone {
 	position: absolute;
-	inset: 30% 0 0;
+	inset: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

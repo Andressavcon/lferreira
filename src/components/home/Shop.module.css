@@ -1,4 +1,5 @@
 .shop {
+	padding-top: clamp(48px, 5vw, 76px);
 	overflow-x: clip;
 	background: var(--paper);
 	color: var(--ink);

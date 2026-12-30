@@ -17,6 +17,7 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xzdpopkq";
 
 export default function Contact() {
 	const t = useTranslations("contact");
+	const privacy = useTranslations()("privacy");
 	const bgImage = "/media/gallery/6.jpg";
 
 	const [formData, setFormData] = useState({
@@ -253,6 +254,7 @@ export default function Contact() {
 								>
 									{status === "loading" ? t("sending") : t("send")}
 								</Button>
+								<p>{privacy}</p>
 							</div>
 
 							<div role="status">
