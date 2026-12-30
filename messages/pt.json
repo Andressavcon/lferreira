@@ -20,22 +20,24 @@
 		"presskit": "Press Kit"
 	},
 	"music": {
-		"title": "MÚSICA",
-		"viewMore": "OUVIR MAIS",
+		"title": "Músicas",
+		"play": "Tocar {title}",
+		"pause": "Pausar {title}",
+		"more": "Discografia no Spotify",
 		"descriptions": {
-			"kiss": "LFERREIRA & Madcash unem forças para entregar um remix renovado de “Kiss of Life”, o clássico icônico dos anos 1990 de Sade. A faixa é reimaginada com elementos melódicos ricos, uma linha de baixo pulsante e uma abordagem de produção contemporânea, alinhada ao som que vem repercutindo no cenário global da música eletrônica. Em apenas alguns dias após o lançamento, o remix já acumulou milhares de streams no Spotify, sinalizando forte engajamento inicial e excelente recepção do público.",
-			"coffee": "Lançada oficialmente no segundo semestre de 2025, a faixa marcou uma nova fase na carreira de LFERREIRA, apresentando uma sonoridade mais musical, com maior presença de instrumentos orgânicos e menos elementos excessivamente sintetizados. Coffee Date nasceu a partir de uma composição de Lucas, com uma proposta mais romântica e atemporal.",
-			"voyage": "Releitura de um clássico dos anos 80, em colaboração com SEVEK e Lucas Belgrado. A música conquistou milhares de plays nas plataformas digitais, tornando-se a faixa mais pedida do artista em suas apresentações ao vivo.",
-			"quem": "Remix oficial produzido para Seu Jorge, incorporando elementos marcantes de House e Tech House. A faixa se destacou como uma das melhores produções de 2024 na carreira do artista.",
-			"dimensions": "Faixa autoral (Original Mix), lançada oficialmente pela gravadora norte-americana Exx Muzik. Alcançou o Top 09 do Beatport, figurando entre os Deep House mais vendidos do mundo, além de permanecer por meses como a música mais vendida da gravadora."
+			"voyage": "Releitura do clássico dos anos 80, com participação de Lucas Belgrado. Lançada em 2021.",
+			"kiss": "Remix da música de Sade, com melodia e linha de baixo pulsante.",
+			"quem": "Remix oficial para Seu Jorge, de 2024, com elementos de House e Tech House.",
+			"dimensions": "Faixa autoral lançada pela Exx Muzik, dos Estados Unidos. Chegou ao Top 09 de Deep House no Beatport.",
+			"coffee": "Faixa autoral de 2025, com instrumentos orgânicos e menos sintetizadores."
 		},
 		"featured": "Em destaque",
 		"playing": "Tocando",
-		"paused": "Pausada"
+		"paused": "Pausada",
+		"viewMore": "OUVIR MAIS"
 	},
 	"gallery": {
-		"title": "GALERIA",
-		"view": "VER",
+		"title": "Fotos",
 		"open": "Ampliar foto: {description}",
 		"close": "Fechar",
 		"previous": "Foto anterior",
@@ -62,7 +64,22 @@
 			"18": "Lucas Ferreira e a pista comemorando sob luz lilás",
 			"19": "LFERREIRA de costas nos decks, com fumaça clara dos dois lados",
 			"20": "Feixes de luz verde e o logo LFERREIRA no telão"
-		}
+		},
+		"party": {
+			"2": "Pista vista de trás, com o logo LFERREIRA em anéis no telão",
+			"3": "Feixes de luz laranja saindo do palco sobre a pista escura",
+			"4": "Pista sob fumaça vermelha, com LFERREIRA no palco ao fundo",
+			"5": "Celulares e braços erguidos sob feixes verdes e fumaça vermelha",
+			"6": "Cabine vista de trás, com a pista cheia sob luz lilás",
+			"7": "Pista cheia sob luz azul e feixes laranja",
+			"8": "Celular erguido na pista, sob luz vermelha",
+			"10": "Feixes de luz vermelha cruzados sobre a pista",
+			"11": "DJ nos decks visto de trás, com a pista em volta",
+			"12": "DJ de fones nos decks, sob luz azul",
+			"13": "Set entre duas colunas de fumaça lilás, com a pista ao fundo",
+			"15": "DJ nos decks visto de baixo, com cabos em primeiro plano"
+		},
+		"view": "VER"
 	},
 	"shop": {
 		"title": "LOJA",
@@ -117,8 +134,9 @@
 		"buyMessage": "Olá! Quero comprar {type, select, quantity {{option} x {name} (R$ {price} cada)} other {{name}, {option} (R$ {price})}}. Como faço?"
 	},
 	"videos": {
-		"title": "VÍDEOS",
-		"watch": "Assistir {title}",
+		"title": "Sets em vídeo",
+		"channel": "Canal no YouTube",
+		"watch": "Assistir",
 		"close": "Fechar",
 		"previous": "Vídeo anterior",
 		"next": "Próximo vídeo"
@@ -267,5 +285,6 @@
 		},
 		"footer": "LFERREIRA. Santa Catarina, Brasil."
 	},
-	"privacy": "Usamos seus dados só para responder a este contato."
+	"privacy": "Usamos seus dados só para responder a este contato.",
+	"footer": "LFERREIRA. Santa Catarina, Brasil."
 }

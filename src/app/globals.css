@@ -46,12 +46,12 @@ select:-webkit-autofill {
 	transition: background-color 9999s ease-in-out 0s;
 }
 
-:where(main:not([data-home])) :is(h1, h2, h3, h4) {
+:where(main:not([data-home], [data-page])) :is(h1, h2, h3, h4) {
 	font-weight: 300;
 	letter-spacing: 0.02em;
 }
 
-:where(main:not([data-home])) p {
+:where(main:not([data-home], [data-page])) p {
 	font-size: 1rem;
 	line-height: 1.6;
 	opacity: 0.85;

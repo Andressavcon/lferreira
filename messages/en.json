@@ -20,22 +20,24 @@
 		"presskit": "Press Kit"
 	},
 	"music": {
-		"title": "MUSIC",
-		"viewMore": "LISTEN MORE",
+		"title": "Music",
+		"play": "Play {title}",
+		"pause": "Pause {title}",
+		"more": "Discography on Spotify",
 		"descriptions": {
-			"kiss": "LFERREIRA & Madcash join forces to deliver a fresh remix of 'Kiss of Life,' the iconic 1990s classic by Sade. The track is reimagined with rich melodic elements, a pulsing bassline, and a contemporary production approach, aligned with the sound currently resonating across the global electronic music scene. Within just a few days of its release, the remix has already amassed thousands of streams on Spotify, signaling strong initial engagement and an excellent reception from the audience.",
-			"coffee": "Officially released in the second half of 2025, this track marked a new chapter in LFERREIRA's career, showcasing a more musical soundscape with organic instrumentation and fewer synthetic elements. 'Coffee Date' was born from Lucas's original composition, embracing a romantic and timeless aesthetic.",
-			"voyage": "A rework of an 80s classic in collaboration with SEVEK and Lucas Belgrado. The track has amassed thousands of streams across digital platforms, becoming the artist's most requested song during his live performances.",
-			"quem": "An official remix produced for Seu Jorge, blending signature House and Tech House elements. The track stood out as one of the top productions of 2024 in the artist's career.",
-			"dimensions": "An original mix officially released by the North American label Exx Muzik. It reached #9 on the Beatport charts, ranking among the world's best-selling Deep House tracks and remaining the label's top-selling song for several months."
+			"voyage": "A new take on the 80s classic, featuring Lucas Belgrado. Released in 2021.",
+			"kiss": "A remix of the Sade song, with melody and a pulsing bassline.",
+			"quem": "Official remix for Seu Jorge, from 2024, with House and Tech House elements.",
+			"dimensions": "Original track released on Exx Muzik, from the United States. It reached the Beatport Deep House Top 09.",
+			"coffee": "Original track from 2025, with organic instruments and fewer synths."
 		},
 		"featured": "Featured",
 		"playing": "Playing",
-		"paused": "Paused"
+		"paused": "Paused",
+		"viewMore": "LISTEN MORE"
 	},
 	"gallery": {
-		"title": "GALLERY",
-		"view": "VIEW",
+		"title": "Photos",
 		"open": "Enlarge photo: {description}",
 		"close": "Close",
 		"previous": "Previous photo",
@@ -62,7 +64,22 @@
 			"18": "Lucas Ferreira and the crowd celebrating in lilac light",
 			"19": "LFERREIRA from behind at the decks, with pale smoke on both sides",
 			"20": "Green light beams and the LFERREIRA logo on screen"
-		}
+		},
+		"party": {
+			"2": "Crowd from behind, with the LFERREIRA logo in rings on screen",
+			"3": "Orange light beams from the stage over a dark dance floor",
+			"4": "Dance floor under red smoke, with LFERREIRA on stage in the distance",
+			"5": "Phones and raised arms under green beams and red smoke",
+			"6": "Booth from behind, with a packed floor in lilac light",
+			"7": "Packed dance floor under blue light and orange beams",
+			"8": "Raised phone on the dance floor, in red light",
+			"10": "Crossed red light beams above the dance floor",
+			"11": "DJ at the decks from behind, surrounded by the crowd",
+			"12": "DJ in headphones at the decks, in blue light",
+			"13": "Set between two columns of lilac smoke, with the crowd in the background",
+			"15": "DJ at the decks seen from below, with cables in the foreground"
+		},
+		"view": "VIEW"
 	},
 	"shop": {
 		"title": "SHOP",
@@ -117,8 +134,9 @@
 		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?"
 	},
 	"videos": {
-		"title": "VIDEOS",
-		"watch": "Watch {title}",
+		"title": "Video sets",
+		"channel": "YouTube channel",
+		"watch": "Watch",
 		"close": "Close",
 		"previous": "Previous video",
 		"next": "Next video"
@@ -267,5 +285,6 @@
 		},
 		"footer": "LFERREIRA. Santa Catarina, Brazil."
 	},
-	"privacy": "We only use your details to get back to you about this."
+	"privacy": "We only use your details to get back to you about this.",
+	"footer": "LFERREIRA. Santa Catarina, Brazil."
 }

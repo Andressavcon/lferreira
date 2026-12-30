@@ -8,8 +8,9 @@ const OUT = "public/media";
 const MANIFEST = "src/content/media.json";
 const PHOTO_MAX = 2560;
 const COVER_MAX = 1200;
-const STRIP_MAX = 1600;
 const FULLSCREEN_KB = 340;
+// A 9 fica de fora: é quase o mesmo clique de gallery/13.
+const PARTY = [2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15];
 const force = process.argv.includes("--force");
 
 const inFolder = async (folder, max) =>
@@ -34,10 +35,10 @@ const jobs = [
 	...(await inFolder("gallery", PHOTO_MAX)),
 	...(await inFolder("sets", PHOTO_MAX)),
 	...(await inFolder("music", COVER_MAX)),
-	...[4, 5, 7, 10].map((id) => ({
+	...PARTY.map((id) => ({
 		from: path.join(ORIGINALS, `lfereconvidados/${id}.jpg`),
 		to: `convidados/${id}.jpg`,
-		max: STRIP_MAX,
+		max: PHOTO_MAX,
 	})),
 	{ from: aboutSvg, to: "about.jpg", max: 1920 },
 	{ from: aboutSvg, to: "about-portrait.jpg", max: PHOTO_MAX, read: portraitFromSvg },

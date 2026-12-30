@@ -1,0 +1,161 @@
+.block {
+	display: grid;
+	gap: var(--gap);
+	--gap: clamp(8px, 1vw, 16px);
+}
+
+.block + .block {
+	margin-top: var(--gap);
+}
+
+.block button {
+	position: relative;
+	display: block;
+	overflow: clip;
+	cursor: zoom-in;
+}
+
+.block img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	background-size: 100% 100%;
+	transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+	.block button:hover img {
+		transform: scale(1.03);
+	}
+}
+
+.block button:focus-visible {
+	outline: 3px solid var(--paper);
+	outline-offset: 3px;
+}
+
+.left {
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.right {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.left > :first-child {
+	grid-row: span 2;
+}
+
+.right > :last-child {
+	grid-area: 1 / 2 / span 2;
+}
+
+.thirds {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.halves {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Uma foto em pé e uma deitada: 2/3 e 3/2 dão a mesma altura nesta proporção. */
+.tall {
+	grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+}
+
+@media (max-width: 700px) {
+	.left,
+	.right,
+	.thirds {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.left > :first-child,
+	.thirds > :first-child,
+	.right > :last-child {
+		grid-area: auto / 1 / auto / -1;
+	}
+
+	.halves {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.block img {
+		transition: none;
+	}
+}
+
+.dialog {
+	width: 100%;
+	max-width: none;
+	height: 100vh;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.dialog[open] {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.dialog::backdrop {
+	background: var(--ink);
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	min-height: var(--header);
+	padding: 6px var(--gutter);
+	font-size: 17px;
+}
+
+.bar button {
+	min-height: 48px;
+	padding: 0 20px;
+	background: var(--paper);
+	color: var(--ink);
+	font-weight: 600;
+}
+
+.arrows {
+	display: flex;
+	gap: 8px;
+}
+
+.arrows button {
+	min-width: 64px;
+	font-size: 22px;
+}
+
+.dialog button:focus-visible {
+	outline: 3px solid var(--paper);
+	outline-offset: 3px;
+}
+
+.stage {
+	position: relative;
+	display: grid;
+	place-items: center;
+	container-type: size;
+	touch-action: pan-y pinch-zoom;
+	user-select: none;
+}
+
+.stage img {
+	width: min(100cqw, 100cqh * var(--ratio));
+	height: auto;
+	background-position: center;
+	background-size: 100% 100%;
+}

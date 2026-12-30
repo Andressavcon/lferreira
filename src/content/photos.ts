@@ -1,61 +1,41 @@
 import media from "./media.json";
 
 export interface Photo {
-	id: number;
 	src: string;
 	width: number;
 	height: number;
 	blurDataURL: string;
-	span: string;
+	alt: `gallery.photos.${number}` | `gallery.party.${number}`;
 }
 
-const photo = (id: number, span = ""): Photo => {
+const stage = (id: number): Photo => {
 	const src = `/media/gallery/${id}.jpg` as keyof typeof media;
-	return { id, src, span, ...media[src] };
+	return { src, ...media[src], alt: `gallery.photos.${id}` };
 };
 
-const WIDE = "md:col-span-2";
-const TALL = "md:row-span-2";
-const BIG = `${WIDE} ${TALL}`;
+const party = (id: number): Photo => {
+	const src = `/media/convidados/${id}.jpg` as keyof typeof media;
+	return { src, ...media[src], alt: `gallery.party.${id}` };
+};
 
-export const photos: Photo[] = [
-	photo(1, BIG),
-	photo(2),
-	photo(3),
-	photo(4, TALL),
-	photo(5, TALL),
-	photo(6),
-	photo(7),
-	photo(8, WIDE),
-	photo(9),
-	photo(10),
-	photo(11, TALL),
-	photo(12),
-	photo(13, WIDE),
-	photo(14, WIDE),
-	photo(15),
-	photo(16),
-	photo(17),
-	photo(18, BIG),
-	photo(19),
-	photo(20),
+export type Layout = "left" | "right" | "thirds" | "halves" | "tall";
+
+export const gallery: { layout: Layout; photos: Photo[] }[] = [
+	{ layout: "left", photos: [stage(1), stage(18), stage(2)] },
+	{ layout: "thirds", photos: [stage(14), stage(19), stage(7)] },
+	{ layout: "right", photos: [stage(3), stage(5), stage(10)] },
+	{ layout: "halves", photos: [party(2), party(7)] },
+	{ layout: "tall", photos: [stage(4), party(11)] },
+	{ layout: "left", photos: [party(13), stage(9), stage(8)] },
+	{ layout: "right", photos: [stage(15), party(10), stage(11)] },
+	{ layout: "halves", photos: [party(12), stage(20)] },
+	{ layout: "thirds", photos: [stage(6), stage(17), party(3)] },
+	{ layout: "left", photos: [stage(16), party(8), party(15)] },
+	{ layout: "right", photos: [party(6), party(4), stage(13)] },
+	{ layout: "halves", photos: [party(5), stage(12)] },
 ];
 
-type StripPhoto = Omit<Photo, "id" | "span"> & {
-	alt: `gallery.photos.${number}` | `home.floor.photos.${number}`;
-};
-
-const fromGallery = (id: number): StripPhoto => {
-	const { src, width, height, blurDataURL } = photo(id);
-	return { src, width, height, blurDataURL, alt: `gallery.photos.${id}` };
-};
-
-const fromParty = (id: 4 | 5 | 7 | 10): StripPhoto => {
-	const src = `/media/convidados/${id}.jpg` as const;
-	return { src, ...media[src], alt: `home.floor.photos.${id}` };
-};
-
-export const stripPhotos: StripPhoto[][] = [
-	[fromGallery(2), fromGallery(4), fromGallery(14), fromParty(4), fromGallery(5), fromParty(7)],
-	[fromParty(5), fromGallery(9), fromGallery(3), fromGallery(20), fromGallery(18), fromParty(10)],
+export const stripPhotos: Photo[][] = [
+	[stage(2), stage(4), stage(14), party(4), stage(5), party(7)],
+	[party(5), stage(9), stage(3), stage(20), stage(18), party(10)],
 ];
