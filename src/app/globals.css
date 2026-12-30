@@ -141,3 +141,36 @@ html:has(dialog[open]) {
 	overflow: hidden;
 	scrollbar-gutter: stable;
 }
+
+/* A página nova sobe por cima da antiga; menu e disco ficam no lugar. */
+html[data-turning="view"]::view-transition-group(*) {
+	animation-duration: 0.16s;
+}
+
+html[data-turning="view"]::view-transition-old(root) {
+	animation: none;
+}
+
+html[data-turning="view"]::view-transition-new(root) {
+	animation: page-rise 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[data-turning="simple"] main {
+	animation: page-appear 0.16s;
+}
+
+html[data-turning="view"]::view-transition {
+	pointer-events: none;
+}
+
+@keyframes page-rise {
+	from {
+		clip-path: inset(100% 0 0);
+	}
+}
+
+@keyframes page-appear {
+	from {
+		opacity: 0;
+	}
+}

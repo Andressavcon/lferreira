@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { onScrollFrame } from "@/lib/motion";
-import { Link, usePathname } from "@/navigation";
+import Link from "@/components/ui/PageLink";
+import { usePathname } from "@/navigation";
 import styles from "./Header.module.css";
 
 const ITEMS = [

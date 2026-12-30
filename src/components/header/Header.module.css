@@ -160,3 +160,7 @@
 		transition: none;
 	}
 }
+
+:global(html[data-turning="view"]) .header {
+	view-transition-name: menu;
+}

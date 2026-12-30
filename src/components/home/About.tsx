@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { artist } from "@/content/artist";
 import media from "@/content/media.json";
-import { Link } from "@/navigation";
+import Link from "@/components/ui/PageLink";
 import ui from "@/components/ui/ui.module.css";
 import Stretch from "./Stretch";
 import styles from "./About.module.css";

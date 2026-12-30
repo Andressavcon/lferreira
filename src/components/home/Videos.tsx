@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { videoItem, videos } from "@/content/videos";
-import { Link } from "@/navigation";
+import Link from "@/components/ui/PageLink";
 import ui from "@/components/ui/ui.module.css";
 import VideoGrid from "./VideoGrid";
 import styles from "./Videos.module.css";

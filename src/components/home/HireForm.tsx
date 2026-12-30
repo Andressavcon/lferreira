@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import ui from "@/components/ui/ui.module.css";
 import { artist } from "@/content/artist";
 import { formatDay, whatsappUrl } from "@/lib/utils";
-import { Link } from "@/navigation";
+import Link from "@/components/ui/PageLink";
 import styles from "./Hire.module.css";
 
 const TYPES = ["club", "festival", "private", "brand"] as const;

@@ -327,3 +327,7 @@
 		animation: none;
 	}
 }
+
+:global(html[data-turning="view"]) .player {
+	view-transition-name: player;
+}

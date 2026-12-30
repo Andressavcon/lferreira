@@ -7,7 +7,7 @@ import ProductMedia from "@/components/Shop/ProductMedia";
 import ui from "@/components/ui/ui.module.css";
 import type { Product } from "@/content/products";
 import { smooth, useReducedMotion, useScene } from "@/lib/motion";
-import { Link } from "@/navigation";
+import Link from "@/components/ui/PageLink";
 import styles from "./Shop.module.css";
 
 const ProductDialog = dynamic(() => import("@/components/Shop/ProductDialog"), {

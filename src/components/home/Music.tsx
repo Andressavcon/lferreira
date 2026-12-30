@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/navigation";
+import Link from "@/components/ui/PageLink";
 import ui from "@/components/ui/ui.module.css";
 import Tracks from "./Tracks";
 import styles from "./Music.module.css";
