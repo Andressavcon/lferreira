@@ -4,7 +4,6 @@ import About from "@/components/home/About";
 import Bars from "@/components/home/Bars";
 import Dive from "@/components/home/Dive";
 import FirstPaint from "@/components/home/FirstPaint";
-import Footer from "@/components/home/Footer";
 import Hire from "@/components/home/Hire";
 import Marquee from "@/components/home/Marquee";
 import Music from "@/components/home/Music";
@@ -48,7 +47,6 @@ export default async function Home({ params }: PageProps) {
 			<Dive />
 			<About />
 			<Hire />
-			<Footer />
 		</main>
 	);
 }

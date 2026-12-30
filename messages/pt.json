@@ -33,8 +33,7 @@
 		},
 		"featured": "Em destaque",
 		"playing": "Tocando",
-		"paused": "Pausada",
-		"viewMore": "OUVIR MAIS"
+		"paused": "Pausada"
 	},
 	"gallery": {
 		"title": "Fotos",
@@ -78,8 +77,7 @@
 			"12": "DJ de fones nos decks, sob luz azul",
 			"13": "Set entre duas colunas de fumaça lilás, com a pista ao fundo",
 			"15": "DJ nos decks visto de baixo, com cabos em primeiro plano"
-		},
-		"view": "VER"
+		}
 	},
 	"shop": {
 		"title": "LOJA",
@@ -137,9 +135,7 @@
 		"title": "Sets em vídeo",
 		"channel": "Canal no YouTube",
 		"watch": "Assistir",
-		"close": "Fechar",
-		"previous": "Vídeo anterior",
-		"next": "Próximo vídeo"
+		"close": "Fechar"
 	},
 	"contact": {
 		"title": "CONTATO",
@@ -221,19 +217,11 @@
 		},
 		"floor": {
 			"title": "Na pista",
-			"all": "Ver todas as fotos",
-			"photos": {
-				"4": "Pista sob fumaça vermelha, com LFERREIRA no palco ao fundo",
-				"5": "Celulares e braços erguidos sob feixes verdes e fumaça vermelha",
-				"7": "Pista cheia sob luz azul e feixes laranja",
-				"10": "Feixes de luz vermelha cruzados sobre a pista"
-			}
+			"all": "Ver todas as fotos"
 		},
 		"videos": {
 			"title": "Sets em vídeo",
-			"all": "Ver todos os vídeos",
-			"watch": "Assistir",
-			"close": "Fechar"
+			"all": "Ver todos os vídeos"
 		},
 		"shop": {
 			"title": "Loja"
@@ -282,8 +270,7 @@
 			"message": "Olá! Quero levar o LFERREIRA para {city}{hasDate, select, yes { em {date}} other {}}. O evento é {type, select, festival {um festival} private {uma festa privada} brand {um evento de marca} other {um club}}. Pode me passar disponibilidade e proposta?",
 			"send": "Consultar disponibilidade",
 			"other": "Prefere e-mail? Escreva para <mail></mail> ou <form>use o formulário</form>."
-		},
-		"footer": "LFERREIRA. Santa Catarina, Brasil."
+		}
 	},
 	"privacy": "Usamos seus dados só para responder a este contato.",
 	"footer": "LFERREIRA. Santa Catarina, Brasil."

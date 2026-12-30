@@ -11,7 +11,7 @@ const NETWORKS = [
 ] as const;
 
 export default function Footer() {
-	const t = useTranslations("home");
+	const t = useTranslations();
 
 	return (
 		<footer data-tone="light" className={styles.footer}>

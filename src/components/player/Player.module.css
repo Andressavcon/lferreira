@@ -21,14 +21,6 @@
 	fill: currentColor;
 }
 
-.room {
-	height: calc(132px + 2 * clamp(12px, 2.4vw, 32px));
-}
-
-:global(body:has([data-home])) .room {
-	display: none;
-}
-
 .player[data-tucked="true"] {
 	transform: translateX(calc(var(--disc) + var(--edge) - var(--peek)));
 }
@@ -254,10 +246,6 @@
 	.player {
 		--disc: 84px;
 		--edge: 12px;
-	}
-
-	.room {
-		height: 108px;
 	}
 
 	.icon {

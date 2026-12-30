@@ -102,7 +102,6 @@ export default function PlayerDisc() {
 
 	return (
 		<>
-			<div aria-hidden="true" className={styles.room} />
 			<div
 				ref={player}
 				role="region"

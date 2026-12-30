@@ -33,8 +33,7 @@
 		},
 		"featured": "Featured",
 		"playing": "Playing",
-		"paused": "Paused",
-		"viewMore": "LISTEN MORE"
+		"paused": "Paused"
 	},
 	"gallery": {
 		"title": "Photos",
@@ -78,8 +77,7 @@
 			"12": "DJ in headphones at the decks, in blue light",
 			"13": "Set between two columns of lilac smoke, with the crowd in the background",
 			"15": "DJ at the decks seen from below, with cables in the foreground"
-		},
-		"view": "VIEW"
+		}
 	},
 	"shop": {
 		"title": "SHOP",
@@ -137,9 +135,7 @@
 		"title": "Video sets",
 		"channel": "YouTube channel",
 		"watch": "Watch",
-		"close": "Close",
-		"previous": "Previous video",
-		"next": "Next video"
+		"close": "Close"
 	},
 	"contact": {
 		"title": "CONTACT",
@@ -221,19 +217,11 @@
 		},
 		"floor": {
 			"title": "On the floor",
-			"all": "See all photos",
-			"photos": {
-				"4": "Dance floor under red smoke, with LFERREIRA on stage in the distance",
-				"5": "Phones and raised arms under green beams and red smoke",
-				"7": "Packed dance floor under blue light and orange beams",
-				"10": "Crossed red light beams above the dance floor"
-			}
+			"all": "See all photos"
 		},
 		"videos": {
 			"title": "Video sets",
-			"all": "See all videos",
-			"watch": "Watch",
-			"close": "Close"
+			"all": "See all videos"
 		},
 		"shop": {
 			"title": "Shop"
@@ -282,8 +270,7 @@
 			"message": "Hi! I'd like to book LFERREIRA in {city}{hasDate, select, yes { on {date}} other {}}. It's {type, select, festival {a festival} private {a private party} brand {a brand event} other {a club night}}. Could you send me availability and a quote?",
 			"send": "Check availability",
 			"other": "Prefer email? Write to <mail></mail> or <form>use the form</form>."
-		},
-		"footer": "LFERREIRA. Santa Catarina, Brazil."
+		}
 	},
 	"privacy": "We only use your details to get back to you about this.",
 	"footer": "LFERREIRA. Santa Catarina, Brazil."
