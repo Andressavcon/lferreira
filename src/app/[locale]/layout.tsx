@@ -8,7 +8,6 @@ import { routing } from "@/navigation";
 import ClientLayout from "./ClientLayout";
 import "../globals.css";
 
-// Variável nos eixos de peso e largura; o Next baixa e serve do próprio site.
 const archivo = Archivo({
 	subsets: ["latin"],
 	axes: ["wdth"],
@@ -40,7 +39,10 @@ export default async function LocaleLayout({
 
 	return (
 		<html lang={locale === "pt" ? "pt-BR" : locale} suppressHydrationWarning>
-			<body className={`${archivo.variable} font-sans`}>
+			<body
+				suppressHydrationWarning
+				className={`${archivo.variable} font-sans`}
+			>
 				<NextIntlClientProvider>
 					<ClientLayout>{children}</ClientLayout>
 				</NextIntlClientProvider>
