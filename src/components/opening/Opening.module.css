@@ -1,0 +1,145 @@
+.stage {
+	position: relative;
+	height: 620vh;
+	background: var(--ink);
+}
+
+.pin {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	overflow: hidden;
+	background: var(--ink);
+}
+
+.crowd {
+	position: absolute;
+	inset: 0;
+	visibility: hidden;
+}
+
+/* Mesmo tamanho e lugar da fileira central do shader em repouso. */
+.logo {
+	position: absolute;
+	/* No celular ele é mais largo que a tela e precisa sobrar dos dois lados. */
+	inset: 0 -100%;
+	margin: auto;
+	width: max(86vw, 50vh);
+	width: max(86vw, 50svh);
+	max-width: none;
+	object-fit: contain;
+	height: auto;
+}
+
+.canvas {
+	position: absolute;
+	inset: 0;
+}
+
+.canvas canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	animation: enter 0.8s ease-out;
+}
+
+@keyframes enter {
+	from {
+		opacity: 0;
+	}
+}
+
+/* Sem WebGL: logo sobre fundo claro, depois a foto. */
+.stage[data-mode="fallback"],
+.stage[data-mode="still"] {
+	height: auto;
+}
+
+.stage[data-mode="fallback"] .pin,
+.stage[data-mode="still"] .pin {
+	position: relative;
+	height: auto;
+	padding-top: 100vh;
+	padding-top: 100svh;
+}
+
+.stage[data-mode="fallback"] .pin {
+	background: var(--paper);
+}
+
+.stage[data-mode="fallback"] .logo {
+	width: 86%;
+	filter: brightness(0);
+}
+
+.stage[data-mode="fallback"] .logo,
+.stage[data-mode="still"] .logo {
+	inset: 0 -100% auto;
+	height: 100vh;
+	height: 100svh;
+}
+
+.stage[data-mode="still"] .canvas {
+	inset: 0 0 auto;
+	height: 100vh;
+	height: 100svh;
+}
+
+.stage[data-mode="fallback"] .crowd,
+.stage[data-mode="still"] .crowd {
+	position: relative;
+	inset: auto;
+	height: 100vh;
+	height: 100svh;
+	visibility: visible;
+}
+
+/* Vale já no primeiro paint, antes do JavaScript. */
+@media (prefers-reduced-motion: reduce) {
+	.stage {
+		height: auto;
+	}
+
+	.pin {
+		position: relative;
+		height: auto;
+		padding-top: 100vh;
+		padding-top: 100svh;
+	}
+
+	.logo {
+		inset: 0 -100% auto;
+		height: 100vh;
+		height: 100svh;
+	}
+
+	.canvas {
+		inset: 0 0 auto;
+		height: 100vh;
+		height: 100svh;
+	}
+
+	.crowd {
+		position: relative;
+		inset: auto;
+		height: 100vh;
+		height: 100svh;
+		visibility: visible;
+	}
+
+	.canvas canvas {
+		animation: none;
+	}
+}
+
+.stats {
+	position: fixed;
+	top: 80px;
+	left: 16px;
+	z-index: 30;
+	padding: 4px 8px;
+	background: var(--paper);
+	color: var(--ink);
+}

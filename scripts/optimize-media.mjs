@@ -36,6 +36,11 @@ const jobs = [
 	...(await inFolder("gallery", PHOTO_MAX)),
 	...(await inFolder("sets", PHOTO_MAX)),
 	...(await inFolder("music", COVER_MAX)),
+	{
+		from: path.join(ORIGINALS, "lfereconvidados/4.jpg"),
+		to: "travessia.jpg",
+		max: PHOTO_MAX,
+	},
 	{ from: aboutSvg, to: "about.jpg", max: 1920 },
 	{ from: aboutSvg, to: "about-portrait.jpg", max: PHOTO_MAX, read: portraitFromSvg },
 ];

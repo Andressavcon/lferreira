@@ -25,6 +25,12 @@
 	gap: 1.5rem;
 }
 
+/* Sobre a abertura, o menu é sólido: desfocar um canvas animado pesa no celular. */
+:global(body:has([data-opening])) .header {
+	background: var(--ink);
+	backdrop-filter: none;
+}
+
 @media (max-width: 1023px) {
 	.nav {
 		display: none; 
