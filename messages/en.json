@@ -9,10 +9,7 @@
 		"homeLink": "LFERREIRA, home",
 		"switchLanguage": "Switch to Portuguese (PT)",
 		"hire": "Book",
-		"close": "Close",
-		"home": "Home",
-		"contact": "Contact",
-		"backToTop": "Back to top"
+		"close": "Close"
 	},
 	"about": {
 		"title": "BIOGRAPHY",
@@ -96,9 +93,7 @@
 			"submitting": "Sending",
 			"successTitle": "All set.",
 			"successDescription": "Your contact has been saved. We'll let you know at launch.",
-			"errorMessage": "It couldn't be sent. Please try again.",
-			"title": "NOTIFY ME",
-			"namePlaceholder": "Your Name"
+			"errorMessage": "It couldn't be sent. Please try again."
 		},
 		"previous": "Previous products",
 		"next": "Next products",
@@ -119,8 +114,7 @@
 			"available": "I want to buy",
 			"soldOut": "Sold out"
 		},
-		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?",
-		"description": "Coming soon, items in the shop!"
+		"buyMessage": "Hi! I'd like to buy {type, select, quantity {{option} x {name} (R$ {price} each)} other {{name}, {option} (R$ {price})}}. How do I order?"
 	},
 	"videos": {
 		"title": "VIDEOS",
@@ -184,8 +178,7 @@
 		}
 	},
 	"opening": {
-		"crowd": "LFERREIRA on stage, with a packed dance floor",
-		"tracks": "Music"
+		"crowd": "LFERREIRA on stage, with a packed dance floor"
 	},
 	"player": {
 		"region": "Music player",
@@ -272,8 +265,6 @@
 			"send": "Check availability",
 			"other": "Prefer email? Write to <mail></mail> or <form>use the form</form>."
 		},
-		"footer": "LFERREIRA. Santa Catarina, Brazil.",
-		"subtitle": "DJ • Music Producer",
-		"contact": "GET IN TOUCH"
+		"footer": "LFERREIRA. Santa Catarina, Brazil."
 	}
 }

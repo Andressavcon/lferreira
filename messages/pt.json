@@ -9,10 +9,7 @@
 		"homeLink": "LFERREIRA, início",
 		"switchLanguage": "Mudar para inglês (EN)",
 		"hire": "Contratar",
-		"close": "Fechar",
-		"home": "Início",
-		"contact": "Contato",
-		"backToTop": "Voltar ao topo"
+		"close": "Fechar"
 	},
 	"about": {
 		"title": "BIOGRAFIA",
@@ -96,9 +93,7 @@
 			"submitting": "Enviando",
 			"successTitle": "Tudo certo.",
 			"successDescription": "Seu contato foi salvo. Avisamos você no lançamento.",
-			"errorMessage": "Não deu para enviar. Tente de novo.",
-			"title": "QUERO SER AVISADO",
-			"namePlaceholder": "Seu Nome"
+			"errorMessage": "Não deu para enviar. Tente de novo."
 		},
 		"previous": "Produtos anteriores",
 		"next": "Próximos produtos",
@@ -119,8 +114,7 @@
 			"available": "Quero comprar",
 			"soldOut": "Esgotado"
 		},
-		"buyMessage": "Olá! Quero comprar {type, select, quantity {{option} x {name} (R$ {price} cada)} other {{name}, {option} (R$ {price})}}. Como faço?",
-		"description": "Em breve, itens na loja!"
+		"buyMessage": "Olá! Quero comprar {type, select, quantity {{option} x {name} (R$ {price} cada)} other {{name}, {option} (R$ {price})}}. Como faço?"
 	},
 	"videos": {
 		"title": "VÍDEOS",
@@ -184,8 +178,7 @@
 		}
 	},
 	"opening": {
-		"crowd": "LFERREIRA no palco, com a pista cheia",
-		"tracks": "Músicas"
+		"crowd": "LFERREIRA no palco, com a pista cheia"
 	},
 	"player": {
 		"region": "Player de música",
@@ -272,8 +265,6 @@
 			"send": "Consultar disponibilidade",
 			"other": "Prefere e-mail? Escreva para <mail></mail> ou <form>use o formulário</form>."
 		},
-		"footer": "LFERREIRA. Santa Catarina, Brasil.",
-		"subtitle": "DJ • Produtor Musical",
-		"contact": "ENTRE EM CONTATO"
+		"footer": "LFERREIRA. Santa Catarina, Brasil."
 	}
 }
