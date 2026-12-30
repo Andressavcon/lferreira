@@ -8,7 +8,7 @@ import Link from "@/components/ui/PageLink";
 import styles from "./About.module.css";
 
 const PORTRAIT = "/media/about-portrait.jpg";
-const YEARS = ["2016", "2018", "2019", "2022", "2024"] as const;
+const YEARS = ["2016", "2018", "2019", "2021", "2022", "2024", "2025", "2026"] as const;
 const CHARTS = ["dimensions", "backing"] as const;
 
 export default function About() {

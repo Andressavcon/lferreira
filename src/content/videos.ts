@@ -68,7 +68,8 @@ export const videoItem = (video: Video, locale: string, fullDate = false) => ({
 		formatVideoDate(video.date, locale, fullDate),
 	]
 		.filter(Boolean)
-		.join(", "),
+		.join(", ")
+		.replace(/^./, (first) => first.toUpperCase()),
 });
 
 export type VideoItem = ReturnType<typeof videoItem>;
