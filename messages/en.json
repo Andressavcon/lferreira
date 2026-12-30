@@ -27,12 +27,14 @@
 	"music": {
 		"title": "MUSIC",
 		"viewMore": "LISTEN MORE",
-		"newRelease": "New Release",
-		"descriptionNew": "LFERREIRA & Madcash join forces to deliver a fresh remix of 'Kiss of Life,' the iconic 1990s classic by Sade. The track is reimagined with rich melodic elements, a pulsing bassline, and a contemporary production approach, aligned with the sound currently resonating across the global electronic music scene. Within just a few days of its release, the remix has already amassed thousands of streams on Spotify, signaling strong initial engagement and an excellent reception from the audience.",
-		"description1": "Officially released in the second half of 2025, this track marked a new chapter in LFERREIRA's career, showcasing a more musical soundscape with organic instrumentation and fewer synthetic elements. 'Coffee Date' was born from Lucas's original composition, embracing a romantic and timeless aesthetic.",
-		"description2": "A rework of an 80s classic in collaboration with SEVEK and Lucas Belgrado. The track has amassed thousands of streams across digital platforms, becoming the artist's most requested song during his live performances.",
-		"description3": "An official remix produced for Seu Jorge, blending signature House and Tech House elements. The track stood out as one of the top productions of 2024 in the artist's career.",
-		"description4": "An original mix officially released by the North American label Exx Musik. It reached #9 on the Beatport charts, ranking among the world's best-selling Deep House tracks and remaining the label's top-selling song for several months."
+		"descriptions": {
+			"kiss": "LFERREIRA & Madcash join forces to deliver a fresh remix of 'Kiss of Life,' the iconic 1990s classic by Sade. The track is reimagined with rich melodic elements, a pulsing bassline, and a contemporary production approach, aligned with the sound currently resonating across the global electronic music scene. Within just a few days of its release, the remix has already amassed thousands of streams on Spotify, signaling strong initial engagement and an excellent reception from the audience.",
+			"coffee": "Officially released in the second half of 2025, this track marked a new chapter in LFERREIRA's career, showcasing a more musical soundscape with organic instrumentation and fewer synthetic elements. 'Coffee Date' was born from Lucas's original composition, embracing a romantic and timeless aesthetic.",
+			"voyage": "A rework of an 80s classic in collaboration with SEVEK and Lucas Belgrado. The track has amassed thousands of streams across digital platforms, becoming the artist's most requested song during his live performances.",
+			"quem": "An official remix produced for Seu Jorge, blending signature House and Tech House elements. The track stood out as one of the top productions of 2024 in the artist's career.",
+			"dimensions": "An original mix officially released by the North American label Exx Muzik. It reached #9 on the Beatport charts, ranking among the world's best-selling Deep House tracks and remaining the label's top-selling song for several months."
+		},
+		"featured": "Featured"
 	},
 	"gallery": {
 		"title": "GALLERY",
@@ -69,7 +71,6 @@
 		"title": "SHOP",
 		"description": "Coming soon, items in the shop!",
 		"badge": "COMING SOON",
-		"productName": "LFERREIRA HOODIE",
 		"productDescription": "Limited edition. Sign up to be notified at launch.",
 		"ctaButton": "I'M INTERESTED",
 		"modal": {
@@ -91,20 +92,6 @@
 	},
 	"videos": {
 		"title": "VIDEOS",
-		"month": {
-			"january": "January",
-			"february": "February",
-			"march": "March",
-			"april": "April",
-			"may": "May",
-			"june": "June",
-			"july": "July",
-			"august": "August",
-			"september": "September",
-			"october": "October",
-			"november": "November",
-			"december": "December"
-		},
 		"watch": "Watch {title}",
 		"close": "Close",
 		"previous": "Previous video",
@@ -133,5 +120,35 @@
 		"message1": "This page doesn't exist.",
 		"message2": "Or maybe it never did.",
 		"message3": "Back to home"
+	},
+	"seo": {
+		"home": {
+			"title": "LFERREIRA | DJ and music producer",
+			"description": "Official website of LFERREIRA, the project of DJ and producer Lucas Ferreira. Listen to the music, see photos and sets, and get in touch for bookings."
+		},
+		"about": {
+			"title": "About | LFERREIRA",
+			"description": "Meet LFERREIRA: a project started in 2016 in southern Brazil by DJ and producer Lucas Ferreira, with over 1 million streams."
+		},
+		"music": {
+			"title": "Music | LFERREIRA",
+			"description": "Listen to Voyage, Voyage, Kiss of Life, Dimensions and more LFERREIRA tracks on Spotify and other platforms."
+		},
+		"gallery": {
+			"title": "Photos | LFERREIRA",
+			"description": "Photos of LFERREIRA live: on stage and on the dance floor."
+		},
+		"videos": {
+			"title": "Video sets | LFERREIRA",
+			"description": "Watch LFERREIRA sets: Closing Summer 2026, LFERREIRA & Convidados, Sixx House and ATL DJ Weekend."
+		},
+		"shop": {
+			"title": "Shop | LFERREIRA",
+			"description": "Official LFERREIRA shop. Sign up to know when the hoodie is available."
+		},
+		"contact": {
+			"title": "Contact and bookings | LFERREIRA",
+			"description": "Book LFERREIRA for clubs, festivals and events. Send a message with the city, date and type of event."
+		}
 	}
 }

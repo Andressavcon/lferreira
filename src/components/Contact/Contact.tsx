@@ -8,6 +8,7 @@ import { IoMail } from "react-icons/io5";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
+import { artist } from "@/content/artist";
 import Container from "../layout/Container";
 import BackgroundImage from "../layout/BackgroundImage";
 import { Button } from "../ui";
@@ -80,14 +81,14 @@ export default function Contact() {
 					>
 						<div className="space-y-6 text-base lg:text-lg text-zinc-400 font-light">
 							<a
-								href="mailto:contatolferreiralive@gmail.com"
+								href={`mailto:${artist.email}`}
 								className="flex items-center gap-4 hover:text-white transition-colors group"
 							>
 								<div className="w-10 h-10 shrink-0 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-all">
 									<IoMail size={18} />
 								</div>
 								<span className="break-all lg:break-normal">
-									contatolferreiralive@gmail.com
+									{artist.email}
 								</span>
 							</a>
 
@@ -95,7 +96,7 @@ export default function Contact() {
 								<div className="w-10 h-10 shrink-0 rounded-full bg-white/5 flex items-center justify-center">
 									<PiMapPinFill size={18} />
 								</div>
-								Santa Catarina, BR
+								{artist.base}
 							</div>
 						</div>
 
@@ -104,27 +105,27 @@ export default function Contact() {
 								{
 									name: "Instagram",
 									icon: <FaInstagram />,
-									href: "https://www.instagram.com/lferreiralive/",
+									href: artist.links.instagram,
 								},
 								{
 									name: "YouTube",
 									icon: <FaYoutube />,
-									href: "https://www.youtube.com/@lferreiralive",
+									href: artist.links.youtube,
 								},
 								{
 									name: "Spotify",
 									icon: <FaSpotify />,
-									href: "https://open.spotify.com/artist/6fRJBaRKnWBjZaDulWEvAZ",
+									href: artist.links.spotify,
 								},
 								{
 									name: "Deezer",
 									icon: <FaDeezer />,
-									href: "https://link.deezer.com/s/321cRYUuFpoVvNH2w8IqC",
+									href: artist.links.deezer,
 								},
 								{
 									name: "Apple Music",
 									icon: <SiApplemusic />,
-									href: "https://music.apple.com/us/artist/lferreira/1255992554",
+									href: artist.links.apple,
 								},
 							].map((social) => (
 								<a

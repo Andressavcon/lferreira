@@ -3,20 +3,10 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { trackUrl, type Release } from "@/content/releases";
 
 interface MusicItemProps {
-	item: {
-		id: number;
-		title: string;
-		description: string;
-		image: string;
-		links: {
-			spotify?: string;
-			youtube?: string;
-			deezer?: string;
-			apple?: string;
-		};
-	};
+	item: Release;
 	index: number;
 }
 
@@ -43,7 +33,7 @@ export function MusicTimelineItem({ item, index }: MusicItemProps) {
 				>
 					<div className="relative aspect-square w-full max-w-[280px] md:max-w-[300px] shadow-2xl">
 						<Image
-							src={item.image}
+							src={item.cover ?? "/img/logo/lferreira-a.svg"}
 							alt={item.title}
 							fill
 							className="object-cover"
@@ -75,7 +65,7 @@ export function MusicTimelineItem({ item, index }: MusicItemProps) {
 							isEven ? "lg:ml-0" : "lg:mr-0"
 						}`}
 					>
-						{t(`description${item.id}`)}
+						{item.description && t(`descriptions.${item.description}`)}
 					</p>
 
 					<div
@@ -83,33 +73,31 @@ export function MusicTimelineItem({ item, index }: MusicItemProps) {
 							isEven ? "lg:justify-start" : "lg:justify-end"
 						}`}
 					>
-						{item.links.spotify && (
+						<a
+							href={trackUrl(item)}
+							className="hover:text-cyan-400 transition-colors"
+						>
+							Spotify
+						</a>
+						{item.links?.youtube && (
 							<a
-								href={item.links.spotify}
-								className="hover:text-cyan-400 transition-colors"
-							>
-								Spotify
-							</a>
-						)}
-						{item.links.youtube && (
-							<a
-								href={item.links.youtube}
+								href={item.links?.youtube}
 								className="hover:text-cyan-400 transition-colors"
 							>
 								YouTube
 							</a>
 						)}
-						{item.links.deezer && (
+						{item.links?.deezer && (
 							<a
-								href={item.links.deezer}
+								href={item.links?.deezer}
 								className="hover:text-cyan-400 transition-colors"
 							>
 								Deezer
 							</a>
 						)}
-						{item.links.apple && (
+						{item.links?.apple && (
 							<a
-								href={item.links.apple}
+								href={item.links?.apple}
 								className="hover:text-cyan-400 transition-colors"
 							>
 								Apple

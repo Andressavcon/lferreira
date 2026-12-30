@@ -27,12 +27,14 @@
 	"music": {
 		"title": "MÚSICA",
 		"viewMore": "OUVIR MAIS",
-		"newRelease": "Último Lançamento",
-		"descriptionNew": "LFERREIRA & Madcash unem forças para entregar um remix renovado de “Kiss of Life”, o clássico icônico dos anos 1990 de Sade. A faixa é reimaginada com elementos melódicos ricos, uma linha de baixo pulsante e uma abordagem de produção contemporânea, alinhada ao som que vem repercutindo no cenário global da música eletrônica. Em apenas alguns dias após o lançamento, o remix já acumulou milhares de streams no Spotify, sinalizando forte engajamento inicial e excelente recepção do público.",
-		"description1": "Lançada oficialmente no segundo semestre de 2025, a faixa marcou uma nova fase na carreira de LFERREIRA, apresentando uma sonoridade mais musical, com maior presença de instrumentos orgânicos e menos elementos excessivamente sintetizados. Coffee Date nasceu a partir de uma composição de Lucas, com uma proposta mais romântica e atemporal.",
-		"description2": "Releitura de um clássico dos anos 80, em colaboração com SEVEK e Lucas Belgrado. A música conquistou milhares de plays nas plataformas digitais, tornando-se a faixa mais pedida do artista em suas apresentações ao vivo.",
-		"description3": "Remix oficial produzido para Seu Jorge, incorporando elementos marcantes de House e Tech House. A faixa se destacou como uma das melhores produções de 2024 na carreira do artista.",
-		"description4": "Faixa autoral (Original Mix), lançada oficialmente pela gravadora norte-americana Exx Musik. Alcançou o Top 09 do Beatport, figurando entre os Deep House mais vendidos do mundo, além de permanecer por meses como a música mais vendida da gravadora."
+		"descriptions": {
+			"kiss": "LFERREIRA & Madcash unem forças para entregar um remix renovado de “Kiss of Life”, o clássico icônico dos anos 1990 de Sade. A faixa é reimaginada com elementos melódicos ricos, uma linha de baixo pulsante e uma abordagem de produção contemporânea, alinhada ao som que vem repercutindo no cenário global da música eletrônica. Em apenas alguns dias após o lançamento, o remix já acumulou milhares de streams no Spotify, sinalizando forte engajamento inicial e excelente recepção do público.",
+			"coffee": "Lançada oficialmente no segundo semestre de 2025, a faixa marcou uma nova fase na carreira de LFERREIRA, apresentando uma sonoridade mais musical, com maior presença de instrumentos orgânicos e menos elementos excessivamente sintetizados. Coffee Date nasceu a partir de uma composição de Lucas, com uma proposta mais romântica e atemporal.",
+			"voyage": "Releitura de um clássico dos anos 80, em colaboração com SEVEK e Lucas Belgrado. A música conquistou milhares de plays nas plataformas digitais, tornando-se a faixa mais pedida do artista em suas apresentações ao vivo.",
+			"quem": "Remix oficial produzido para Seu Jorge, incorporando elementos marcantes de House e Tech House. A faixa se destacou como uma das melhores produções de 2024 na carreira do artista.",
+			"dimensions": "Faixa autoral (Original Mix), lançada oficialmente pela gravadora norte-americana Exx Muzik. Alcançou o Top 09 do Beatport, figurando entre os Deep House mais vendidos do mundo, além de permanecer por meses como a música mais vendida da gravadora."
+		},
+		"featured": "Em destaque"
 	},
 	"gallery": {
 		"title": "GALERIA",
@@ -69,7 +71,6 @@
 		"title": "LOJA",
 		"description": "Em breve, itens na loja!",
 		"badge": "EM BREVE",
-		"productName": "MOLETOM LFERREIRA",
 		"productDescription": "Edição limitada. Cadastre-se para ser avisado no lançamento.",
 		"ctaButton": "TENHO INTERESSE",
 		"modal": {
@@ -91,20 +92,6 @@
 	},
 	"videos": {
 		"title": "VÍDEOS",
-		"month": {
-			"january": "Janeiro",
-			"february": "Fevereiro",
-			"march": "Março",
-			"april": "Abril",
-			"may": "Maio",
-			"june": "Junho",
-			"july": "Julho",
-			"august": "Agosto",
-			"september": "Setembro",
-			"october": "Outubro",
-			"november": "Novembro",
-			"december": "Dezembro"
-		},
 		"watch": "Assistir {title}",
 		"close": "Fechar",
 		"previous": "Vídeo anterior",
@@ -133,5 +120,35 @@
 		"message1": "Essa página não existe.",
 		"message2": "Ou talvez nunca tenha existido.",
 		"message3": "Voltar para o início"
+	},
+	"seo": {
+		"home": {
+			"title": "LFERREIRA | DJ e produtor musical",
+			"description": "Site oficial do LFERREIRA, projeto do DJ e produtor Lucas Ferreira. Ouça as músicas, veja fotos e sets e fale para contratar."
+		},
+		"about": {
+			"title": "Sobre | LFERREIRA",
+			"description": "Quem é LFERREIRA: projeto criado em 2016 no Rio Grande do Sul pelo DJ e produtor Lucas Ferreira, com mais de 1 milhão de streams."
+		},
+		"music": {
+			"title": "Músicas | LFERREIRA",
+			"description": "Ouça Voyage, Voyage, Kiss of Life, Dimensions e outras faixas de LFERREIRA no Spotify e nas principais plataformas."
+		},
+		"gallery": {
+			"title": "Fotos | LFERREIRA",
+			"description": "Fotos de LFERREIRA ao vivo, no palco e na pista."
+		},
+		"videos": {
+			"title": "Sets em vídeo | LFERREIRA",
+			"description": "Assista aos sets de LFERREIRA: Closing Summer 2026, LFERREIRA & Convidados, Sixx House e ATL DJ Weekend."
+		},
+		"shop": {
+			"title": "Loja | LFERREIRA",
+			"description": "Loja oficial do LFERREIRA. Cadastre-se para saber quando o moletom estiver disponível."
+		},
+		"contact": {
+			"title": "Contato e contratação | LFERREIRA",
+			"description": "Contrate o LFERREIRA para clubs, festivais e eventos. Envie uma mensagem com cidade, data e tipo de evento."
+		}
 	}
 }

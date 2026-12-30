@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
+import type { Product } from "@/content/products";
 import InterestModal from "./InterestModal";
 
-export default function ProductCard() {
+export default function ProductCard({ product }: { product: Product }) {
 	const t = useTranslations("shop");
+	const locale = useLocale() as keyof Product["name"];
+	const name = product.name[locale];
 	const [modalOpen, setModalOpen] = useState(false);
-
-	const videoSrc = "/media/moletom.mp4";
 
 	return (
 		<>
@@ -22,8 +23,8 @@ export default function ProductCard() {
 			>
 				<div className="relative w-full md:w-44 aspect-[4/5] rounded-xl overflow-hidden shrink-0">
 					<video
-						src={videoSrc}
-						poster="/media/moletom-poster.jpg"
+						src={product.media?.video}
+						poster={product.media?.image}
 						autoPlay
 						muted
 						loop
@@ -38,7 +39,7 @@ export default function ProductCard() {
 				<div className="flex flex-col justify-between items-start w-full py-1">
 					<div>
 						<h2 className="text-lg font-light tracking-[0.15em] text-white uppercase">
-							{t("productName")}
+							{name}
 						</h2>
 
 						<p className="mt-2 text-xs text-neutral-400 tracking-wide leading-relaxed">
@@ -60,8 +61,9 @@ export default function ProductCard() {
 			<InterestModal
 				open={modalOpen}
 				onOpenChange={setModalOpen}
-				product={t("productName")}
-				videoUrl={videoSrc}
+				product={name.toUpperCase()}
+				sizes={product.options.values}
+				media={product.media}
 			/>
 		</>
 	);

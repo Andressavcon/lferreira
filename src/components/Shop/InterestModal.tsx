@@ -7,6 +7,7 @@ import { X, Check } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
 import { useTranslations } from "next-intl";
+import type { Product } from "@/content/products";
 import { formatInstagram, formatPhone } from "@/lib/utils";
 
 type ContactType = "email" | "whatsapp" | "instagram";
@@ -15,16 +16,16 @@ interface InterestModalProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	product: string;
-	videoUrl?: string;
+	sizes: string[];
+	media?: Product["media"];
 }
-
-const SIZES = ["P", "M", "G", "GG"];
 
 export default function InterestModal({
 	open,
 	onOpenChange,
 	product,
-	videoUrl,
+	sizes,
+	media,
 }: InterestModalProps) {
 	const t = useTranslations("shop.modal");
 
@@ -130,10 +131,10 @@ export default function InterestModal({
 								<div className="grid grid-cols-1 md:grid-cols-2 min-h-[480px]">
 									<div className="relative w-full aspect-video md:aspect-auto md:h-full bg-neutral-900 overflow-hidden flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10">
 										{" "}
-										{videoUrl ? (
+										{media?.video ? (
 											<video
-												src={videoUrl}
-												poster="/media/moletom-poster.jpg"
+												src={media.video}
+												poster={media.image}
 												autoPlay
 												loop
 												muted
@@ -274,7 +275,7 @@ export default function InterestModal({
 															{t("sizeLabel")}
 														</p>
 														<div className="flex gap-2">
-															{SIZES.map((s) => (
+															{sizes.map((s) => (
 																<button
 																	key={s}
 																	type="button"

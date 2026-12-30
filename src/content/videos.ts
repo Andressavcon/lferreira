@@ -1,0 +1,57 @@
+export interface Video {
+	/** Id do vídeo no YouTube. */
+	id: string;
+	title: string;
+	place?: string;
+	/** Ano, ano-mês ou data completa, conforme o que está confirmado. */
+	date: string;
+	cover: string;
+}
+
+// TODO: data exata do Closing Summer 2026 (set de Carnaval).
+export const videos: Video[] = [
+	{
+		id: "Q76gwsxDUvE",
+		title: "Closing Summer 2026",
+		place: "Balneário Camboriú/SC",
+		date: "2026",
+		cover: "/media/closing-summer-2026.jpg",
+	},
+	{
+		id: "F1pv8BuNhHQ",
+		title: "LFERREIRA & Convidados",
+		place: "Engenho, Pelotas/RS",
+		date: "2022-07-09",
+		cover: "/media/gallery/10.jpg",
+	},
+	{
+		id: "IxxHwH2inds",
+		title: "Sixx House",
+		place: "São José/SC",
+		date: "2024-11-08",
+		cover: "/media/sets/set04.jpg",
+	},
+	{
+		id: "RsAV4uV_mgw",
+		title: "ATL DJ Weekend, 100% autoral",
+		place: "Rádio Atlântida",
+		date: "2021-02-05",
+		cover: "/media/sets/set03.jpg",
+	},
+	{
+		id: "Cu0vKVyo1CI",
+		title: "The journey of a thousand miles #01",
+		date: "2021-04",
+		cover: "/media/gallery/9.jpg",
+	},
+];
+
+export function formatVideoDate(date: string, locale: string) {
+	if (date.length === 4) return date;
+
+	return new Intl.DateTimeFormat(locale, {
+		month: "long",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(date));
+}

@@ -6,36 +6,21 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import Container from "../layout/Container";
 import BackgroundImage from "../layout/BackgroundImage";
 
-import { videos } from "./VideosData";
-import { formatVideoDate } from "@/lib/utils";
+import { formatVideoDate, videos } from "@/content/videos";
 
 export default function VideosPage() {
 	const t = useTranslations("videos");
+	const locale = useLocale();
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [direction, setDirection] = useState(0);
 	const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 	const playButton = useRef<HTMLButtonElement>(null);
 	const bgImage = "/media/sets/KJ-240.jpg";
-
-	const monthKeys: { [key: string]: string } = {
-		"01": "january",
-		"02": "february",
-		"03": "march",
-		"04": "april",
-		"05": "may",
-		"06": "june",
-		"07": "july",
-		"08": "august",
-		"09": "september",
-		"10": "october",
-		"11": "november",
-		"12": "december",
-	};
 
 	const handlePrevious = () => {
 		setDirection(-1);
@@ -55,10 +40,8 @@ export default function VideosPage() {
 
 	const visible = getVisibleVideos();
 
-	const getEmbedUrl = (url: string) => {
-		const videoId = url.split("v=")[1]?.split("&")[0];
-		return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-	};
+	const getEmbedUrl = (id: string) =>
+		`https://www.youtube.com/embed/${id}?autoplay=1`;
 
 	return (
 		<main className="relative min-h-svh overflow-x-clip">
@@ -87,7 +70,7 @@ export default function VideosPage() {
 							>
 								<div className="relative w-[450px] aspect-video rounded-2xl overflow-hidden grayscale-[60%] border border-white/10">
 									<NextImage
-										src={videos[visible.prev].thumbnail}
+										src={videos[visible.prev].cover}
 										alt=""
 										fill
 										sizes="(max-width: 896px) 100vw, 896px"
@@ -127,7 +110,7 @@ export default function VideosPage() {
 										className="group relative aspect-video rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] border border-white/10"
 									>
 										<NextImage
-											src={videos[visible.current].thumbnail}
+											src={videos[visible.current].cover}
 											alt=""
 											fill
 											sizes="(max-width: 896px) 100vw, 896px"
@@ -138,7 +121,7 @@ export default function VideosPage() {
 											type="button"
 											aria-label={t("watch", { title: videos[visible.current].title })}
 											onClick={() =>
-												setSelectedVideo(videos[visible.current].youtubeUrl)
+												setSelectedVideo(videos[visible.current].id)
 											}
 											className="absolute inset-0 bg-black/20 flex items-center justify-center group-hover:bg-black/40 transition-colors"
 										>
@@ -148,11 +131,7 @@ export default function VideosPage() {
 										</button>
 										<div className="pointer-events-none absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black via-black/40 to-transparent">
 											<p className="text-white/50 text-xs uppercase tracking-[0.3em] mb-2 font-light">
-												{formatVideoDate(
-													monthKeys,
-													videos[visible.current].date,
-													t
-												)}
+												{formatVideoDate(videos[visible.current].date, locale)}
 											</p>
 											<h2 className="text-2xl md:text-4xl font-light text-white tracking-tight">
 												{videos[visible.current].title}
@@ -183,7 +162,7 @@ export default function VideosPage() {
 							>
 								<div className="relative w-[450px] aspect-video rounded-2xl overflow-hidden grayscale-[60%] border border-white/10">
 									<NextImage
-										src={videos[visible.next].thumbnail}
+										src={videos[visible.next].cover}
 										alt=""
 										fill
 										sizes="(max-width: 896px) 100vw, 896px"

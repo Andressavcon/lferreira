@@ -1,49 +1,48 @@
-# 🎵 LFERREIRA - Official Website
+# LFERREIRA
 
-![LFERREIRA Banner](./src/app/%5Blocale%5D/opengraph-image.png)
+![LFERREIRA](./src/app/%5Blocale%5D/opengraph-image.png)
 
-Official website developed for DJ and Producer **LFERREIRA**, designed for fluid navigation, a clean visual interface, and native multi-language support.
+Site oficial do DJ e produtor **LFERREIRA**, em português e inglês.
+
+**[lferreiralive.com.br](https://www.lferreiralive.com.br)**
+
+## Tecnologias
+
+- Next.js 15 (App Router), React 19 e TypeScript
+- Tailwind CSS 3 e Radix UI
+- next-intl para os dois idiomas
+- Framer Motion em algumas animações de interface
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+O cadastro da loja precisa da variável `NEXT_PUBLIC_GOOGLE_SCRIPT_URL` no arquivo `.env.local`.
+
+## Como editar o conteúdo
+
+| O quê | Onde |
+|---|---|
+| Contato, WhatsApp e redes | `src/content/artist.ts` |
+| Faixas e destaque | `src/content/releases.ts` |
+| Vídeos | `src/content/videos.ts` |
+| Fotos | `src/content/photos.ts` |
+| Produtos | `src/content/products.ts` |
+| Textos em português e inglês | `messages/` |
+
+## Fotos
+
+Os originais ficam em `media-originals/`. Depois de incluir ou trocar uma foto, rode:
+
+```bash
+npm run media
+```
+
+O comando gera as versões leves em `public/media/`. Vídeos e posters não são alterados.
 
 ---
 
-## 🔗 Live Demo
-
-👉 **[Access the Website Online](https://lferreiralive.com.br)**
-
----
-
-## 🛠️ Tech Stack
-
-The project utilizes cutting-edge tools to ensure a premium experience across all devices:
-
-- **Core:** React 19 & Next.js 15 (App Router).
-- **Animations:** Framer Motion & TW-Animate-CSS for immersive page transitions.
-- **Internationalization:** Next-intl for native multi-language support (i18n).
-- **Styling:** Tailwind CSS & Radix UI.
-- **SEO & Social:** Dynamic Open Graph (OG) and metadata management for optimized social media sharing.
-- **Typing:** TypeScript.
-
----
-
-## ✨ Development Highlights
-
-1. **Synchronized Loading System (UX):** Implementation of a global loading manager that pre-loads background videos and high-resolution images. Content is only displayed once the media is fully ready, eliminating white/black "flashes" and ensuring a smooth fade-in entrance.
-2. **Seamless Navigation:** A custom page transition system that leverages component mounting states to maintain visual immersion while navigating between routes.
-3. **Optimized SEO & Sharing:** Advanced Open Graph and `metadataBase` configuration, ensuring that when sharing links on WhatsApp, Instagram, or LinkedIn, the thumbnail (banner) and description appear correctly.
-4. **Clean & Minimalist Interface:** Media-focused design (photos and music), featuring a hidden custom scrollbar and optimized galleries with Lightbox support.
-5. **Scalable Architecture:** A structure prepared for easy addition of new languages and content modules (e.g., tour dates or new releases).
-
----
-
-## 🚀 Technical Optimizations
-
-- **Media Pre-fetching:** Custom React hooks to monitor the readiness of background videos and images.
-- **Fallback Mechanisms:** Intelligent timeouts that guarantee content display even on unstable network connections.
-- **Dynamic i18n:** Automatic locale detection and canonical URL management for superior search engine indexing (SEO).
-
----
-
-## 📄 Information
-
-This is an artistic promotional project.  
-Developed by **Andressa Vargas Conrado**.
+Desenvolvido por **Andressa Vargas Conrado**.

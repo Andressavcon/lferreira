@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import Container from "../layout/Container";
 import BackgroundImage from "../layout/BackgroundImage";
 
-import { galleryImages } from "./GalleryData";
+import { photos } from "@/content/photos";
 
 export default function Gallery() {
 	const t = useTranslations("gallery");
@@ -17,8 +17,8 @@ export default function Gallery() {
 	const thumbs = useRef<(HTMLButtonElement | null)[]>([]);
 	const lastOpen = useRef(0);
 
-	const total = galleryImages.length;
-	const current = selected === null ? null : galleryImages[selected];
+	const total = photos.length;
+	const current = selected === null ? null : photos[selected];
 
 	const show = (index: number) => {
 		const next = (index + total) % total;
@@ -42,7 +42,7 @@ export default function Gallery() {
 			<Container title={t("title")} paddingTop={true}>
 				<div className="relative z-10 pt-8 pb-32">
 					<div className="grid w-full grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[150px] md:auto-rows-[200px] grid-flow-dense">
-						{galleryImages.map((image, index) => {
+						{photos.map((image, index) => {
 							const isWide = image.span.includes("md:col-span-2");
 							const isTall = image.span.includes("md:row-span-2");
 
@@ -70,6 +70,8 @@ export default function Gallery() {
 										alt={t(`photos.${image.id}`)}
 										fill
 										priority={index < 4}
+										placeholder="blur"
+										blurDataURL={image.blurDataURL}
 										className="object-cover transition-transform duration-700 group-hover:scale-110"
 										sizes={
 											isWide
@@ -118,6 +120,8 @@ export default function Gallery() {
 									alt={t(`photos.${current.id}`)}
 									fill
 									className="object-contain"
+									placeholder="blur"
+									blurDataURL={current.blurDataURL}
 									sizes="100vw"
 								/>
 							)}

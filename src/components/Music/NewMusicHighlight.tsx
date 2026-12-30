@@ -3,20 +3,10 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { trackUrl, type Release } from "@/content/releases";
 
 interface NewMusicProps {
-	item: {
-		id: number;
-		title: string;
-		description: string;
-		image: string;
-		links: {
-			spotify?: string;
-			youtube?: string;
-			deezer?: string;
-			apple?: string;
-		};
-	};
+	item: Release;
 }
 
 export function NewMusicHighlight({ item }: NewMusicProps) {
@@ -27,7 +17,7 @@ export function NewMusicHighlight({ item }: NewMusicProps) {
 			<div className="container mx-auto px-4 flex flex-col items-center">
 				<div className="mb-4 border border-cyan-500/90 px-6 py-1">
 					<span className="text-cyan-500 text-[16px] md:text-xs font-bold tracking-[0.5em] uppercase whitespace-nowrap">
-						{t("newRelease")}
+						{t("featured")}
 					</span>
 				</div>
 
@@ -39,7 +29,7 @@ export function NewMusicHighlight({ item }: NewMusicProps) {
 					className="relative group w-full max-w-[200px] md:max-w-[300px] aspect-square shadow-2xl mb-6"
 				>
 					<Image
-						src={item.image}
+						src={item.cover ?? "/img/logo/lferreira-a.svg"}
 						alt={item.title}
 						fill
 						priority
@@ -62,43 +52,21 @@ export function NewMusicHighlight({ item }: NewMusicProps) {
 					</h2>
 
 					<p className="text-zinc-400 text-base md:text-lg leading-relaxed mb-6">
-						{t(`descriptionNew`)}
+						{item.description && t(`descriptions.${item.description}`)}
 					</p>
 
 					<div className="flex flex-wrap justify-center gap-8 md:gap-12 text-xs md:text-sm uppercase tracking-[0.3em] text-zinc-500">
-						{item.links.spotify && (
+						<a
+							href={trackUrl(item)}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="hover:text-green-400 transition-colors flex items-center gap-2"
+						>
+							Spotify
+						</a>
+						{item.links?.deezer && (
 							<a
-								href={item.links.spotify}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="hover:text-green-400 transition-colors flex items-center gap-2"
-							>
-								Spotify
-							</a>
-						)}
-						{/* {item.links.youtube && (
-                            <a
-                                href={item.links.youtube}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-red-500 transition-colors flex items-center gap-2"
-                            >
-                                YouTube
-                            </a>
-                        )} */}
-						{/* {item.links.apple && (
-                            <a
-                                href={item.links.apple}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:text-white transition-colors flex items-center gap-2"
-                            >
-                                Apple Music
-                            </a>
-                        )} */}
-						{item.links.deezer && (
-							<a
-								href={item.links.deezer}
+								href={item.links?.deezer}
 								target="_blank"
 								rel="noopener noreferrer"
 								className="hover:text-cyan-400 transition-colors flex items-center gap-2"

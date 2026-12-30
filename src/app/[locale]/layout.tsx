@@ -1,8 +1,10 @@
-import { NextIntlClientProvider } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
-import { getMessages } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import { SITE_URL } from "@/content/artist";
+import { routing } from "@/navigation";
 import ClientLayout from "./ClientLayout";
 import "../globals.css";
 
@@ -15,22 +17,12 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://www.lferreiralive.com.br"),
+	metadataBase: new URL(SITE_URL),
 	title: "LFERREIRA",
-	description: "DJ & Music Producer",
-	alternates: {
-		canonical: "/",
-		languages: {
-			"pt-BR": "/pt",
-			"en-US": "/en",
-		},
-	},
-	openGraph: {
-		title: "LFERREIRA",
-		description: "DJ & Music Producer",
-		type: "website",
-	},
 };
+
+export const generateStaticParams = () =>
+	routing.locales.map((locale) => ({ locale }));
 
 interface LocaleLayoutProps {
 	children: React.ReactNode;
@@ -43,17 +35,13 @@ export default async function LocaleLayout({
 }: LocaleLayoutProps) {
 	const { locale } = await params;
 
-	let messages;
-	try {
-		messages = await getMessages({ locale });
-	} catch {
-		notFound();
-	}
+	if (!hasLocale(routing.locales, locale)) notFound();
+	setRequestLocale(locale);
 
 	return (
-		<html lang={locale}>
+		<html lang={locale === "pt" ? "pt-BR" : locale}>
 			<body className={`${archivo.variable} font-sans`}>
-				<NextIntlClientProvider locale={locale} messages={messages}>
+				<NextIntlClientProvider>
 					<ClientLayout>{children}</ClientLayout>
 				</NextIntlClientProvider>
 			</body>
