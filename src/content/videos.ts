@@ -8,7 +8,6 @@ export interface Video {
 }
 
 // TODO: data exata do Closing Summer 2026 (set de Carnaval).
-// TODO: local e dia de The journey of a thousand miles #01.
 export const videos: Video[] = [
 	{
 		id: "Q76gwsxDUvE",

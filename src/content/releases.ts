@@ -13,7 +13,6 @@ export const FEATURED_SLUG = "voyage-voyage";
 
 // TODO: BPM de todas as faixas.
 // TODO: capas em alta. Só Kiss of Life tem; as outras têm 300x300.
-// TODO: capas de Anymore, Corner of the Room, Don't Wanna Be e Something.
 export const releases: Release[] = [
 	{
 		slug: "voyage-voyage",
@@ -24,9 +23,8 @@ export const releases: Release[] = [
 		description: "voyage",
 		links: {
 			youtube: "https://www.youtube.com/watch?v=JbYt5nzMPQE",
-			deezer: "https://link.deezer.com/s/321cg0iFO9xwUBaBcQeVe",
-			apple:
-				"https://music.apple.com/br/album/voyage-voyage-feat-lucas-belgrado-single/1574869416",
+			deezer: "https://www.deezer.com/track/3923045561",
+			apple: "https://music.apple.com/br/album/voyage-voyage-single/1888160151",
 		},
 	},
 	{
